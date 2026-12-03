@@ -27,6 +27,10 @@ android {
             libs.versions.compileSdk
                 .get()
                 .toInt()
+        compileSdkMinor =
+            libs.versions.compileSdkMinor
+                .get()
+                .toInt()
         targetSdk =
             libs.versions.compileSdk
                 .get()
