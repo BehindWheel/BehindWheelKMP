@@ -1,6 +1,7 @@
 [versions]
 # Android specific
 compileSdk = "37"
+compileSdkMinor = "1" # Compose 1.13+ requires compileSdk 37.1 or newer
 minSdk = "24" # Android 7.0
 targetSdk = "37"
 
