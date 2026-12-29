@@ -6,7 +6,7 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 
-const val DEFAULT_ALERT_DISTANCE_IN_CITY = 600
+const val DEFAULT_ALERT_DISTANCE_IN_CITY = 400
 const val DEFAULT_ALERT_DISTANCE_OUTSIDE_CITY = 1000
 
 private val ALERTS_AVAILABILITY = booleanPreferencesKey("alerts_feature_availability")
