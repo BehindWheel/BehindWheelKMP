@@ -5,6 +5,7 @@
 ### Changed
 
 - Raise minimum Android SDK from 23 to 24
+- Change default alert distance in city from 600 m to 400 m
 
 ## [1.8.0] - 2026-08-23
 

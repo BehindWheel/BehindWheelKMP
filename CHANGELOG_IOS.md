@@ -26,6 +26,7 @@
 ### Changed
 
 - Add error and empty state handling with retry in changelog screen
+- Change default alert distance in city from 600 m to 400 m
 - Only show special event reminder dialog between sunrise and sunset
 - Filter `Camera` alerts by road corridor: suppress alerts when user is on a parallel
   road (cross-track distance > 40 m from camera axis)
