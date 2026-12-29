@@ -13,10 +13,10 @@ import com.google.android.gms.maps.CameraUpdateFactory
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.MapView
 import com.google.android.gms.maps.model.Marker
-import com.google.maps.android.ktx.mapLongClickEvents
-import com.google.maps.android.ktx.markerClickEvents
-import com.google.maps.android.ktx.model.cameraPosition
-import com.google.maps.android.ktx.model.markerOptions
+import com.google.maps.android.mapLongClickEvents
+import com.google.maps.android.markerClickEvents
+import com.google.maps.android.model.cameraPosition
+import com.google.maps.android.model.markerOptions
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
