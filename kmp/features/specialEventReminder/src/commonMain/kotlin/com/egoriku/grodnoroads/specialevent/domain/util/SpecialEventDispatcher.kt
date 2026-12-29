@@ -6,7 +6,7 @@ import com.egoriku.grodnoroads.specialevent.domain.model.EventType.Spring
 import kotlin.time.Clock
 import kotlin.time.ExperimentalTime
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.number
 import kotlinx.datetime.toLocalDateTime
 
@@ -26,7 +26,7 @@ internal object SpecialEventDispatcher {
 
     @OptIn(ExperimentalTime::class)
     fun calculateType(
-        current: LocalDateTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault())
+        current: LocalDateTime = Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone())
     ): EventType? {
         val day = current.day
         val month = current.month.number
