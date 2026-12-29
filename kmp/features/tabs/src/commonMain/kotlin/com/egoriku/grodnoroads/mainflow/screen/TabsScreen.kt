@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -31,16 +30,20 @@ import com.egoriku.grodnoroads.foundation.core.animation.VerticalSlideAnimatedVi
 import com.egoriku.grodnoroads.foundation.core.isExpandedScreenWidth
 import com.egoriku.grodnoroads.foundation.core.rememberMutableState
 import com.egoriku.grodnoroads.foundation.uikit.NavigationBar
+import com.egoriku.grodnoroads.foundation.uikit.NavigationBarDefaults
 import com.egoriku.grodnoroads.foundation.uikit.NavigationBarItem
+import com.egoriku.grodnoroads.foundation.uikit.NavigationItemDefaults
 import com.egoriku.grodnoroads.foundation.uikit.NavigationRail
+import com.egoriku.grodnoroads.foundation.uikit.NavigationRailDefaults
 import com.egoriku.grodnoroads.foundation.uikit.NavigationRailItem
 import com.egoriku.grodnoroads.guidance.screen.GuidanceScreen
 import com.egoriku.grodnoroads.mainflow.domain.TabsComponent
 import com.egoriku.grodnoroads.mainflow.domain.TabsComponent.Child
 import org.jetbrains.compose.resources.stringResource
 
-private val VerticalNavigationBarHeight: Dp = 56.dp
-private val HorizontalNavigationBarWidth: Dp = 86.dp
+private val VerticalNavigationBarHeight: Dp = NavigationBarDefaults.ContainerHeight + NavigationBarDefaults.BottomMargin
+private val HorizontalNavigationBarWidth: Dp =
+    NavigationItemDefaults.ContainerMargin + NavigationRailDefaults.ContainerWidth + NavigationItemDefaults.ContainerMargin
 
 @Composable
 fun TabsScreen(
@@ -134,9 +137,7 @@ private fun VerticalOrientationLayout(
                                 contentDescription = null
                             )
                         },
-                        label = {
-                            Text(text = stringResource(screen.stringResource))
-                        }
+                        label = stringResource(screen.stringResource)
                     )
                 }
             }
@@ -194,7 +195,8 @@ private fun HorizontalOrientationLayout(
                                 imageVector = screen.imageVector,
                                 contentDescription = null
                             )
-                        }
+                        },
+                        label = stringResource(screen.stringResource)
                     )
                 }
             }

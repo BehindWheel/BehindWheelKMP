@@ -1,41 +1,36 @@
 package com.egoriku.grodnoroads.foundation.uikit
 
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.egoriku.grodnoroads.foundation.core.rememberMutableState
 import com.egoriku.grodnoroads.foundation.icons.GrodnoRoads
@@ -44,106 +39,92 @@ import com.egoriku.grodnoroads.foundation.icons.outlined.Settings
 import com.egoriku.grodnoroads.foundation.preview.GrodnoRoadsM3ThemePreview
 import com.egoriku.grodnoroads.foundation.preview.PreviewGrodnoRoadsDarkLight
 
+object NavigationBarDefaults {
+    /** Height of the container, without margins and system bar insets */
+    val ContainerHeight: Dp = NavigationItemDefaults.ContainerThickness
+
+    /** Distance between the container and the bottom of the safe area */
+    val BottomMargin: Dp = 8.dp
+
+    /** Width of the container on wide screens, on narrow ones it takes all the available width */
+    val MaxContainerWidth: Dp = 240.dp
+}
+
+/**
+ * Compact icon-only navigation bar floating over the content.
+ *
+ * The container is centered horizontally and is up to [NavigationBarDefaults.MaxContainerWidth] wide.
+ * Space it occupies below the content is [NavigationBarDefaults.ContainerHeight] plus
+ * [NavigationBarDefaults.BottomMargin] on top of the system bar insets.
+ */
 @Composable
 fun NavigationBar(
     modifier: Modifier = Modifier,
     content: @Composable RowScope.() -> Unit
 ) {
-    Surface(
-        modifier = modifier.clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)),
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        contentColor = MaterialTheme.colorScheme.onSurface
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .windowInsetsPadding(
+                WindowInsets.systemBars
+                    .union(WindowInsets.displayCutout)
+                    .only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom)
+            )
+            .padding(bottom = NavigationBarDefaults.BottomMargin),
+        contentAlignment = Alignment.Center
     ) {
-        Row(
+        Surface(
             modifier = Modifier
-                .fillMaxWidth()
-                .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-                .defaultMinSize(minHeight = 56.dp)
-                .selectableGroup(),
-            verticalAlignment = Alignment.CenterVertically,
-            content = content
-        )
+                .padding(horizontal = NavigationItemDefaults.ContainerMargin)
+                .widthIn(max = NavigationBarDefaults.MaxContainerWidth)
+                .fillMaxWidth(),
+            shape = NavigationItemDefaults.ContainerShape,
+            color = MaterialTheme.colorScheme.surfaceContainer,
+            contentColor = MaterialTheme.colorScheme.onSurface,
+            shadowElevation = NavigationItemDefaults.ContainerElevation
+        ) {
+            Row(
+                modifier = Modifier
+                    .height(NavigationBarDefaults.ContainerHeight)
+                    .selectableGroup()
+                    .padding(horizontal = NavigationItemDefaults.IndicatorInset),
+                verticalAlignment = Alignment.CenterVertically,
+                content = content
+            )
+        }
     }
 }
 
-@Immutable
-data class NavigationBarItemColors(
-    val selectedIconColor: Color,
-    val selectedTextColor: Color,
-    val unselectedIconColor: Color,
-    val unselectedTextColor: Color
-) {
-    fun iconColor(selected: Boolean): Color = when {
-        selected -> selectedIconColor
-        else -> unselectedIconColor
-    }
-
-    fun textColor(selected: Boolean): Color = when {
-        selected -> selectedTextColor
-        else -> unselectedTextColor
-    }
-}
-
-object NavigationBarItemDefaults {
-    @Composable
-    fun colors(
-        selectedIconColor: Color = MaterialTheme.colorScheme.onSecondaryContainer,
-        selectedTextColor: Color = MaterialTheme.colorScheme.onSecondaryContainer,
-        unselectedIconColor: Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
-        unselectedTextColor: Color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f)
-    ) = NavigationBarItemColors(
-        selectedIconColor = selectedIconColor,
-        selectedTextColor = selectedTextColor,
-        unselectedIconColor = unselectedIconColor,
-        unselectedTextColor = unselectedTextColor
-    )
-}
-
+/**
+ * Icon-only navigation bar item, [label] is not displayed and is used only for accessibility.
+ */
 @Composable
 fun RowScope.NavigationBarItem(
     selected: Boolean,
     onClick: () -> Unit,
     icon: @Composable () -> Unit,
-    label: @Composable () -> Unit,
+    label: String,
     modifier: Modifier = Modifier,
-    colors: NavigationBarItemColors = NavigationBarItemDefaults.colors(),
+    enabled: Boolean = true,
+    colors: NavigationItemColors = NavigationItemDefaults.colors(),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() }
 ) {
-    val iconColor by animateColorAsState(
-        targetValue = colors.iconColor(selected = selected),
-        animationSpec = tween(durationMillis = 150),
-        label = "NavBarItemIconColor"
-    )
-    val textColor by animateColorAsState(
-        targetValue = colors.textColor(selected = selected),
-        animationSpec = tween(durationMillis = 150),
-        label = "NavBarItemTextColor"
-    )
-
-    Box(
+    NavigationItem(
+        selected = selected,
+        onClick = onClick,
+        icon = icon,
+        label = label,
+        indicatorSize = DpSize(
+            width = NavigationItemDefaults.IndicatorLength,
+            height = NavigationItemDefaults.IndicatorThickness
+        ),
         modifier = modifier
-            .defaultMinSize(minHeight = 56.dp)
             .weight(1f)
-            .selectable(
-                selected = selected,
-                onClick = onClick,
-                role = Role.Tab,
-                interactionSource = interactionSource
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            CompositionLocalProvider(LocalContentColor provides iconColor) {
-                icon()
-            }
-
-            CompositionLocalProvider(LocalContentColor provides textColor) {
-                ProvideTextStyle(MaterialTheme.typography.labelMedium) {
-                    label()
-                }
-            }
-        }
-    }
+            .fillMaxHeight(),
+        enabled = enabled,
+        colors = colors,
+        interactionSource = interactionSource
+    )
 }
 
 @PreviewGrodnoRoadsDarkLight
@@ -163,9 +144,7 @@ private fun NavigationBarPreview() = GrodnoRoadsM3ThemePreview {
                         contentDescription = null
                     )
                 },
-                label = {
-                    Text(text = "Map")
-                }
+                label = "Map"
             )
             NavigationBarItem(
                 selected = selectedTab == 1,
@@ -176,9 +155,7 @@ private fun NavigationBarPreview() = GrodnoRoadsM3ThemePreview {
                         contentDescription = null
                     )
                 },
-                label = {
-                    Text("Settings")
-                }
+                label = "Settings"
             )
         }
     }

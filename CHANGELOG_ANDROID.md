@@ -5,6 +5,7 @@
 ### Changed
 
 - Raise minimum Android SDK from 23 to 24
+- Replace bottom navigation bar and side rail with a compact floating style without labels
 
 ## [1.8.0] - 2026-08-23
 

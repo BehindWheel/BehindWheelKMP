@@ -1,7 +1,6 @@
 package com.egoriku.grodnoroads.settings.debugtools.screen.uikit.ui.demo
 
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -36,13 +35,9 @@ internal fun DemoNavigationBar(modifier: Modifier = Modifier) {
                             contentDescription = null
                         )
                     },
-                    label = {
-                        Text(
-                            text = when (it) {
-                                NavElement.Map -> "Map"
-                                NavElement.Settings -> "Settings"
-                            }
-                        )
+                    label = when (it) {
+                        NavElement.Map -> "Map"
+                        NavElement.Settings -> "Settings"
                     }
                 )
             }

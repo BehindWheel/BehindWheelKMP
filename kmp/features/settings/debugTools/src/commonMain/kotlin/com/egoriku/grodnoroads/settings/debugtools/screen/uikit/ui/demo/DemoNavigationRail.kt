@@ -2,9 +2,8 @@ package com.egoriku.grodnoroads.settings.debugtools.screen.uikit.ui.demo
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -19,6 +18,7 @@ import com.egoriku.grodnoroads.foundation.layout.WeightSpacer
 import com.egoriku.grodnoroads.foundation.preview.GrodnoRoadsM3ThemePreview
 import com.egoriku.grodnoroads.foundation.preview.PreviewGrodnoRoadsDarkLight
 import com.egoriku.grodnoroads.foundation.uikit.NavigationRail
+import com.egoriku.grodnoroads.foundation.uikit.NavigationRailDefaults
 import com.egoriku.grodnoroads.foundation.uikit.NavigationRailItem
 import com.egoriku.grodnoroads.settings.debugtools.screen.uikit.ui.common.UIKitDemoContainer
 
@@ -34,7 +34,7 @@ internal fun DemoNavigationRail(modifier: Modifier = Modifier) {
             }
             var selected by rememberMutableState { RailElement.Map }
 
-            NavigationRail(modifier = Modifier.height(IntrinsicSize.Min)) {
+            NavigationRail {
                 elements.forEach {
                     NavigationRailItem(
                         selected = selected == it.first,
@@ -44,7 +44,8 @@ internal fun DemoNavigationRail(modifier: Modifier = Modifier) {
                                 imageVector = it.second,
                                 contentDescription = null
                             )
-                        }
+                        },
+                        label = it.first.name
                     )
                 }
             }
@@ -53,46 +54,54 @@ internal fun DemoNavigationRail(modifier: Modifier = Modifier) {
                 NavigationRailItem(
                     selected = true,
                     onClick = { },
+                    modifier = Modifier.width(NavigationRailDefaults.ContainerWidth),
                     icon = {
                         Icon(
                             imageVector = GrodnoRoads.Outlined.Settings,
                             contentDescription = null
                         )
-                    }
+                    },
+                    label = "Settings"
                 )
                 NavigationRailItem(
                     selected = true,
                     enabled = false,
                     onClick = { },
+                    modifier = Modifier.width(NavigationRailDefaults.ContainerWidth),
                     icon = {
                         Icon(
                             imageVector = GrodnoRoads.Outlined.Settings,
                             contentDescription = null
                         )
-                    }
+                    },
+                    label = "Settings"
                 )
             }
             Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 NavigationRailItem(
                     selected = false,
                     onClick = { },
+                    modifier = Modifier.width(NavigationRailDefaults.ContainerWidth),
                     icon = {
                         Icon(
                             imageVector = GrodnoRoads.Outlined.Settings,
                             contentDescription = null
                         )
-                    }
+                    },
+                    label = "Settings"
                 )
                 NavigationRailItem(
                     selected = false,
                     enabled = false,
                     onClick = { },
+                    modifier = Modifier.width(NavigationRailDefaults.ContainerWidth),
                     icon = {
                         Icon(
                             imageVector = GrodnoRoads.Outlined.Settings,
                             contentDescription = null
                         )
-                    }
+                    },
+                    label = "Settings"
                 )
             }
         }
