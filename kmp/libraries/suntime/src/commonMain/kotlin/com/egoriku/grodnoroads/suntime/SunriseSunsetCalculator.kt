@@ -12,7 +12,8 @@ import kotlin.time.ExperimentalTime
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.offsetAt
+import kotlinx.datetime.TimeZoneContext
+import kotlinx.datetime.TransitionHandler
 import kotlinx.datetime.toInstant
 
 /**
@@ -27,7 +28,7 @@ object SunriseSunsetCalculator {
         latitude: Double,
         longitude: Double,
         twilight: Twilight,
-        timeZone: TimeZone = TimeZone.currentSystemDefault()
+        timeZone: TimeZone = TimeZoneContext.System.currentTimeZone()
     ): SunTime? {
         val sunrise = calculateSunPosition(
             date = date,
@@ -110,7 +111,7 @@ object SunriseSunsetCalculator {
         val t = h + ra - (0.06571 * approximateTime) - 6.622
         val uT = (t - lngHour).normalise(24.0)
 
-        val currentInstant = date.toInstant(timeZone)
+        val currentInstant = date.toInstant(timeZone, TransitionHandler.USE_OFFSET_BEFORE)
         val timezoneOffsetHours = (timeZone.offsetAt(currentInstant).totalSeconds / 3600.0)
         val localTime = (uT + timezoneOffsetHours).normalise(24.0)
 

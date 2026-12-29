@@ -3,7 +3,7 @@ package com.egoriku.grodnoroads.shared.formatter
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.format
 import kotlinx.datetime.format.Padding
 import kotlinx.datetime.format.char
@@ -11,7 +11,7 @@ import kotlinx.datetime.toLocalDateTime
 
 object CameraFormatter {
 
-    private val defaultTimeZone = TimeZone.of("Europe/Minsk")
+    private val defaultTimeZone = TimeZoneContext.System.get("Europe/Minsk")
     private val dateTimeFormat = LocalDateTime.Format {
         day(padding = Padding.ZERO)
         char('.')

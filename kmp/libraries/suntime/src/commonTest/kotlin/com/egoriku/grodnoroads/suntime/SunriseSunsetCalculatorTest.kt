@@ -7,7 +7,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
-import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 
 class SunriseSunsetCalculatorTest {
 
@@ -18,7 +18,7 @@ class SunriseSunsetCalculatorTest {
             latitude = 53.6687765,
             longitude = 23.8212226,
             twilight = Twilight.Official,
-            timeZone = TimeZone.of("Europe/Minsk")
+            timeZone = TimeZoneContext.System.get("Europe/Minsk")
         )
         assertNotNull(sunTimeOfficial)
         assertEquals(expected = LocalTime(7, 21), actual = sunTimeOfficial.sunrise)
@@ -29,7 +29,7 @@ class SunriseSunsetCalculatorTest {
             latitude = 53.6687765,
             longitude = 23.8212226,
             twilight = Twilight.Custom(2.0),
-            timeZone = TimeZone.of("Europe/Minsk")
+            timeZone = TimeZoneContext.System.get("Europe/Minsk")
         )
         assertNotNull(sunTimeCustom)
         assertEquals(expected = LocalTime(7, 40), actual = sunTimeCustom.sunrise)
@@ -43,7 +43,7 @@ class SunriseSunsetCalculatorTest {
             latitude = 53.9,
             longitude = 27.5667,
             twilight = Twilight.Official,
-            timeZone = TimeZone.of("Europe/Minsk")
+            timeZone = TimeZoneContext.System.get("Europe/Minsk")
         )
         assertNotNull(sunTimeOfficial)
         assertEquals(LocalTime(4, 37, 0), sunTimeOfficial.sunrise)
@@ -54,7 +54,7 @@ class SunriseSunsetCalculatorTest {
             latitude = 53.9,
             longitude = 27.5667,
             twilight = Twilight.Custom(2.0),
-            timeZone = TimeZone.of("Europe/Minsk")
+            timeZone = TimeZoneContext.System.get("Europe/Minsk")
         )
         assertNotNull(sunTimeCustom)
         assertEquals(LocalTime(5, 3, 0), sunTimeCustom.sunrise)
@@ -68,7 +68,7 @@ class SunriseSunsetCalculatorTest {
             latitude = 53.9,
             longitude = 27.5667,
             twilight = Twilight.Official,
-            timeZone = TimeZone.of("Europe/Minsk")
+            timeZone = TimeZoneContext.System.get("Europe/Minsk")
         )
         assertNotNull(sunTimeOfficial)
         assertEquals(LocalTime(9, 25, 0), sunTimeOfficial.sunrise)
@@ -79,7 +79,7 @@ class SunriseSunsetCalculatorTest {
             latitude = 53.9,
             longitude = 27.5667,
             twilight = Twilight.Custom(2.0),
-            timeZone = TimeZone.of("Europe/Minsk")
+            timeZone = TimeZoneContext.System.get("Europe/Minsk")
         )
         assertNotNull(sunTimeCustom)
         assertEquals(LocalTime(9, 52, 0), sunTimeCustom.sunrise)
@@ -93,7 +93,7 @@ class SunriseSunsetCalculatorTest {
             latitude = 89.0,
             longitude = 0.0,
             twilight = Twilight.Custom(2.0),
-            timeZone = TimeZone.of("Europe/Minsk")
+            timeZone = TimeZoneContext.System.get("Europe/Minsk")
         )
         assertNull(sunTime)
     }
