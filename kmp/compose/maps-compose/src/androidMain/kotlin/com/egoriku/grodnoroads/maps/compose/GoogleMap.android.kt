@@ -45,8 +45,8 @@ import com.egoriku.grodnoroads.maps.compose.updater.MapUpdaterAndroid
 import com.google.android.gms.maps.GoogleMap
 import com.google.android.gms.maps.MapView
 import com.google.android.gms.maps.Projection
-import com.google.maps.android.ktx.awaitMap
-import com.google.maps.android.ktx.buildGoogleMapOptions
+import com.google.maps.android.awaitMap
+import com.google.maps.android.buildGoogleMapOptions
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable

@@ -2,7 +2,7 @@ package com.egoriku.grodnoroads.maps.compose.core
 
 import com.egoriku.grodnoroads.location.LatLng
 import com.google.android.gms.maps.model.CameraPosition
-import com.google.maps.android.ktx.model.cameraPosition
+import com.google.maps.android.model.cameraPosition
 
 actual typealias PlatformCameraPosition = CameraPosition
 
