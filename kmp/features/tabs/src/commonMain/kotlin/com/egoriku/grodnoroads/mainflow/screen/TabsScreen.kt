@@ -91,10 +91,11 @@ private fun VerticalOrientationLayout(
         label = "bottomPadding"
     )
 
-    val contentPadding = WindowInsets
-        .systemBars
-        .add(WindowInsets(bottom = bottomPadding))
-        .asPaddingValues()
+    val contentPadding =
+        WindowInsets
+            .systemBars
+            .add(WindowInsets(bottom = bottomPadding))
+            .asPaddingValues()
 
     Box(modifier = Modifier.fillMaxSize()) {
         Children(
@@ -158,9 +159,10 @@ private fun HorizontalOrientationLayout(
         label = "leftPadding"
     )
 
-    val contentPadding = WindowInsets.safeDrawing
-        .add(WindowInsets(left = leftPadding))
-        .asPaddingValues()
+    val contentPadding =
+        WindowInsets.safeDrawing
+            .add(WindowInsets(left = leftPadding))
+            .asPaddingValues()
 
     Box(modifier = Modifier.fillMaxSize()) {
         Children(
@@ -168,12 +170,13 @@ private fun HorizontalOrientationLayout(
             stack = childStack()
         ) { created ->
             when (val child = created.instance) {
-                is Child.Guidance ->
+                is Child.Guidance -> {
                     GuidanceScreen(
                         contentPadding = contentPadding,
                         component = child.component,
                         onBottomNavigationVisibilityChange = { isHideBottomBar = it }
                     )
+                }
                 is Child.AppSettings -> {
                     AppSettingsScreen(
                         contentPadding = contentPadding,

@@ -56,11 +56,12 @@ internal fun ColumnScope.SelectableOptions(
 
 @PreviewGrodnoRoads
 @Composable
-private fun SelectableOptionsPreview() = GrodnoRoadsM3ThemePreview {
-    Column {
-        SelectableOptions(
-            reportType = Reporting.ReportType.RoadIncidents,
-            onReportParamsChange = {}
-        )
+private fun SelectableOptionsPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column {
+            SelectableOptions(
+                reportType = Reporting.ReportType.RoadIncidents,
+                onReportParamsChange = {}
+            )
+        }
     }
-}

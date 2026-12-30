@@ -10,8 +10,9 @@ import kotlinx.coroutines.flow.StateFlow
  */
 fun <T : Any> Value<T>.toStateFlow(): StateFlow<T> = ValueStateFlow(this)
 
-private class ValueStateFlow<out T : Any>(private val source: Value<T>) : StateFlow<T> {
-
+private class ValueStateFlow<out T : Any>(
+    private val source: Value<T>
+) : StateFlow<T> {
     override val value: T
         get() = source.value
 

@@ -49,84 +49,89 @@ internal class MapEventsStoreFactory(
     private val crashlyticsTracker: CrashlyticsTracker,
     private val dataStore: DataStore<Preferences>
 ) {
-
     private val currentTime: Long
         get() = DateTime.currentTimeMillis()
 
-    fun create(): MapEventsStore = object :
-        MapEventsStore,
-        Store<Nothing, State, Nothing> by storeFactory.create(
-            initialState = State(),
-            executorFactory = coroutineExecutorFactory(Dispatchers.Main) {
-                var reports by smartJob()
+    fun create(): MapEventsStore =
+        object :
+            MapEventsStore,
+            Store<Nothing, State, Nothing> by storeFactory.create(
+                initialState = State(),
+                executorFactory =
+                    coroutineExecutorFactory(Dispatchers.Main) {
+                        var reports by smartJob()
 
-                onAction<Unit> {
-                    dataStore.data
-                        .map { it.filteringMarkers.timeInMilliseconds }
-                        .distinctUntilChanged()
-                        .onEach { time ->
-                            dispatch(OnUpdateFilterTime(time))
+                        onAction<Unit> {
+                            dataStore.data
+                                .map { it.filteringMarkers.timeInMilliseconds }
+                                .distinctUntilChanged()
+                                .onEach { time ->
+                                    dispatch(OnUpdateFilterTime(time))
 
-                            reports = launch {
-                                subscribeForReports(
-                                    onLoaded = { list ->
-                                        val filterTime = currentTime - time
-                                        dispatch(OnNewReports(data = list.filter { it.timestamp >= filterTime }))
-                                    }
-                                )
+                                    reports =
+                                        launch {
+                                            subscribeForReports(
+                                                onLoaded = { list ->
+                                                    val filterTime = currentTime - time
+                                                    dispatch(OnNewReports(data = list.filter { it.timestamp >= filterTime }))
+                                                }
+                                            )
+                                        }
+                                }.launchIn(this)
+
+                            launch {
+                                subscribeForStationaryCameras {
+                                    dispatch(OnStationary(data = it))
+                                }
+                            }
+                            launch {
+                                subscribeForMediumSpeedCameras {
+                                    dispatch(OnMediumSpeed(data = it))
+                                }
+                            }
+                            launch {
+                                subscribeForMobileCameras {
+                                    dispatch(OnMobileCamera(data = it))
+                                }
+                            }
+                            launch {
+                                subscribeForUserCount {
+                                    dispatch(OnUserCount(data = it))
+                                }
+                            }
+                            launch {
+                                while (true) {
+                                    delay(2.minutes)
+
+                                    val filterTime = currentTime - state().filterEventsTime
+                                    dispatch(OnNewReports(state().reports.filter { it.timestamp >= filterTime }))
+                                }
                             }
                         }
-                        .launchIn(this)
-
-                    launch {
-                        subscribeForStationaryCameras {
-                            dispatch(OnStationary(data = it))
-                        }
-                    }
-                    launch {
-                        subscribeForMediumSpeedCameras {
-                            dispatch(OnMediumSpeed(data = it))
-                        }
-                    }
-                    launch {
-                        subscribeForMobileCameras {
-                            dispatch(OnMobileCamera(data = it))
-                        }
-                    }
-                    launch {
-                        subscribeForUserCount {
-                            dispatch(OnUserCount(data = it))
-                        }
-                    }
-                    launch {
-                        while (true) {
-                            delay(2.minutes)
-
-                            val filterTime = currentTime - state().filterEventsTime
-                            dispatch(OnNewReports(state().reports.filter { it.timestamp >= filterTime }))
-                        }
+                    },
+                bootstrapper = SimpleBootstrapper(Unit),
+                reducer = { message: Message ->
+                    when (message) {
+                        is OnStationary -> copy(stationaryCameras = message.data)
+                        is OnMediumSpeed -> copy(mediumSpeedCameras = message.data)
+                        is OnNewReports -> copy(reports = message.data)
+                        is OnMobileCamera -> copy(mobileCameras = message.data)
+                        is OnUserCount -> copy(userCount = message.data)
+                        is OnUpdateFilterTime -> copy(filterEventsTime = message.time)
                     }
                 }
-            },
-            bootstrapper = SimpleBootstrapper(Unit),
-            reducer = { message: Message ->
-                when (message) {
-                    is OnStationary -> copy(stationaryCameras = message.data)
-                    is OnMediumSpeed -> copy(mediumSpeedCameras = message.data)
-                    is OnNewReports -> copy(reports = message.data)
-                    is OnMobileCamera -> copy(mobileCameras = message.data)
-                    is OnUserCount -> copy(userCount = message.data)
-                    is OnUpdateFilterTime -> copy(filterEventsTime = message.time)
-                }
-            }
-        ) {}
+            ) {}
 
     private suspend fun subscribeForMobileCameras(onLoaded: (List<MobileCamera>) -> Unit) {
         mobileCameraRepository.loadAsFlow().collect { result ->
             when (result) {
-                is Success -> onLoaded(result.value)
-                is Failure -> crashlyticsTracker.recordException(result.throwable).also {
-                    logD("Error loading Mobile: ${result.throwable.message}")
+                is Success -> {
+                    onLoaded(result.value)
+                }
+                is Failure -> {
+                    crashlyticsTracker.recordException(result.throwable).also {
+                        logD("Error loading Mobile: ${result.throwable.message}")
+                    }
                 }
             }
         }
@@ -135,9 +140,13 @@ internal class MapEventsStoreFactory(
     private suspend fun subscribeForMediumSpeedCameras(onLoaded: (List<MediumSpeedCamera>) -> Unit) {
         mediumSpeedCameraRepository.loadAsFlow().collect { result ->
             when (result) {
-                is Success -> onLoaded(result.value)
-                is Failure -> crashlyticsTracker.recordException(result.throwable).also {
-                    logD("Error loading Medium speed: ${result.throwable.message}")
+                is Success -> {
+                    onLoaded(result.value)
+                }
+                is Failure -> {
+                    crashlyticsTracker.recordException(result.throwable).also {
+                        logD("Error loading Medium speed: ${result.throwable.message}")
+                    }
                 }
             }
         }
@@ -148,9 +157,13 @@ internal class MapEventsStoreFactory(
             .loadAsFlow()
             .collect { result ->
                 when (result) {
-                    is Success -> onLoaded(result.value)
-                    is Failure -> crashlyticsTracker.recordException(result.throwable).also {
-                        logD("Error loading Reports: ${result.throwable.message}")
+                    is Success -> {
+                        onLoaded(result.value)
+                    }
+                    is Failure -> {
+                        crashlyticsTracker.recordException(result.throwable).also {
+                            logD("Error loading Reports: ${result.throwable.message}")
+                        }
                     }
                 }
             }
@@ -159,7 +172,9 @@ internal class MapEventsStoreFactory(
     private suspend fun subscribeForStationaryCameras(onLoaded: (List<StationaryCamera>) -> Unit) {
         stationaryCameraRepository.loadAsFlow().collect { result ->
             when (result) {
-                is Success -> onLoaded(result.value)
+                is Success -> {
+                    onLoaded(result.value)
+                }
                 is Failure -> {
                     crashlyticsTracker.recordException(result.throwable).also {
                         logD("Error loading stationary: ${result.throwable.message}")
@@ -172,7 +187,9 @@ internal class MapEventsStoreFactory(
     private suspend fun subscribeForUserCount(onLoaded: (Int) -> Unit) {
         userCountRepository.loadAsFlow().collect { result ->
             when (result) {
-                is Success -> onLoaded(result.value)
+                is Success -> {
+                    onLoaded(result.value)
+                }
                 is Failure -> {
                     crashlyticsTracker.recordException(result.throwable).also {
                         logD("Error loading user count: ${result.throwable.message}")

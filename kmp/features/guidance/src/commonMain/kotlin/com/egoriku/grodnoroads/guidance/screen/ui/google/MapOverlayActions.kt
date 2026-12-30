@@ -66,9 +66,10 @@ fun MapOverlayActions(
             onClick = rotateToNorth,
             imageVector = GrodnoRoads.Outlined.Compass,
             enabled = shouldShowCompass,
-            modifier = Modifier.graphicsLayer {
-                alpha = if (shouldShowCompass) 1f else 0f
-            }
+            modifier =
+                Modifier.graphicsLayer {
+                    alpha = if (shouldShowCompass) 1f else 0f
+                }
         )
     }
 }
@@ -82,21 +83,22 @@ private fun shouldShowCompass(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun MapOverlayActionsPreview() = GrodnoRoadsM3ThemePreview {
-    var bearing by rememberMutableState { 190f }
+private fun MapOverlayActionsPreview() =
+    GrodnoRoadsM3ThemePreview {
+        var bearing by rememberMutableState { 190f }
 
-    LaunchedEffect(bearing) {
-        delay(3.seconds)
-        bearing = Random.nextDouble(0.0, 359.0).toFloat()
+        LaunchedEffect(bearing) {
+            delay(3.seconds)
+            bearing = Random.nextDouble(0.0, 359.0).toFloat()
+        }
+
+        MapOverlayActions(
+            modifier = Modifier.padding(32.dp),
+            zoomIn = {},
+            zoomOut = {},
+            rotateToNorth = { bearing = 0f },
+            bearing = bearing,
+            appMode = AppMode.Default,
+            onLocationRequestStateChange = {}
+        )
     }
-
-    MapOverlayActions(
-        modifier = Modifier.padding(32.dp),
-        zoomIn = {},
-        zoomOut = {},
-        rotateToNorth = { bearing = 0f },
-        bearing = bearing,
-        appMode = AppMode.Default,
-        onLocationRequestStateChange = {}
-    )
-}

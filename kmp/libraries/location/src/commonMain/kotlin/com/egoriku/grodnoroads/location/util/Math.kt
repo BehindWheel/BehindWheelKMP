@@ -9,7 +9,6 @@ import kotlin.math.sqrt
 import kotlin.math.tan
 
 internal object Math {
-
     private const val DEGREES_TO_RADIANS = 0.017453292519943295
     private const val RADIANS_TO_DEGREES = 57.29577951308232
 
@@ -17,14 +16,21 @@ internal object Math {
 
     fun toDegrees(angrad: Double): Double = angrad * RADIANS_TO_DEGREES
 
-    fun wrap(n: Double, min: Double, max: Double): Double {
+    fun wrap(
+        n: Double,
+        min: Double,
+        max: Double
+    ): Double {
         return when {
             n >= min && n < max -> n
             else -> mod(x = n - min, m = max - min) + min
         }
     }
 
-    fun mod(x: Double, m: Double): Double {
+    fun mod(
+        x: Double,
+        m: Double
+    ): Double {
         return (x % m + m) % m
     }
 
@@ -38,7 +44,11 @@ internal object Math {
     /**
      * Returns hav() of distance from (lat1, lng1) to (lat2, lng2) on the unit sphere.
      */
-    fun havDistance(lat1: Double, lat2: Double, dLng: Double): Double {
+    fun havDistance(
+        lat1: Double,
+        lat2: Double,
+        dLng: Double
+    ): Double {
         return hav(lat1 - lat2) + hav(dLng) * cos(lat1) * cos(lat2)
     }
 

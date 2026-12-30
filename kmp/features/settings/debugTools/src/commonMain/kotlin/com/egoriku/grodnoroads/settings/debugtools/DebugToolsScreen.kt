@@ -26,33 +26,46 @@ fun DebugToolsScreen(
     Children(
         modifier = modifier,
         stack = stack,
-        animation = backAnimation(
-            backHandler = debugToolsComponent.backHandler,
-            onBack = debugToolsComponent::onBack
-        )
+        animation =
+            backAnimation(
+                backHandler = debugToolsComponent.backHandler,
+                onBack = debugToolsComponent::onBack
+            )
     ) {
         when (val child = it.instance) {
-            is Child.Root -> DebugToolsRootScreen(
-                debugToolsRootComponent = child.component,
-                onBack = onBack
-            )
-            is Child.UIKit -> UIKitScreen(
-                onBack = debugToolsComponent::onBack
-            )
-            is Child.DataStoreEdit -> DataStoreEditScreen(
-                dataStoreEditComponent = child.component,
-                onBack = debugToolsComponent::onBack
-            )
-            is Child.Palette -> PaletteScreen(
-                onBack = debugToolsComponent::onBack
-            )
-            is Child.Auth -> AuthScreen(
-                authComponent = child.component,
-                onBack = debugToolsComponent::onBack
-            )
-            is Child.SpecialEvents -> SpecialEventScreen(
-                onBack = debugToolsComponent::onBack
-            )
+            is Child.Root -> {
+                DebugToolsRootScreen(
+                    debugToolsRootComponent = child.component,
+                    onBack = onBack
+                )
+            }
+            is Child.UIKit -> {
+                UIKitScreen(
+                    onBack = debugToolsComponent::onBack
+                )
+            }
+            is Child.DataStoreEdit -> {
+                DataStoreEditScreen(
+                    dataStoreEditComponent = child.component,
+                    onBack = debugToolsComponent::onBack
+                )
+            }
+            is Child.Palette -> {
+                PaletteScreen(
+                    onBack = debugToolsComponent::onBack
+                )
+            }
+            is Child.Auth -> {
+                AuthScreen(
+                    authComponent = child.component,
+                    onBack = debugToolsComponent::onBack
+                )
+            }
+            is Child.SpecialEvents -> {
+                SpecialEventScreen(
+                    onBack = debugToolsComponent::onBack
+                )
+            }
         }
     }
 }

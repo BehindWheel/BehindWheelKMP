@@ -26,28 +26,30 @@ fun SpeedLimitSign(
     modifier: Modifier = Modifier,
     fontSize: TextUnit = TextUnit.Unspecified
 ) {
-    val borderSize = when (fontSize) {
-        TextUnit.Unspecified -> 3.dp
-        else -> 5.dp
-    }
+    val borderSize =
+        when (fontSize) {
+            TextUnit.Unspecified -> 3.dp
+            else -> 5.dp
+        }
 
     Box(
-        modifier = modifier
-            .background(Color.White, shape = CircleShape)
-            .border(borderSize, Color.Red, CircleShape)
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
+        modifier =
+            modifier
+                .background(Color.White, shape = CircleShape)
+                .border(borderSize, Color.Red, CircleShape)
+                .layout { measurable, constraints ->
+                    val placeable = measurable.measure(constraints)
 
-                val currentHeight = placeable.height
-                var heightCircle = currentHeight
-                if (placeable.width > heightCircle) {
-                    heightCircle = placeable.width
-                }
+                    val currentHeight = placeable.height
+                    var heightCircle = currentHeight
+                    if (placeable.width > heightCircle) {
+                        heightCircle = placeable.width
+                    }
 
-                layout(heightCircle, heightCircle) {
-                    placeable.placeRelative(0, (heightCircle - currentHeight) / 2)
-                }
-            },
+                    layout(heightCircle, heightCircle) {
+                        placeable.placeRelative(0, (heightCircle - currentHeight) / 2)
+                    }
+                },
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -56,19 +58,19 @@ fun SpeedLimitSign(
             color = Color.Black,
             fontSize = fontSize,
             fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .padding(
-                    when (fontSize) {
-                        TextUnit.Unspecified -> 4.dp
-                        else -> fontSize.value.dp / 2f
-                    }
-                )
-                .defaultMinSize(
-                    when (fontSize) {
-                        TextUnit.Unspecified -> 24.dp
-                        else -> fontSize.value.dp * 1.5f
-                    }
-                )
+            modifier =
+                Modifier
+                    .padding(
+                        when (fontSize) {
+                            TextUnit.Unspecified -> 4.dp
+                            else -> fontSize.value.dp / 2f
+                        }
+                    ).defaultMinSize(
+                        when (fontSize) {
+                            TextUnit.Unspecified -> 24.dp
+                            else -> fontSize.value.dp * 1.5f
+                        }
+                    )
         )
     }
 }

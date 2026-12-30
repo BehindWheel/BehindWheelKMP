@@ -38,15 +38,15 @@ fun CheckBoxListItem(
     onCheckedChange: (Boolean) -> Unit
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .toggleable(
-                value = isChecked,
-                role = Role.Checkbox,
-                onValueChange = onCheckedChange
-            )
-            .padding(paddingValues)
-            .padding(start = 6.dp, end = 20.dp),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .toggleable(
+                    value = isChecked,
+                    role = Role.Checkbox,
+                    onValueChange = onCheckedChange
+                ).padding(paddingValues)
+                .padding(start = 6.dp, end = 20.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Checkbox(
@@ -54,9 +54,10 @@ fun CheckBoxListItem(
             onCheckedChange = onCheckedChange
         )
         Text(
-            modifier = Modifier
-                .padding(vertical = 8.dp)
-                .weight(1f),
+            modifier =
+                Modifier
+                    .padding(vertical = 8.dp)
+                    .weight(1f),
             text = text,
             style = MaterialTheme.typography.bodyMedium
         )
@@ -73,20 +74,21 @@ fun CheckBoxListItem(
 
 @PreviewGrodnoRoads
 @Composable
-private fun CheckBoxListItemPreview() = GrodnoRoadsM3ThemePreview {
-    var state by rememberMutableState { true }
+private fun CheckBoxListItemPreview() =
+    GrodnoRoadsM3ThemePreview {
+        var state by rememberMutableState { true }
 
-    Column {
-        CheckBoxListItem(
-            text = "Мобильная камера",
-            isChecked = state,
-            imageVector = GrodnoRoads.Colored.MobileCamera,
-            onCheckedChange = { state = it }
-        )
-        CheckBoxListItem(
-            text = "Не показывать сегодня",
-            isChecked = state,
-            onCheckedChange = { state = it }
-        )
+        Column {
+            CheckBoxListItem(
+                text = "Мобильная камера",
+                isChecked = state,
+                imageVector = GrodnoRoads.Colored.MobileCamera,
+                onCheckedChange = { state = it }
+            )
+            CheckBoxListItem(
+                text = "Не показывать сегодня",
+                isChecked = state,
+                onCheckedChange = { state = it }
+            )
+        }
     }
-}

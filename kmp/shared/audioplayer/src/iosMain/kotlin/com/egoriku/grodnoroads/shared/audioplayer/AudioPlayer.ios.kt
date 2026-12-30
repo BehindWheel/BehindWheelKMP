@@ -34,11 +34,15 @@ actual class AudioPlayer {
     private val soundQueue = mutableListOf<Sound>()
     private var isPlaying = false
 
-    private val delegate = object : NSObject(), AVAudioPlayerDelegateProtocol {
-        override fun audioPlayerDidFinishPlaying(player: AVAudioPlayer, successfully: Boolean) {
-            enqueueNextSound()
+    private val delegate =
+        object : NSObject(), AVAudioPlayerDelegateProtocol {
+            override fun audioPlayerDidFinishPlaying(
+                player: AVAudioPlayer,
+                successfully: Boolean
+            ) {
+                enqueueNextSound()
+            }
         }
-    }
 
     private val audioSession = AVAudioSession.sharedInstance()
 
@@ -65,10 +69,11 @@ actual class AudioPlayer {
     actual fun playSound(sound: Sound) {
         scope.launch {
             audioSession.setActive(active = true, error = null)
-            audioPlayer = AVAudioPlayer(
-                contentsOfURL = NSURL.fileURLWithPath(sound.uri),
-                error = null
-            )
+            audioPlayer =
+                AVAudioPlayer(
+                    contentsOfURL = NSURL.fileURLWithPath(sound.uri),
+                    error = null
+                )
             audioPlayer?.delegate = delegate
             audioPlayer?.play()
         }
@@ -84,19 +89,20 @@ actual class AudioPlayer {
     }
 
     private fun enqueueNextSound() {
-        isPlaying = when {
-            soundQueue.isNotEmpty() -> {
-                playSound(soundQueue.removeAt(0))
-                true
+        isPlaying =
+            when {
+                soundQueue.isNotEmpty() -> {
+                    playSound(soundQueue.removeAt(0))
+                    true
+                }
+                else -> {
+                    audioSession.setActive(
+                        active = false,
+                        withOptions = AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation,
+                        error = null
+                    )
+                    false
+                }
             }
-            else -> {
-                audioSession.setActive(
-                    active = false,
-                    withOptions = AVAudioSessionSetActiveOptionNotifyOthersOnDeactivation,
-                    error = null
-                )
-                false
-            }
-        }
     }
 }

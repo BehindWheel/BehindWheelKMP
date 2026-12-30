@@ -28,10 +28,11 @@ fun PrimaryCircleButton(
     enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit
 ) {
-    val buttonSize = when (size) {
-        Large -> 56.dp
-        Small -> 48.dp
-    }
+    val buttonSize =
+        when (size) {
+            Large -> 56.dp
+            Small -> 48.dp
+        }
     Button(
         contentPadding = PaddingValues(0.dp),
         elevation = ButtonDefaults.buttonElevation(defaultElevation = 6.dp),
@@ -44,22 +45,23 @@ fun PrimaryCircleButton(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun PrimaryCircleButtonPreview() = GrodnoRoadsM3ThemePreview {
-    Column(
-        modifier = Modifier.padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        PrimaryCircleButton(size = Large, onClick = {}) {
-            Icon(
-                imageVector = GrodnoRoads.Outlined.ArrowRight,
-                contentDescription = null
-            )
-        }
-        PrimaryCircleButton(size = Small, onClick = {}) {
-            Icon(
-                imageVector = GrodnoRoads.Outlined.ArrowRight,
-                contentDescription = null
-            )
+private fun PrimaryCircleButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            PrimaryCircleButton(size = Large, onClick = {}) {
+                Icon(
+                    imageVector = GrodnoRoads.Outlined.ArrowRight,
+                    contentDescription = null
+                )
+            }
+            PrimaryCircleButton(size = Small, onClick = {}) {
+                Icon(
+                    imageVector = GrodnoRoads.Outlined.ArrowRight,
+                    contentDescription = null
+                )
+            }
         }
     }
-}

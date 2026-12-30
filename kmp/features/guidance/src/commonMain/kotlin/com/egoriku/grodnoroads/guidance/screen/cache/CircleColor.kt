@@ -16,11 +16,12 @@ import com.egoriku.grodnoroads.guidance.screen.cache.MarkerCache.AvailableMarker
 import com.egoriku.grodnoroads.guidance.screen.cache.MarkerCache.AvailableMarkers.WildAnimals
 
 val AvailableMarkers.circleColor: Color
-    get() = when (this) {
-        Stationary, StationarySmall -> Color(0xFF232F34)
-        Mobile, MobileSmall -> Color(0xFFFFD666)
-        MediumSpeed, MediumSpeedSmall -> Color(0xFFFFB366)
-        Police -> Color(0xFF2053B9)
-        RoadIncident, CarCrash, TrafficJam, WildAnimals -> Color(0xFFB3261E)
-        NavigationArrow -> error("No circle color defined for $this")
-    }
+    get() =
+        when (this) {
+            Stationary, StationarySmall -> Color(0xFF232F34)
+            Mobile, MobileSmall -> Color(0xFFFFD666)
+            MediumSpeed, MediumSpeedSmall -> Color(0xFFFFB366)
+            Police -> Color(0xFF2053B9)
+            RoadIncident, CarCrash, TrafficJam, WildAnimals -> Color(0xFFB3261E)
+            NavigationArrow -> error("No circle color defined for $this")
+        }

@@ -7,14 +7,15 @@ import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.factoryOf
 import org.koin.dsl.module
 
-val changelogModule = module {
-    factoryOf(::ChangelogRepositoryImpl) { bind<ChangelogRepository>() }
+val changelogModule =
+    module {
+        factoryOf(::ChangelogRepositoryImpl) { bind<ChangelogRepository>() }
 
-    factory {
-        ChangelogStoreFactory(
-            storeFactory = get(),
-            changelogRepository = get(),
-            crashlyticsTracker = get()
-        ).create()
+        factory {
+            ChangelogStoreFactory(
+                storeFactory = get(),
+                changelogRepository = get(),
+                crashlyticsTracker = get()
+            ).create()
+        }
     }
-}

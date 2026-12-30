@@ -39,10 +39,11 @@ fun DialogButton(
             Text(
                 modifier = Modifier.padding(vertical = 8.dp),
                 text = text,
-                color = when {
-                    enabled -> MaterialTheme.colorScheme.onSurface
-                    else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f)
-                }
+                color =
+                    when {
+                        enabled -> MaterialTheme.colorScheme.onSurface
+                        else -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.2f)
+                    }
             )
         }
     }
@@ -50,20 +51,21 @@ fun DialogButton(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewDialogButtonPreview() = GrodnoRoadsM3ThemePreview {
-    Column {
-        DialogButton(
-            modifier = Modifier.fillMaxWidth(),
-            text = stringResource(Res.string.ok)
-        ) {}
-        DialogButton(
-            modifier = Modifier.fillMaxWidth(),
-            text = stringResource(Res.string.cancel)
-        ) {}
-        DialogButton(
-            modifier = Modifier.fillMaxWidth(),
-            text = stringResource(Res.string.cancel),
-            enabled = false
-        ) {}
+private fun PreviewDialogButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column {
+            DialogButton(
+                modifier = Modifier.fillMaxWidth(),
+                text = stringResource(Res.string.ok)
+            ) {}
+            DialogButton(
+                modifier = Modifier.fillMaxWidth(),
+                text = stringResource(Res.string.cancel)
+            ) {}
+            DialogButton(
+                modifier = Modifier.fillMaxWidth(),
+                text = stringResource(Res.string.cancel),
+                enabled = false
+            ) {}
+        }
     }
-}

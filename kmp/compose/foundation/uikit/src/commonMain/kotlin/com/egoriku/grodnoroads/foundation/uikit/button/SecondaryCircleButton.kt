@@ -27,9 +27,10 @@ fun SecondaryCircleButton(
     OutlinedButton(
         contentPadding = PaddingValues(0.dp),
         modifier = modifier.size(48.dp, 48.dp),
-        colors = ButtonDefaults.outlinedButtonColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
+        colors =
+            ButtonDefaults.outlinedButtonColors(
+                containerColor = MaterialTheme.colorScheme.surface
+            ),
         enabled = enabled,
         onClick = onClick,
         content = content
@@ -38,13 +39,14 @@ fun SecondaryCircleButton(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun SecondaryButtonPreview() = GrodnoRoadsM3ThemePreview {
-    Box(modifier = Modifier.padding(16.dp)) {
-        SecondaryCircleButton(onClick = {}) {
-            Icon(
-                imageVector = GrodnoRoads.Outlined.ArrowRight,
-                contentDescription = null
-            )
+private fun SecondaryButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Box(modifier = Modifier.padding(16.dp)) {
+            SecondaryCircleButton(onClick = {}) {
+                Icon(
+                    imageVector = GrodnoRoads.Outlined.ArrowRight,
+                    contentDescription = null
+                )
+            }
         }
     }
-}

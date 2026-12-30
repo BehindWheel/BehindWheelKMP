@@ -16,10 +16,11 @@ import org.koin.core.component.get
 fun buildCitySelectorComponent(
     componentContext: ComponentContext,
     onFinishIntro: () -> Unit
-): CitySelectorComponent = CitySelectorComponentImpl(
-    componentContext = componentContext,
-    onFinishIntro = onFinishIntro
-)
+): CitySelectorComponent =
+    CitySelectorComponentImpl(
+        componentContext = componentContext,
+        onFinishIntro = onFinishIntro
+    )
 
 internal class CitySelectorComponentImpl(
     componentContext: ComponentContext,
@@ -27,7 +28,6 @@ internal class CitySelectorComponentImpl(
 ) : CitySelectorComponent,
     ComponentContext by componentContext,
     KoinComponent {
-
     private val citySelectorStore: CitySelectorStore = instanceKeeper.getStore(::get)
 
     override val state = citySelectorStore.stateFlow(lifecycle)
@@ -46,7 +46,8 @@ internal class CitySelectorComponentImpl(
         citySelectorStore.accept(Intent.Modify(preference))
     }
 
-    private fun bindLabel(label: Label) = when (label) {
-        is Label.FinishIntro -> onFinishIntro()
-    }
+    private fun bindLabel(label: Label) =
+        when (label) {
+            is Label.FinishIntro -> onFinishIntro()
+        }
 }

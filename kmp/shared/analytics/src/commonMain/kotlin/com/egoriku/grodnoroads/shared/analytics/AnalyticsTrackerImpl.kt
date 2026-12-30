@@ -12,12 +12,14 @@ import dev.gitlive.firebase.analytics.logEvent
 internal class AnalyticsTrackerImpl(
     private val firebaseAnalytics: FirebaseAnalytics
 ) : AnalyticsTracker {
-
     override fun trackOpenMarkerInfoDialog() {
         firebaseAnalytics.logEvent(EVENT_OPEN_MARKER_INFO_DIALOG)
     }
 
-    override fun eventReportAction(eventType: String, shortMessage: String) {
+    override fun eventReportAction(
+        eventType: String,
+        shortMessage: String
+    ) {
         firebaseAnalytics.logEvent(AnalyticsEvent.EVENT_REPORT_ACTION) {
             param(AnalyticsEvent.PARAM_EVENT_TYPE, eventType)
             param(PARAM_SHORT_MESSAGE, shortMessage)
@@ -26,7 +28,10 @@ internal class AnalyticsTrackerImpl(
 
     override fun mobileCameraReport() = firebaseAnalytics.logEvent(EVENT_REPORT_MOBILE_CAMERA)
 
-    override fun trackInAppUpdateError(errorCode: Int, errorMessage: String) {
+    override fun trackInAppUpdateError(
+        errorCode: Int,
+        errorMessage: String
+    ) {
         firebaseAnalytics.logEvent(EVENT_IN_APP_UPDATE_ERROR) {
             param(PARAM_ERROR_CODE, errorCode.toLong())
             param(PARAM_ERROR_MESSAGE, errorMessage)

@@ -43,24 +43,26 @@ class SheetCloseBehaviour(
     private val onResult: () -> Unit
 ) {
     fun cancel() {
-        scope.launch {
-            sheetState.hide()
-        }.invokeOnCompletion {
-            if (!sheetState.isVisible) {
-                onCancel()
+        scope
+            .launch {
+                sheetState.hide()
+            }.invokeOnCompletion {
+                if (!sheetState.isVisible) {
+                    onCancel()
+                }
             }
-        }
     }
 
     fun hideWithResult() {
-        scope.launch {
-            onResult()
-            sheetState.hide()
-        }.invokeOnCompletion {
-            if (!sheetState.isVisible) {
-                onCancel()
+        scope
+            .launch {
+                onResult()
+                sheetState.hide()
+            }.invokeOnCompletion {
+                if (!sheetState.isVisible) {
+                    onCancel()
+                }
             }
-        }
     }
 }
 
@@ -85,10 +87,11 @@ fun BasicModalBottomSheet(
                 content = content
             )
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(footerPadding)
-                    .padding(bottom = paddingValues.calculateBottomPadding()),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(footerPadding)
+                        .padding(bottom = paddingValues.calculateBottomPadding()),
                 content = footer
             )
         }

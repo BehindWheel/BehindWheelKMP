@@ -21,7 +21,6 @@ private const val MINIMUM_DISTANCE_FOR_ANIMATION = 5
 abstract class MapUpdaterBase :
     MapUpdater,
     MapStateUpdater {
-
     protected val scope: CoroutineScope = CoroutineScope(Dispatchers.Main)
 
     protected var minZoom = -1f
@@ -66,25 +65,38 @@ abstract class MapUpdaterBase :
 
     protected fun shouldZoomOut(): Boolean = currentZoom > minZoom
 
-    protected fun updateLastLocationAndZoom(location: LatLng, zoom: Float) {
+    protected fun updateLastLocationAndZoom(
+        location: LatLng,
+        zoom: Float
+    ) {
         lastZoom = zoom
         lastLocation = location
     }
 
     protected abstract fun Projection.getCenterLocation(): LatLng
+
     protected abstract fun Projection.getOffsetLocation(): LatLng
 
-    protected abstract fun animateShadowCamera(shadowTarget: LatLng, bearing: Double, zoom: Float)
+    protected abstract fun animateShadowCamera(
+        shadowTarget: LatLng,
+        bearing: Double,
+        zoom: Float
+    )
 
-    fun animateWithShadowPoint(target: LatLng, zoom: Float, bearing: Double) {
+    fun animateWithShadowPoint(
+        target: LatLng,
+        zoom: Float,
+        bearing: Double
+    ) {
         val projection = projection
-        val shadowTarget = calculateShadowTargetOrNull(
-            target = target,
-            zoom = zoom,
-            bearing = bearing,
-            getCenterLocation = { projection.getCenterLocation() },
-            getOffsetLocation = { projection.getOffsetLocation() }
-        ) ?: return
+        val shadowTarget =
+            calculateShadowTargetOrNull(
+                target = target,
+                zoom = zoom,
+                bearing = bearing,
+                getCenterLocation = { projection.getCenterLocation() },
+                getOffsetLocation = { projection.getOffsetLocation() }
+            ) ?: return
 
         animateShadowCamera(shadowTarget, bearing, zoom)
     }

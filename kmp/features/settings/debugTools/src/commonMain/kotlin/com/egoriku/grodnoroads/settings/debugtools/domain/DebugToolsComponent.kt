@@ -10,17 +10,27 @@ import kotlinx.coroutines.flow.StateFlow
 
 @Stable
 interface DebugToolsComponent : BackHandlerOwner {
-
     val childStack: StateFlow<ChildStack<*, Child>>
 
     fun onBack()
 
     sealed interface Child {
-        data class Root(val component: DebugToolsRootComponent) : Child
+        data class Root(
+            val component: DebugToolsRootComponent
+        ) : Child
+
         data object UIKit : Child
-        data class DataStoreEdit(val component: DataStoreEditComponent) : Child
+
+        data class DataStoreEdit(
+            val component: DataStoreEditComponent
+        ) : Child
+
         data object Palette : Child
-        data class Auth(val component: AuthComponent) : Child
+
+        data class Auth(
+            val component: AuthComponent
+        ) : Child
+
         data object SpecialEvents : Child
     }
 }

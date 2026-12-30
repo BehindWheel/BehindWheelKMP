@@ -57,14 +57,15 @@ fun ClickableIntRange(
 
     Row(modifier) {
         Icon(
-            modifier = Modifier
-                .unboundClickable {
-                    val decrement = value - step
-                    when {
-                        decrement >= min -> onValueChange(decrement)
-                        else -> isError = true
-                    }
-                },
+            modifier =
+                Modifier
+                    .unboundClickable {
+                        val decrement = value - step
+                        when {
+                            decrement >= min -> onValueChange(decrement)
+                            else -> isError = true
+                        }
+                    },
             imageVector = GrodnoRoads.Outlined.RemoveCircle,
             contentDescription = null
         )
@@ -102,31 +103,33 @@ fun ClickableIntRange(
                 launch {
                     offsetX.animateTo(
                         targetValue = 0f,
-                        animationSpec = keyframes {
-                            durationMillis = 600
-                            val easing = FastOutLinearInEasing
-                            for (i in 1..8) {
-                                val x = when (i % 3) {
-                                    0 -> 4f
-                                    1 -> -4f
-                                    else -> 0f
+                        animationSpec =
+                            keyframes {
+                                durationMillis = 600
+                                val easing = FastOutLinearInEasing
+                                for (i in 1..8) {
+                                    val x =
+                                        when (i % 3) {
+                                            0 -> 4f
+                                            1 -> -4f
+                                            else -> 0f
+                                        }
+                                    x at durationMillis / 10 * i using easing
                                 }
-                                x at durationMillis / 10 * i using easing
                             }
-                        }
                     )
                 }
             }
 
             Text(
-                modifier = Modifier
-                    .padding(horizontal = 8.dp)
-                    .offset {
-                        IntOffset(offsetX.value.toInt(), 0)
-                    }
-                    .pointerInput(Unit) {
-                        detectTapGestures(onLongPress = { onLongClick() })
-                    },
+                modifier =
+                    Modifier
+                        .padding(horizontal = 8.dp)
+                        .offset {
+                            IntOffset(offsetX.value.toInt(), 0)
+                        }.pointerInput(Unit) {
+                            detectTapGestures(onLongPress = { onLongClick() })
+                        },
                 text = formatter(targetCount),
                 color = color,
                 style = MaterialTheme.typography.titleSmall
@@ -134,14 +137,15 @@ fun ClickableIntRange(
         }
 
         Icon(
-            modifier = Modifier
-                .unboundClickable {
-                    val increment = value + step
-                    when {
-                        increment <= max -> onValueChange(increment)
-                        else -> isError = true
-                    }
-                },
+            modifier =
+                Modifier
+                    .unboundClickable {
+                        val increment = value + step
+                        when {
+                            increment <= max -> onValueChange(increment)
+                            else -> isError = true
+                        }
+                    },
             imageVector = GrodnoRoads.Outlined.AddCircle,
             contentDescription = null
         )
@@ -150,19 +154,20 @@ fun ClickableIntRange(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun ClickableIntRangePreview() = GrodnoRoadsM3ThemePreview {
-    Box(modifier = Modifier.size(200.dp, 50.dp)) {
-        var value by rememberMutableState { 500 }
+private fun ClickableIntRangePreview() =
+    GrodnoRoadsM3ThemePreview {
+        Box(modifier = Modifier.size(200.dp, 50.dp)) {
+            var value by rememberMutableState { 500 }
 
-        ClickableIntRange(
-            modifier = Modifier.align(Center),
-            min = 200,
-            max = 1000,
-            step = 100,
-            value = value,
-            onLongClick = {},
-            onValueChange = { value = it },
-            formatter = { "$it meters" }
-        )
+            ClickableIntRange(
+                modifier = Modifier.align(Center),
+                min = 200,
+                max = 1000,
+                step = 100,
+                value = value,
+                onLongClick = {},
+                onValueChange = { value = it },
+                formatter = { "$it meters" }
+            )
+        }
     }
-}

@@ -39,12 +39,13 @@ actual fun WithLocationRequester(
 ) {
     val scope = rememberCoroutineScope()
     val locationDelegate = remember { LocationManagerDelegate() }
-    val locationRequester = remember {
-        LocationRequester(
-            locationDelegate = locationDelegate,
-            scope = scope
-        )
-    }
+    val locationRequester =
+        remember {
+            LocationRequester(
+                locationDelegate = locationDelegate,
+                scope = scope
+            )
+        }
 
     LaunchedEffect(Unit) {
         locationRequester.events
@@ -86,17 +87,24 @@ class LocationRequester(
     private suspend fun provideLocationPermission(status: CLAuthorizationStatus): LocationRequestStatus {
         return when (status) {
             kCLAuthorizationStatusAuthorizedAlways,
-            kCLAuthorizationStatusAuthorizedWhenInUse -> LocationRequestStatus.PermissionGranted
+            kCLAuthorizationStatusAuthorizedWhenInUse -> {
+                LocationRequestStatus.PermissionGranted
+            }
             kCLAuthorizationStatusNotDetermined -> {
                 mutex.withLock {
-                    val newStatus = suspendCoroutine { continuation ->
-                        locationDelegate.requestLocationAccess { continuation.resume(it) }
-                    }
+                    val newStatus =
+                        suspendCoroutine { continuation ->
+                            locationDelegate.requestLocationAccess { continuation.resume(it) }
+                        }
                     provideLocationPermission(newStatus)
                 }
             }
-            kCLAuthorizationStatusDenied -> LocationRequestStatus.PermissionDenied
-            else -> error("unknown location authorization status $status")
+            kCLAuthorizationStatusDenied -> {
+                LocationRequestStatus.PermissionDenied
+            }
+            else -> {
+                error("unknown location authorization status $status")
+            }
         }
     }
 }
@@ -104,7 +112,6 @@ class LocationRequester(
 class LocationManagerDelegate :
     NSObject(),
     CLLocationManagerDelegateProtocol {
-
     private val locationManager = CLLocationManager()
     private var callback: ((CLAuthorizationStatus) -> Unit)? = null
 

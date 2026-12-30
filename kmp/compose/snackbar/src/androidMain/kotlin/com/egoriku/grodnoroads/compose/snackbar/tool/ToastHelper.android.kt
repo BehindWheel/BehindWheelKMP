@@ -6,7 +6,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
 import com.egoriku.grodnoroads.extensions.toast
 
-actual class ToastHelper(private val context: Context) {
+actual class ToastHelper(
+    private val context: Context
+) {
     actual fun show(string: String) {
         context.toast(string)
     }

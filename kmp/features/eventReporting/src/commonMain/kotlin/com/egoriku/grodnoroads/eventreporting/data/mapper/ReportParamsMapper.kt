@@ -10,11 +10,13 @@ import com.egoriku.grodnoroads.shared.models.reporting.ReportParams.EventReport
 import com.egoriku.grodnoroads.shared.models.reporting.ReportParams.MobileCameraReport
 
 internal object ReportEventMapper : (LatLng, EventReport) -> ReportsDTO {
-
     private val currentTime: Long
         get() = DateTime.currentTimeMillis()
 
-    override fun invoke(latLng: LatLng, eventReport: EventReport): ReportsDTO {
+    override fun invoke(
+        latLng: LatLng,
+        eventReport: EventReport
+    ): ReportsDTO {
         return ReportsDTO(
             timestamp = currentTime,
             type = eventReport.mapEventType.type,
@@ -28,8 +30,10 @@ internal object ReportEventMapper : (LatLng, EventReport) -> ReportsDTO {
 }
 
 internal object MobileCameraReportMapper : (LatLng, MobileCameraReport) -> MobileCameraDTO {
-
-    override fun invoke(latLng: LatLng, cameraReport: MobileCameraReport): MobileCameraDTO {
+    override fun invoke(
+        latLng: LatLng,
+        cameraReport: MobileCameraReport
+    ): MobileCameraDTO {
         return MobileCameraDTO(
             id = Uuid.random(),
             name = cameraReport.cameraInfo,

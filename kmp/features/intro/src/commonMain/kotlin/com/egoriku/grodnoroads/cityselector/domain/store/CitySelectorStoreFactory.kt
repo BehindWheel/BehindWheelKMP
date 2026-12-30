@@ -27,45 +27,46 @@ internal class CitySelectorStoreFactory(
     private val storeFactory: StoreFactory,
     private val dataStore: DataStore<Preferences>
 ) {
-
-    fun create(): CitySelectorStore = object :
-        CitySelectorStore,
-        Store<Intent, State, Label> by storeFactory.create(
-            initialState = State(),
-            executorFactory = coroutineExecutorFactory(Dispatchers.Main) {
-                onAction<Unit> {
-                    dataStore.data
-                        .map { it.defaultCity }
-                        .distinctUntilChanged()
-                        .onEach {
-                            dispatch(Message.OnUpdateCity(it))
+    fun create(): CitySelectorStore =
+        object :
+            CitySelectorStore,
+            Store<Intent, State, Label> by storeFactory.create(
+                initialState = State(),
+                executorFactory =
+                    coroutineExecutorFactory(Dispatchers.Main) {
+                        onAction<Unit> {
+                            dataStore.data
+                                .map { it.defaultCity }
+                                .distinctUntilChanged()
+                                .onEach {
+                                    dispatch(Message.OnUpdateCity(it))
+                                }
                         }
-                }
-                onIntent<CompleteIntro> {
-                    launch {
-                        dataStore.edit {
-                            showIntro(false)
-                        }
-                        publish(Label.FinishIntro)
-                    }
-                }
-                onIntent<Modify> {
-                    val preference = it.preference
-
-                    launch {
-                        dataStore.edit {
-                            when (preference) {
-                                is DefaultCity -> updateDefaultCity(preference.current.cityName)
+                        onIntent<CompleteIntro> {
+                            launch {
+                                dataStore.edit {
+                                    showIntro(false)
+                                }
+                                publish(Label.FinishIntro)
                             }
                         }
+                        onIntent<Modify> {
+                            val preference = it.preference
+
+                            launch {
+                                dataStore.edit {
+                                    when (preference) {
+                                        is DefaultCity -> updateDefaultCity(preference.current.cityName)
+                                    }
+                                }
+                            }
+                        }
+                    },
+                bootstrapper = SimpleBootstrapper(Unit),
+                reducer = { message: Message ->
+                    when (message) {
+                        is Message.OnUpdateCity -> copy(defaultCity = defaultCity.copy(current = message.city))
                     }
                 }
-            },
-            bootstrapper = SimpleBootstrapper(Unit),
-            reducer = { message: Message ->
-                when (message) {
-                    is Message.OnUpdateCity -> copy(defaultCity = defaultCity.copy(current = message.city))
-                }
-            }
-        ) {}
+            ) {}
 }

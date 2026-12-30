@@ -17,15 +17,17 @@ import com.arkivanov.essenty.backhandler.BackHandler
 actual fun <C : Any, T : Any> backAnimation(
     backHandler: BackHandler,
     onBack: () -> Unit
-): StackAnimation<C, T> = predictiveBackAnimation(
-    backHandler = backHandler,
-    fallbackAnimation = stackAnimation { _, _, direction ->
-        if (direction.isFront) {
-            slide() + fade()
-        } else {
-            scale(frontFactor = 1F, backFactor = 0.7F) + fade()
-        }
-    },
-    selector = { backEvent, _, _ -> androidPredictiveBackAnimatableV2(backEvent) },
-    onBack = onBack
-)
+): StackAnimation<C, T> =
+    predictiveBackAnimation(
+        backHandler = backHandler,
+        fallbackAnimation =
+            stackAnimation { _, _, direction ->
+                if (direction.isFront) {
+                    slide() + fade()
+                } else {
+                    scale(frontFactor = 1F, backFactor = 0.7F) + fade()
+                }
+            },
+        selector = { backEvent, _, _ -> androidPredictiveBackAnimatableV2(backEvent) },
+        onBack = onBack
+    )

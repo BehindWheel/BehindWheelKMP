@@ -6,13 +6,16 @@ import com.egoriku.grodnoroads.settings.map.domain.component.MapSettingsComponen
 import kotlinx.coroutines.flow.StateFlow
 
 class MapSettingsComponentPreview : MapSettingsComponent {
-
-    override val state: StateFlow<MapSettingState> = stateFlowOf {
-        MapSettingState(isLoading = false)
-    }
+    override val state: StateFlow<MapSettingState> =
+        stateFlowOf {
+            MapSettingState(isLoading = false)
+        }
 
     override fun modify(preference: MapPref) = Unit
+
     override fun reset(preference: MapPref) = Unit
+
     override fun openDialog(preference: MapPref) = Unit
+
     override fun closeDialog() = Unit
 }

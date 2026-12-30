@@ -44,18 +44,20 @@ private fun ActionButton(
     enabled: Boolean = true,
     icon: @Composable () -> Unit
 ) {
-    val shadowColor = when {
-        MaterialTheme.colorScheme.isLight -> MaterialTheme.colorScheme.outline
-        else -> Color.Black
-    }
+    val shadowColor =
+        when {
+            MaterialTheme.colorScheme.isLight -> MaterialTheme.colorScheme.outline
+            else -> Color.Black
+        }
     Surface(
-        modifier = modifier
-            .shadow(
-                elevation = 12.dp,
-                shape = RoundedCornerShape(10.dp),
-                ambientColor = shadowColor,
-                spotColor = shadowColor
-            ),
+        modifier =
+            modifier
+                .shadow(
+                    elevation = 12.dp,
+                    shape = RoundedCornerShape(10.dp),
+                    ambientColor = shadowColor,
+                    spotColor = shadowColor
+                ),
         shape = RoundedCornerShape(10.dp),
         enabled = enabled,
         onClick = onClick
@@ -68,10 +70,11 @@ private fun ActionButton(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun ActionButtonPreview() = GrodnoRoadsM3ThemePreview {
-    ActionButton(
-        modifier = Modifier.padding(16.dp),
-        imageVector = GrodnoRoads.Outlined.Geo,
-        onClick = {}
-    )
-}
+private fun ActionButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        ActionButton(
+            modifier = Modifier.padding(16.dp),
+            imageVector = GrodnoRoads.Outlined.Geo,
+            onClick = {}
+        )
+    }

@@ -51,11 +51,15 @@ import kotlinx.coroutines.launch
 
 private val bulletEmojis = listOf("🔸", "🐞")
 
-private fun continueBulletList(previous: TextFieldValue, current: TextFieldValue): TextFieldValue {
-    val insertedNewline = current.text.length == previous.text.length + 1 &&
-        current.selection.collapsed &&
-        current.selection.start > 0 &&
-        current.text[current.selection.start - 1] == '\n'
+private fun continueBulletList(
+    previous: TextFieldValue,
+    current: TextFieldValue
+): TextFieldValue {
+    val insertedNewline =
+        current.text.length == previous.text.length + 1 &&
+            current.selection.collapsed &&
+            current.selection.start > 0 &&
+            current.text[current.selection.start - 1] == '\n'
 
     if (!insertedNewline) {
         return current
@@ -114,10 +118,11 @@ fun ChangelogAddScreen(
     ) { paddingValues ->
         Box(modifier = Modifier.fillMaxSize()) {
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(16.dp),
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues)
+                        .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
                 PlatformSegmentedRow(
@@ -152,9 +157,10 @@ fun ChangelogAddScreen(
                 }
             }
             SnackbarHost(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(paddingValues),
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(paddingValues),
                 hostState = snackbarState,
                 paddingValues = PaddingValues(16.dp)
             )
@@ -212,27 +218,34 @@ private fun PlatformSegmentedRow(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun ChangelogAddScreenPreview() = GrodnoRoadsM3ThemePreview {
-    ChangelogAddScreen(changelogAddComponent = FakeChangelogAddComponent())
-}
+private fun ChangelogAddScreenPreview() =
+    GrodnoRoadsM3ThemePreview {
+        ChangelogAddScreen(changelogAddComponent = FakeChangelogAddComponent())
+    }
 
 private class FakeChangelogAddComponent : ChangelogAddComponent {
-    override val state = MutableStateFlow(
-        ChangelogAddComponent.State(
-            isEditing = false,
-            platform = Android,
-            versionName = "1.7.0",
-            notes = "Added new feature",
-            releaseDateMillis = 0L,
-            isSaving = false,
-            saveError = null
+    override val state =
+        MutableStateFlow(
+            ChangelogAddComponent.State(
+                isEditing = false,
+                platform = Android,
+                versionName = "1.7.0",
+                notes = "Added new feature",
+                releaseDateMillis = 0L,
+                isSaving = false,
+                saveError = null
+            )
         )
-    )
 
     override fun setPlatform(platform: ChangelogPlatform) = Unit
+
     override fun setVersionName(versionName: String) = Unit
+
     override fun setNotes(notes: String) = Unit
+
     override fun setReleaseDateMillis(millis: Long) = Unit
+
     override fun save() = Unit
+
     override fun onBack() = Unit
 }

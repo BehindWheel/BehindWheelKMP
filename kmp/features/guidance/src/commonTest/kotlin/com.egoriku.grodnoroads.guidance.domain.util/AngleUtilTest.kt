@@ -5,7 +5,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class AngleUtilTest {
-
     @Test
     fun `test possible values`() {
         assertTrue(isAngleInRange(190f, 10f, false))

@@ -95,9 +95,11 @@ fun ChangelogScreen(
     LaunchedEffect(Unit) {
         changelogComponent.labels.collect { label ->
             when (label) {
-                ChangelogComponent.Label.DeleteFailed -> snackbarState.show(
-                    SimpleMessage(title = Raw("Failed to delete entry"))
-                )
+                ChangelogComponent.Label.DeleteFailed -> {
+                    snackbarState.show(
+                        SimpleMessage(title = Raw("Failed to delete entry"))
+                    )
+                }
             }
         }
     }
@@ -139,9 +141,10 @@ fun ChangelogScreen(
             )
 
             SnackbarHost(
-                modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(paddingValues),
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .padding(paddingValues),
                 hostState = snackbarState
             )
         }
@@ -204,17 +207,23 @@ private fun ChangelogContent(
             label = "ChangelogContent"
         ) { targetContent ->
             when (targetContent) {
-                is Content.Loading -> ChangelogLoadingContent()
-                is Content.Error -> ChangelogErrorContent(
-                    errorType = targetContent.errorType,
-                    onRetry = onRetry
-                )
-                is Content.Loaded -> ChangelogLoadedContent(
-                    entries = targetContent.entries,
-                    allowedModify = allowedModify,
-                    onEditClick = onEditClick,
-                    onDeleteClick = onDeleteClick
-                )
+                is Content.Loading -> {
+                    ChangelogLoadingContent()
+                }
+                is Content.Error -> {
+                    ChangelogErrorContent(
+                        errorType = targetContent.errorType,
+                        onRetry = onRetry
+                    )
+                }
+                is Content.Loaded -> {
+                    ChangelogLoadedContent(
+                        entries = targetContent.entries,
+                        allowedModify = allowedModify,
+                        onEditClick = onEditClick,
+                        onDeleteClick = onDeleteClick
+                    )
+                }
             }
         }
     }
@@ -226,9 +235,10 @@ private fun PlatformFilterRow(
     onPlatformSelect: (ChangelogPlatform) -> Unit
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 16.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         FilterChip(
@@ -268,10 +278,11 @@ private fun ChangelogErrorContent(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Text(
-                text = when (errorType) {
-                    ErrorType.EmptyData -> stringResource(Res.string.changelog_empty_message)
-                    ErrorType.LoadFailed -> stringResource(Res.string.changelog_error_message)
-                },
+                text =
+                    when (errorType) {
+                        ErrorType.EmptyData -> stringResource(Res.string.changelog_empty_message)
+                        ErrorType.LoadFailed -> stringResource(Res.string.changelog_error_message)
+                    },
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -293,17 +304,17 @@ private fun ChangelogLoadedContent(
     LazyVerticalStaggeredGrid(
         modifier = Modifier.fillMaxSize(),
         columns = StaggeredGridCells.Adaptive(250.dp),
-        contentPadding = WindowInsets
-            .navigationBars
-            .add(
-                WindowInsets(
-                    left = 16.dp,
-                    right = 16.dp,
-                    top = 8.dp,
-                    bottom = 16.dp
-                )
-            )
-            .asPaddingValues(),
+        contentPadding =
+            WindowInsets
+                .navigationBars
+                .add(
+                    WindowInsets(
+                        left = 16.dp,
+                        right = 16.dp,
+                        top = 8.dp,
+                        bottom = 16.dp
+                    )
+                ).asPaddingValues(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalItemSpacing = 8.dp
     ) {
@@ -322,68 +333,73 @@ private fun ChangelogLoadedContent(
 @Preview(widthDp = 800, heightDp = 400)
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun ChangelogContentLoadedPreview() = GrodnoRoadsM3ThemePreview {
-    ChangelogContent(
-        modifier = Modifier.background(MaterialTheme.colorScheme.background),
-        content = Content.Loaded(
-            entries = listOf(
-                ChangelogEntry(
-                    id = "1",
-                    platform = Android,
-                    versionName = "1.0.6",
-                    notes = LoremIpsum.generateLoremIpsum(10),
-                    releaseDateMillis = 1784448000000L
+private fun ChangelogContentLoadedPreview() =
+    GrodnoRoadsM3ThemePreview {
+        ChangelogContent(
+            modifier = Modifier.background(MaterialTheme.colorScheme.background),
+            content =
+                Content.Loaded(
+                    entries =
+                        listOf(
+                            ChangelogEntry(
+                                id = "1",
+                                platform = Android,
+                                versionName = "1.0.6",
+                                notes = LoremIpsum.generateLoremIpsum(10),
+                                releaseDateMillis = 1784448000000L
+                            ),
+                            ChangelogEntry(
+                                id = "2",
+                                platform = Android,
+                                versionName = "1.0.5",
+                                notes = LoremIpsum.generateLoremIpsum(31),
+                                releaseDateMillis = 1781136000000L
+                            ),
+                            ChangelogEntry(
+                                id = "3",
+                                platform = Android,
+                                versionName = "1.0.4",
+                                notes = LoremIpsum.generateLoremIpsum(4),
+                                releaseDateMillis = 1779408000000L
+                            ),
+                            ChangelogEntry(
+                                id = "4",
+                                platform = Android,
+                                versionName = "1.0.3",
+                                notes = LoremIpsum.generateLoremIpsum(31),
+                                releaseDateMillis = 1776211200000L
+                            ),
+                            ChangelogEntry(
+                                id = "5",
+                                platform = Android,
+                                versionName = "1.0.2",
+                                notes = LoremIpsum.generateLoremIpsum(9),
+                                releaseDateMillis = 1696291200000L
+                            )
+                        )
                 ),
-                ChangelogEntry(
-                    id = "2",
-                    platform = Android,
-                    versionName = "1.0.5",
-                    notes = LoremIpsum.generateLoremIpsum(31),
-                    releaseDateMillis = 1781136000000L
-                ),
-                ChangelogEntry(
-                    id = "3",
-                    platform = Android,
-                    versionName = "1.0.4",
-                    notes = LoremIpsum.generateLoremIpsum(4),
-                    releaseDateMillis = 1779408000000L
-                ),
-                ChangelogEntry(
-                    id = "4",
-                    platform = Android,
-                    versionName = "1.0.3",
-                    notes = LoremIpsum.generateLoremIpsum(31),
-                    releaseDateMillis = 1776211200000L
-                ),
-                ChangelogEntry(
-                    id = "5",
-                    platform = Android,
-                    versionName = "1.0.2",
-                    notes = LoremIpsum.generateLoremIpsum(9),
-                    releaseDateMillis = 1696291200000L
-                )
-            )
-        ),
-        platform = Android
-    )
-}
+            platform = Android
+        )
+    }
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun ChangelogContentErrorPreview() = GrodnoRoadsM3ThemePreview {
-    ChangelogContent(
-        modifier = Modifier.background(MaterialTheme.colorScheme.background),
-        content = Content.Error(ErrorType.LoadFailed),
-        platform = Ios
-    )
-}
+private fun ChangelogContentErrorPreview() =
+    GrodnoRoadsM3ThemePreview {
+        ChangelogContent(
+            modifier = Modifier.background(MaterialTheme.colorScheme.background),
+            content = Content.Error(ErrorType.LoadFailed),
+            platform = Ios
+        )
+    }
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun ChangelogContentEmptyPreview() = GrodnoRoadsM3ThemePreview {
-    ChangelogContent(
-        modifier = Modifier.background(MaterialTheme.colorScheme.background),
-        content = Content.Error(ErrorType.EmptyData),
-        platform = Android
-    )
-}
+private fun ChangelogContentEmptyPreview() =
+    GrodnoRoadsM3ThemePreview {
+        ChangelogContent(
+            modifier = Modifier.background(MaterialTheme.colorScheme.background),
+            content = Content.Error(ErrorType.EmptyData),
+            platform = Android
+        )
+    }

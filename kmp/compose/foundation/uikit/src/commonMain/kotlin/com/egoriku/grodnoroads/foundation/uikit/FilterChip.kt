@@ -31,44 +31,48 @@ fun FilterChip(
         selected = selected,
         onClick = onClick,
         label = label,
-        colors = FilterChipDefaults.filterChipColors(
-            selectedContainerColor = MaterialTheme.colorScheme.inverseSurface,
-            selectedLabelColor = MaterialTheme.colorScheme.inversePrimary,
-            selectedLeadingIconColor = MaterialTheme.colorScheme.inversePrimary
-        ),
-        border = FilterChipDefaults.filterChipBorder(
-            selectedBorderColor = MaterialTheme.colorScheme.outline,
-            borderColor = MaterialTheme.colorScheme.outline,
-            selected = selected,
-            enabled = enabled
-        ),
-        leadingIcon = if (selected) {
-            {
-                Icon(
-                    modifier = Modifier.size(FilterChipDefaults.IconSize),
-                    imageVector = GrodnoRoads.Outlined.Check,
-                    contentDescription = null
-                )
+        colors =
+            FilterChipDefaults.filterChipColors(
+                selectedContainerColor = MaterialTheme.colorScheme.inverseSurface,
+                selectedLabelColor = MaterialTheme.colorScheme.inversePrimary,
+                selectedLeadingIconColor = MaterialTheme.colorScheme.inversePrimary
+            ),
+        border =
+            FilterChipDefaults.filterChipBorder(
+                selectedBorderColor = MaterialTheme.colorScheme.outline,
+                borderColor = MaterialTheme.colorScheme.outline,
+                selected = selected,
+                enabled = enabled
+            ),
+        leadingIcon =
+            if (selected) {
+                {
+                    Icon(
+                        modifier = Modifier.size(FilterChipDefaults.IconSize),
+                        imageVector = GrodnoRoads.Outlined.Check,
+                        contentDescription = null
+                    )
+                }
+            } else {
+                null
             }
-        } else {
-            null
-        }
     )
 }
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun FilterChipPreview() = GrodnoRoadsM3ThemePreview {
-    Row(modifier = Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        FilterChip(
-            selected = true,
-            onClick = {},
-            label = { Text(text = "Option 1") }
-        )
-        FilterChip(
-            selected = false,
-            onClick = {},
-            label = { Text(text = "Option 1") }
-        )
+private fun FilterChipPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Row(modifier = Modifier.padding(16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(
+                selected = true,
+                onClick = {},
+                label = { Text(text = "Option 1") }
+            )
+            FilterChip(
+                selected = false,
+                onClick = {},
+                label = { Text(text = "Option 1") }
+            )
+        }
     }
-}

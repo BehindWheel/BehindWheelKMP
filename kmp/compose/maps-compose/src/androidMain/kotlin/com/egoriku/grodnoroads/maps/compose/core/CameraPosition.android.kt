@@ -15,11 +15,12 @@ actual class CameraPosition actual constructor(
         bearing: Float,
         tilt: Float
     ) : this(
-        platformCameraPosition = cameraPosition {
-            target(target.platform)
-            zoom(zoom)
-            bearing(bearing)
-            tilt(tilt)
-        }
+        platformCameraPosition =
+            cameraPosition {
+                target(target.platform)
+                zoom(zoom)
+                bearing(bearing)
+                tilt(tilt)
+            }
     )
 }

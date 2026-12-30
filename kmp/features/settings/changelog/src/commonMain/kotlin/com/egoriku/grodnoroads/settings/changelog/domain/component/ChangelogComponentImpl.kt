@@ -29,36 +29,39 @@ internal class ChangelogComponentImpl(
 ) : ChangelogComponent,
     KoinComponent,
     ComponentContext by componentContext {
-
     private val componentScope = coroutineScope()
     private val auth: Auth = get()
 
-    override val content: StateFlow<Content> = changelogStore.states
-        .map { it.content }
-        .stateIn(
-            scope = componentScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = Content.Loading
-        )
+    override val content: StateFlow<Content> =
+        changelogStore.states
+            .map { it.content }
+            .stateIn(
+                scope = componentScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = Content.Loading
+            )
 
-    override val platform: StateFlow<ChangelogPlatform?> = changelogStore.states
-        .map { it.platform }
-        .stateIn(
-            scope = componentScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = null
-        )
+    override val platform: StateFlow<ChangelogPlatform?> =
+        changelogStore.states
+            .map { it.platform }
+            .stateIn(
+                scope = componentScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = null
+            )
 
-    override val allowedModify: StateFlow<Boolean> = auth.isSignedIn
-        .map { signedIn -> AppBuildConfig.isDebug && signedIn }
-        .stateIn(
-            scope = componentScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = false
-        )
+    override val allowedModify: StateFlow<Boolean> =
+        auth.isSignedIn
+            .map { signedIn -> AppBuildConfig.isDebug && signedIn }
+            .stateIn(
+                scope = componentScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = false
+            )
 
-    override val labels: Flow<ChangelogComponent.Label> = changelogStore.labels
-        .map { ChangelogComponent.Label.DeleteFailed }
+    override val labels: Flow<ChangelogComponent.Label> =
+        changelogStore.labels
+            .map { ChangelogComponent.Label.DeleteFailed }
 
     override fun selectPlatform(platform: ChangelogPlatform) {
         changelogStore.accept(Intent.SelectPlatform(platform))

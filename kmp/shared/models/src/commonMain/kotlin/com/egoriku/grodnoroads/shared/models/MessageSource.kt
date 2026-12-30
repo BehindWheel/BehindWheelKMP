@@ -1,6 +1,8 @@
 package com.egoriku.grodnoroads.shared.models
 
-enum class MessageSource(val source: String) {
+enum class MessageSource(
+    val source: String
+) {
     App("app"),
     Viber("viber"),
     Telegram("telegram");

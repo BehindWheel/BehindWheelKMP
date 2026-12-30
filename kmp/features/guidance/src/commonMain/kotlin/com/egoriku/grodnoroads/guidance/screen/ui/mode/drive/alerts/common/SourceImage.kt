@@ -22,26 +22,32 @@ fun SourceImage(
 ) {
     Image(
         modifier = modifier,
-        imageVector = when (messageSource) {
-            MessageSource.Viber -> GrodnoRoads.Colored.Viber
-            MessageSource.Telegram -> GrodnoRoads.Colored.Telegram
-            MessageSource.App -> {
-                when {
-                    MaterialTheme.colorScheme.isLight -> GrodnoRoads.Colored.App
-                    else -> GrodnoRoads.Colored.AppDark
+        imageVector =
+            when (messageSource) {
+                MessageSource.Viber -> {
+                    GrodnoRoads.Colored.Viber
                 }
-            }
-        },
+                MessageSource.Telegram -> {
+                    GrodnoRoads.Colored.Telegram
+                }
+                MessageSource.App -> {
+                    when {
+                        MaterialTheme.colorScheme.isLight -> GrodnoRoads.Colored.App
+                        else -> GrodnoRoads.Colored.AppDark
+                    }
+                }
+            },
         contentDescription = "Source App"
     )
 }
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewSourceImagePreview() = GrodnoRoadsM3ThemePreview {
-    Column {
-        SourceImage(messageSource = MessageSource.App)
-        SourceImage(messageSource = MessageSource.Viber)
-        SourceImage(messageSource = MessageSource.Telegram)
+private fun PreviewSourceImagePreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column {
+            SourceImage(messageSource = MessageSource.App)
+            SourceImage(messageSource = MessageSource.Viber)
+            SourceImage(messageSource = MessageSource.Telegram)
+        }
     }
-}

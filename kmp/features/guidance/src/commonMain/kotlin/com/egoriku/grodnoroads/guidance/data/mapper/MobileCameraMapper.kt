@@ -8,7 +8,6 @@ import com.egoriku.grodnoroads.shared.models.dto.MobileCameraDTO
 private const val MERGE_CAMERA_DISTANCE = 300
 
 internal object MobileCameraMapper : (List<MobileCameraDTO>, String) -> List<MobileCamera> {
-
     override fun invoke(
         camerasDTO: List<MobileCameraDTO>,
         formattedUpdateTime: String
@@ -18,34 +17,37 @@ internal object MobileCameraMapper : (List<MobileCameraDTO>, String) -> List<Mob
         camerasDTO.forEach { data ->
             val position = LatLng(data.latitude, data.longitude)
 
-            val index = mergedCameras.indexOfFirst { camera ->
-                camera.position roundDistanceTo position < MERGE_CAMERA_DISTANCE
-            }
+            val index =
+                mergedCameras.indexOfFirst { camera ->
+                    camera.position roundDistanceTo position < MERGE_CAMERA_DISTANCE
+                }
 
             if (index != -1) {
                 val item = mergedCameras[index]
 
                 // prioritize the latest camera's id/name over the merged group
-                mergedCameras[index] = item.copy(
-                    id = data.id,
-                    name = data.name,
-                    position = position,
-                    speedCar = data.speed,
-                    speedTruck = data.speed,
-                    angle = data.angle,
-                    bidirectional = data.bidirectional
-                )
+                mergedCameras[index] =
+                    item.copy(
+                        id = data.id,
+                        name = data.name,
+                        position = position,
+                        speedCar = data.speed,
+                        speedTruck = data.speed,
+                        angle = data.angle,
+                        bidirectional = data.bidirectional
+                    )
             } else {
-                mergedCameras += MobileCamera(
-                    id = data.id,
-                    name = data.name,
-                    position = position,
-                    speedCar = data.speed,
-                    speedTruck = data.speed,
-                    formattedUpdateTime = formattedUpdateTime,
-                    angle = data.angle,
-                    bidirectional = data.bidirectional
-                )
+                mergedCameras +=
+                    MobileCamera(
+                        id = data.id,
+                        name = data.name,
+                        position = position,
+                        speedCar = data.speed,
+                        speedTruck = data.speed,
+                        formattedUpdateTime = formattedUpdateTime,
+                        angle = data.angle,
+                        bidirectional = data.bidirectional
+                    )
             }
         }
         return mergedCameras

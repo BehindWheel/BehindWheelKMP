@@ -27,10 +27,11 @@ fun AppLanguageBottomSheet(
 ) {
     var language by rememberMutableState { languageDialogState.languages }
 
-    val sheetCloseBehaviour = rememberSheetCloseBehaviour(
-        onCancel = onCancel,
-        onResult = { onResult(language) }
-    )
+    val sheetCloseBehaviour =
+        rememberSheetCloseBehaviour(
+            onCancel = onCancel,
+            onResult = { onResult(language) }
+        )
 
     BasicModalBottomSheet(
         sheetState = sheetCloseBehaviour.sheetState,
@@ -56,10 +57,11 @@ fun AppLanguageBottomSheet(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewAppLanguageBottomSheetPreview() = GrodnoRoadsM3ThemePreview {
-    AppLanguageBottomSheet(
-        languageDialogState = LanguageDialogState(languages = AppearancePref.AppLanguage()),
-        onCancel = { },
-        onResult = {}
-    )
-}
+private fun PreviewAppLanguageBottomSheetPreview() =
+    GrodnoRoadsM3ThemePreview {
+        AppLanguageBottomSheet(
+            languageDialogState = LanguageDialogState(languages = AppearancePref.AppLanguage()),
+            onCancel = { },
+            onResult = {}
+        )
+    }

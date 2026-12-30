@@ -31,9 +31,7 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 import org.koin.core.component.inject
 
-fun buildRootComponent(
-    componentContext: ComponentContext
-): RootComponent = RootComponentImpl(componentContext)
+fun buildRootComponent(componentContext: ComponentContext): RootComponent = RootComponentImpl(componentContext)
 
 @Stable
 interface RootComponent {
@@ -41,8 +39,13 @@ interface RootComponent {
     val childStack: StateFlow<ChildStack<*, Child>>
 
     sealed interface Child {
-        data class Intro(val component: IntroComponent) : Child
-        data class MainFlow(val component: MainFlowComponent) : Child
+        data class Intro(
+            val component: IntroComponent
+        ) : Child
+
+        data class MainFlow(
+            val component: MainFlowComponent
+        ) : Child
     }
 }
 
@@ -51,20 +54,20 @@ internal class RootComponentImpl(
 ) : RootComponent,
     ComponentContext by componentContext,
     KoinComponent {
-
     private val rootStore = instanceKeeper.getStore<RootStore>(::get)
 
     private val dataStore by inject<DataStore<Preferences>>()
 
     private val navigation = StackNavigation<Config>()
-    private val stack = childStack(
-        source = navigation,
-        serializer = Config.serializer(),
-        initialConfiguration = Config.MainFlow,
-        handleBackButton = true,
-        key = "Root",
-        childFactory = ::processChild
-    )
+    private val stack =
+        childStack(
+            source = navigation,
+            serializer = Config.serializer(),
+            initialConfiguration = Config.MainFlow,
+            handleBackButton = true,
+            key = "Root",
+            childFactory = ::processChild
+        )
 
     init {
         bind(lifecycle, BinderLifecycleMode.CREATE_DESTROY) {
@@ -85,17 +88,21 @@ internal class RootComponentImpl(
         config: Config,
         componentContext: ComponentContext
     ) = when (config) {
-        is Config.Intro -> Child.Intro(
-            buildIntroComponent(
-                componentContext = componentContext,
-                onFinishIntro = {
-                    navigation.replaceAll(Config.MainFlow)
-                }
+        is Config.Intro -> {
+            Child.Intro(
+                buildIntroComponent(
+                    componentContext = componentContext,
+                    onFinishIntro = {
+                        navigation.replaceAll(Config.MainFlow)
+                    }
+                )
             )
-        )
-        is Config.MainFlow -> Child.MainFlow(
-            buildMainFlowComponent(componentContext = componentContext)
-        )
+        }
+        is Config.MainFlow -> {
+            Child.MainFlow(
+                buildMainFlowComponent(componentContext = componentContext)
+            )
+        }
     }
 
     private fun bindLabel(label: RootStore.Label) {

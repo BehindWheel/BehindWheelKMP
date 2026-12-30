@@ -25,18 +25,20 @@ fun ActionButtonGroup(
     shape: Shape = RoundedCornerShape(10.dp),
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shadowColor = when {
-        MaterialTheme.colorScheme.isLight -> MaterialTheme.colorScheme.outline
-        else -> Color.Black
-    }
+    val shadowColor =
+        when {
+            MaterialTheme.colorScheme.isLight -> MaterialTheme.colorScheme.outline
+            else -> Color.Black
+        }
     Surface(
-        modifier = modifier
-            .shadow(
-                elevation = 12.dp,
-                shape = RoundedCornerShape(10.dp),
-                ambientColor = shadowColor,
-                spotColor = shadowColor
-            ),
+        modifier =
+            modifier
+                .shadow(
+                    elevation = 12.dp,
+                    shape = RoundedCornerShape(10.dp),
+                    ambientColor = shadowColor,
+                    spotColor = shadowColor
+                ),
         shape = shape
     ) {
         Column(content = content)
@@ -50,9 +52,10 @@ fun ActionIcon(
     onClick: () -> Unit
 ) {
     Box(
-        modifier = modifier
-            .clickable(onClick = onClick)
-            .padding(8.dp)
+        modifier =
+            modifier
+                .clickable(onClick = onClick)
+                .padding(8.dp)
     ) {
         Icon(
             modifier = Modifier.align(Alignment.Center),

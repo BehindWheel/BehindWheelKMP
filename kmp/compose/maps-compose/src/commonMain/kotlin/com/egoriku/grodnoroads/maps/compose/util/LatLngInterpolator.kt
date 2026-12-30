@@ -7,7 +7,11 @@ import kotlin.math.sign
 open class LatLngInterpolator {
     companion object Default : LatLngInterpolator()
 
-    fun interpolate(fraction: Float, a: LatLng, b: LatLng): LatLng {
+    fun interpolate(
+        fraction: Float,
+        a: LatLng,
+        b: LatLng
+    ): LatLng {
         val lat = (b.latitude - a.latitude) * fraction + a.latitude
         var delta = b.longitude - a.longitude
 

@@ -33,10 +33,11 @@ internal fun DefaultLocationBottomSheet(
 ) {
     var defaultCity by rememberMutableState { defaultLocationState.defaultCity }
 
-    val sheetCloseBehaviour = rememberSheetCloseBehaviour(
-        onCancel = onCancel,
-        onResult = { onResult(defaultCity) }
-    )
+    val sheetCloseBehaviour =
+        rememberSheetCloseBehaviour(
+            onCancel = onCancel,
+            onResult = { onResult(defaultCity) }
+        )
 
     BasicModalBottomSheet(
         sheetState = sheetCloseBehaviour.sheetState,
@@ -62,19 +63,21 @@ internal fun DefaultLocationBottomSheetContent(
     onCitySelect: (DefaultCity) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val sortedCityValues = defaultCity.values
-        .map { it to stringResource(it.toStringResource()) }
-        .sortedWith(compareBy(Collator.collator) { it.second })
-        .map { it.first }
+    val sortedCityValues =
+        defaultCity.values
+            .map { it to stringResource(it.toStringResource()) }
+            .sortedWith(compareBy(Collator.collator) { it.second })
+            .map { it.first }
 
-    val displayGroups = sortedCityValues
-        .groupBy { it.region }
-        .map { (region, cities) ->
-            Group(
-                header = stringResource(region.stringResource),
-                items = cities
-            )
-        }
+    val displayGroups =
+        sortedCityValues
+            .groupBy { it.region }
+            .map { (region, cities) ->
+                Group(
+                    header = stringResource(region.stringResource),
+                    items = cities
+                )
+            }
 
     GroupedSingleChoiceLazyColumn(
         modifier = modifier,
@@ -96,9 +99,10 @@ internal fun DefaultLocationBottomSheetContent(
 
 @PreviewGrodnoRoads
 @Composable
-private fun DefaultLocationBottomSheetContentPreview() = GrodnoRoadsM3ThemePreview {
-    DefaultLocationBottomSheetContent(
-        defaultCity = DefaultCity(current = City.Shuchin),
-        onCitySelect = {}
-    )
-}
+private fun DefaultLocationBottomSheetContentPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DefaultLocationBottomSheetContent(
+            defaultCity = DefaultCity(current = City.Shuchin),
+            onCitySelect = {}
+        )
+    }

@@ -30,13 +30,13 @@ fun RadioButtonListItem(
     onClick: () -> Unit
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(
-                role = Role.RadioButton,
-                onClick = onClick
-            )
-            .padding(horizontal = 6.dp),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .clickable(
+                    role = Role.RadioButton,
+                    onClick = onClick
+                ).padding(horizontal = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         DynamicRadioButton(
@@ -44,9 +44,10 @@ fun RadioButtonListItem(
             onClick = onClick
         )
         Text(
-            modifier = Modifier
-                .padding(vertical = 8.dp)
-                .weight(1f),
+            modifier =
+                Modifier
+                    .padding(vertical = 8.dp)
+                    .weight(1f),
             text = text,
             style = MaterialTheme.typography.titleMedium
         )

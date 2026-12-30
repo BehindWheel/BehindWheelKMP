@@ -22,9 +22,10 @@ internal fun InfographicPage(
 ) {
     Column {
         Image(
-            modifier = Modifier
-                .fillMaxSize()
-                .weight(1f),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .weight(1f),
             painter = painterResource(resource),
             contentDescription = null
         )

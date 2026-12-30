@@ -5,7 +5,6 @@ import com.egoriku.grodnoroads.root.di.appModule
 import org.koin.android.ext.koin.androidContext
 
 actual object KoinInit {
-
     fun start(context: Context) {
         startKoinOnce {
             androidContext(context)

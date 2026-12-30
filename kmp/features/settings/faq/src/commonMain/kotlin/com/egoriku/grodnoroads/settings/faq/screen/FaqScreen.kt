@@ -59,30 +59,34 @@ fun FaqScreen(
 
         if (state.isLoading) {
             Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues),
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues),
                 contentAlignment = Alignment.Center
             ) {
                 CircularProgressIndicator()
             }
         } else {
             LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues),
-                contentPadding = WindowInsets
-                    .navigationBars
-                    .add(WindowInsets(left = 16.dp, right = 16.dp, top = 16.dp, bottom = 16.dp))
-                    .asPaddingValues(),
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues),
+                contentPadding =
+                    WindowInsets
+                        .navigationBars
+                        .add(WindowInsets(left = 16.dp, right = 16.dp, top = 16.dp, bottom = 16.dp))
+                        .asPaddingValues(),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 items(state.faq) {
                     Card {
                         Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(all = 16.dp)
+                            modifier =
+                                Modifier
+                                    .fillMaxWidth()
+                                    .padding(all = 16.dp)
                         ) {
                             Question(text = it.question)
                             Answer(text = it.answer)
@@ -96,9 +100,10 @@ fun FaqScreen(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun FaqScreenPreview() = GrodnoRoadsM3ThemePreview {
-    FaqScreen(
-        faqComponent = FaqComponentPreview(),
-        onBack = {}
-    )
-}
+private fun FaqScreenPreview() =
+    GrodnoRoadsM3ThemePreview {
+        FaqScreen(
+            faqComponent = FaqComponentPreview(),
+            onBack = {}
+        )
+    }

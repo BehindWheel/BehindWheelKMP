@@ -79,10 +79,11 @@ fun AppearanceScreen(
         }
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(it)
-                .verticalScroll(rememberScrollState())
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(it)
+                    .verticalScroll(rememberScrollState())
         ) {
             SettingsSectionHeader(title = stringResource(Res.string.settings_category_main))
             AppThemeSection(state = state, onModify = appearanceComponent::modify)
@@ -112,10 +113,11 @@ private fun AppThemeSection(
         imageVector = GrodnoRoads.Outlined.Moon,
         text = stringResource(Res.string.appearance_app_theme),
         value = stringResource(appTheme.current.toStringResource()),
-        description = when (appTheme.current) {
-            Theme.Auto -> stringResource(Res.string.appearance_app_theme_description)
-            else -> null
-        },
+        description =
+            when (appTheme.current) {
+                Theme.Auto -> stringResource(Res.string.appearance_app_theme_description)
+                else -> null
+            },
         onClick = { onModify(appTheme) }
     )
 }
@@ -198,9 +200,10 @@ private fun DialogHandler(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun AppearanceScreenPreview() = GrodnoRoadsM3ThemePreview {
-    AppearanceScreen(
-        appearanceComponent = AppearanceComponentPreview(),
-        onBack = {}
-    )
-}
+private fun AppearanceScreenPreview() =
+    GrodnoRoadsM3ThemePreview {
+        AppearanceScreen(
+            appearanceComponent = AppearanceComponentPreview(),
+            onBack = {}
+        )
+    }

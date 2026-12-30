@@ -27,19 +27,21 @@ internal fun ChooseCityPage(
     modifier: Modifier = Modifier,
     onModify: (CitySelectorPref) -> Unit
 ) {
-    val sortedCityValues = defaultCity.values
-        .map { it to stringResource(it.toStringResource()) }
-        .sortedWith(compareBy(Collator.collator) { it.second })
-        .map { it.first }
+    val sortedCityValues =
+        defaultCity.values
+            .map { it to stringResource(it.toStringResource()) }
+            .sortedWith(compareBy(Collator.collator) { it.second })
+            .map { it.first }
 
-    val displayGroups = sortedCityValues
-        .groupBy { it.region }
-        .map { (region, cities) ->
-            Group(
-                header = stringResource(region.stringResource),
-                items = cities
-            )
-        }
+    val displayGroups =
+        sortedCityValues
+            .groupBy { it.region }
+            .map { (region, cities) ->
+                Group(
+                    header = stringResource(region.stringResource),
+                    items = cities
+                )
+            }
 
     Column(modifier = modifier) {
         Text(

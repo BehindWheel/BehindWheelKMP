@@ -58,9 +58,10 @@ private fun OnboardingUi(
     completeOnboarding: () -> Unit
 ) {
     Column(
-        modifier = modifier
-            .fillMaxSize()
-            .systemBarsPadding()
+        modifier =
+            modifier
+                .fillMaxSize()
+                .systemBarsPadding()
     ) {
         val pagerState = rememberPagerState(pageCount = { 3 })
 
@@ -70,21 +71,27 @@ private fun OnboardingUi(
             userScrollEnabled = true
         ) {
             when (it) {
-                0 -> InfographicPage(
-                    resource = Res.drawable.img_1,
-                    title = stringResource(Res.string.onboarding_infographic_1_title),
-                    description = stringResource(Res.string.onboarding_infographic_1_description)
-                )
-                1 -> InfographicPage(
-                    resource = Res.drawable.img_2,
-                    title = stringResource(Res.string.onboarding_infographic_2_title),
-                    description = stringResource(Res.string.onboarding_infographic_2_description)
-                )
-                2 -> InfographicPage(
-                    resource = Res.drawable.img_3,
-                    title = stringResource(Res.string.onboarding_infographic_3_title),
-                    description = stringResource(Res.string.onboarding_infographic_3_description)
-                )
+                0 -> {
+                    InfographicPage(
+                        resource = Res.drawable.img_1,
+                        title = stringResource(Res.string.onboarding_infographic_1_title),
+                        description = stringResource(Res.string.onboarding_infographic_1_description)
+                    )
+                }
+                1 -> {
+                    InfographicPage(
+                        resource = Res.drawable.img_2,
+                        title = stringResource(Res.string.onboarding_infographic_2_title),
+                        description = stringResource(Res.string.onboarding_infographic_2_description)
+                    )
+                }
+                2 -> {
+                    InfographicPage(
+                        resource = Res.drawable.img_3,
+                        title = stringResource(Res.string.onboarding_infographic_3_title),
+                        description = stringResource(Res.string.onboarding_infographic_3_description)
+                    )
+                }
             }
         }
         Spacer(24.dp)

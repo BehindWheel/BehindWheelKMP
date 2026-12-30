@@ -29,13 +29,14 @@ fun <T> ListItems(
     ) {
         itemsIndexed(list) { index, it ->
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(
-                        onClick = {
-                            onClick(index, it)
-                        }
-                    )
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable(
+                            onClick = {
+                                onClick(index, it)
+                            }
+                        )
             ) {
                 item(index, it)
             }

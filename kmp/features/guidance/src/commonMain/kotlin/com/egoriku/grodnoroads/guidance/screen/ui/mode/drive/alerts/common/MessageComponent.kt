@@ -30,12 +30,14 @@ fun MessageComponent(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewMessageComponentPreview() = GrodnoRoadsM3ThemePreview {
-    MessageComponent(
-        messages = listOf(
-            MessageItem(message = "Test message 1\nTest message 1", messageSource = App),
-            MessageItem(message = "Test message 2", messageSource = Viber),
-            MessageItem(message = "Test message 3", messageSource = Telegram)
+private fun PreviewMessageComponentPreview() =
+    GrodnoRoadsM3ThemePreview {
+        MessageComponent(
+            messages =
+                listOf(
+                    MessageItem(message = "Test message 1\nTest message 1", messageSource = App),
+                    MessageItem(message = "Test message 2", messageSource = Viber),
+                    MessageItem(message = "Test message 3", messageSource = Telegram)
+                )
         )
-    )
-}
+    }

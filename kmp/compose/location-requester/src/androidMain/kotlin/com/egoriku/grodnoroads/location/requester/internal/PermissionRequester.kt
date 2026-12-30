@@ -8,15 +8,15 @@ import androidx.compose.runtime.Composable
 
 internal typealias PermissionRequester = ManagedActivityResultLauncher<Array<String>, Map<String, Boolean>>
 
-internal val LOCATION_PERMISSIONS = arrayOf(
-    Manifest.permission.ACCESS_COARSE_LOCATION,
-    Manifest.permission.ACCESS_FINE_LOCATION
-)
+internal val LOCATION_PERMISSIONS =
+    arrayOf(
+        Manifest.permission.ACCESS_COARSE_LOCATION,
+        Manifest.permission.ACCESS_FINE_LOCATION
+    )
 
 @Composable
-internal fun rememberPermissionRequester(
-    onResult: (Map<String, Boolean>) -> Unit
-): PermissionRequester = rememberLauncherForActivityResult(
-    contract = ActivityResultContracts.RequestMultiplePermissions(),
-    onResult = onResult
-)
+internal fun rememberPermissionRequester(onResult: (Map<String, Boolean>) -> Unit): PermissionRequester =
+    rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions(),
+        onResult = onResult
+    )

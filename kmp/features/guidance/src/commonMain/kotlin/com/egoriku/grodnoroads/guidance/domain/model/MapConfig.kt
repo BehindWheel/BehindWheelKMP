@@ -15,15 +15,16 @@ data class MapConfig(
     val showMapDebugOverlay: Boolean
 ) {
     companion object {
-        val EMPTY = MapConfig(
-            zoomLevel = -1f,
-            trafficJanOnMap = false,
-            mapType = MapType.Normal,
-            keepScreenOn = false,
-            alertsEnabled = false,
-            alertRadius = -1,
-            isChooseInDriveMode = false,
-            showMapDebugOverlay = false
-        )
+        val EMPTY =
+            MapConfig(
+                zoomLevel = -1f,
+                trafficJanOnMap = false,
+                mapType = MapType.Normal,
+                keepScreenOn = false,
+                alertsEnabled = false,
+                alertRadius = -1,
+                isChooseInDriveMode = false,
+                showMapDebugOverlay = false
+            )
     }
 }

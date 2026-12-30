@@ -17,7 +17,6 @@ internal sealed class Screen(
     val imageVector: ImageVector,
     val size: Dp = 24.dp
 ) {
-
     data object Map : Screen(
         index = 0,
         stringResource = Res.string.tab_map,

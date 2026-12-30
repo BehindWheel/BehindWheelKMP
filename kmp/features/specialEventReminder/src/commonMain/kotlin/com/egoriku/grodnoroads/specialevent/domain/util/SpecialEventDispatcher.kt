@@ -11,7 +11,6 @@ import kotlinx.datetime.number
 import kotlinx.datetime.toLocalDateTime
 
 internal object SpecialEventDispatcher {
-
     private const val MAY = 5
     private val MAY_RANGE = 25..31
 
@@ -25,9 +24,7 @@ internal object SpecialEventDispatcher {
     private val SEPTEMBER_RANGE = 1..5
 
     @OptIn(ExperimentalTime::class)
-    fun calculateType(
-        current: LocalDateTime = Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone())
-    ): EventType? {
+    fun calculateType(current: LocalDateTime = Clock.System.now().toLocalDateTime(TimeZoneContext.System.currentTimeZone())): EventType? {
         val day = current.day
         val month = current.month.number
 

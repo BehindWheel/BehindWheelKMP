@@ -57,15 +57,16 @@ fun ClickableFloatRange(
 
     Row(modifier) {
         Icon(
-            modifier = Modifier
-                .unboundClickable {
-                    val decrement = decrement(value, step)
-                    if (decrement >= min) {
-                        onValueChange(decrement)
-                    } else {
-                        isError = true
-                    }
-                },
+            modifier =
+                Modifier
+                    .unboundClickable {
+                        val decrement = decrement(value, step)
+                        if (decrement >= min) {
+                            onValueChange(decrement)
+                        } else {
+                            isError = true
+                        }
+                    },
             imageVector = GrodnoRoads.Outlined.RemoveCircle,
             contentDescription = null
         )
@@ -103,31 +104,33 @@ fun ClickableFloatRange(
                 launch {
                     offsetX.animateTo(
                         targetValue = 0f,
-                        animationSpec = keyframes {
-                            durationMillis = 600
-                            val easing = FastOutLinearInEasing
-                            for (i in 1..8) {
-                                val x = when (i % 3) {
-                                    0 -> 4f
-                                    1 -> -4f
-                                    else -> 0f
+                        animationSpec =
+                            keyframes {
+                                durationMillis = 600
+                                val easing = FastOutLinearInEasing
+                                for (i in 1..8) {
+                                    val x =
+                                        when (i % 3) {
+                                            0 -> 4f
+                                            1 -> -4f
+                                            else -> 0f
+                                        }
+                                    x at durationMillis / 10 * i using easing
                                 }
-                                x at durationMillis / 10 * i using easing
                             }
-                        }
                     )
                 }
             }
 
             Text(
-                modifier = Modifier
-                    .padding(horizontal = 8.dp)
-                    .offset {
-                        IntOffset(offsetX.value.toInt(), 0)
-                    }
-                    .pointerInput(Unit) {
-                        detectTapGestures(onLongPress = { onLongClick() })
-                    },
+                modifier =
+                    Modifier
+                        .padding(horizontal = 8.dp)
+                        .offset {
+                            IntOffset(offsetX.value.toInt(), 0)
+                        }.pointerInput(Unit) {
+                            detectTapGestures(onLongPress = { onLongClick() })
+                        },
                 text = targetCount.toString(),
                 color = color,
                 style = MaterialTheme.typography.titleSmall
@@ -135,45 +138,53 @@ fun ClickableFloatRange(
         }
 
         Icon(
-            modifier = Modifier
-                .unboundClickable {
-                    val increment = increment(value, step)
-                    if (increment <= max) {
-                        onValueChange(increment)
-                    } else {
-                        isError = true
-                    }
-                },
+            modifier =
+                Modifier
+                    .unboundClickable {
+                        val increment = increment(value, step)
+                        if (increment <= max) {
+                            onValueChange(increment)
+                        } else {
+                            isError = true
+                        }
+                    },
             imageVector = GrodnoRoads.Outlined.AddCircle,
             contentDescription = null
         )
     }
 }
 
-private fun increment(value: Float, step: Float): Float {
+private fun increment(
+    value: Float,
+    step: Float
+): Float {
     val result = value + step
     return (result * 10.0f).roundToInt() / 10.0f
 }
 
-private fun decrement(value: Float, step: Float): Float {
+private fun decrement(
+    value: Float,
+    step: Float
+): Float {
     val result = value - step
     return (result * 10.0f).roundToInt() / 10.0f
 }
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun ClickableFloatRangePreview() = GrodnoRoadsM3ThemePreview {
-    Box(modifier = Modifier.size(200.dp, 50.dp)) {
-        var value by rememberMutableState { 10f }
+private fun ClickableFloatRangePreview() =
+    GrodnoRoadsM3ThemePreview {
+        Box(modifier = Modifier.size(200.dp, 50.dp)) {
+            var value by rememberMutableState { 10f }
 
-        ClickableFloatRange(
-            modifier = Modifier.align(Center),
-            min = 10f,
-            max = 15f,
-            step = 0.1f,
-            value = value,
-            onLongClick = {},
-            onValueChange = { value = it }
-        )
+            ClickableFloatRange(
+                modifier = Modifier.align(Center),
+                min = 10f,
+                max = 15f,
+                step = 0.1f,
+                value = value,
+                onLongClick = {},
+                onValueChange = { value = it }
+            )
+        }
     }
-}

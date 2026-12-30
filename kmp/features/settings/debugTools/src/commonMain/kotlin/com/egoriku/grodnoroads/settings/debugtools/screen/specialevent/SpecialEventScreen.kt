@@ -41,14 +41,16 @@ fun SpecialEventScreen(
         }
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(it)
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(it)
         ) {
             Row(
-                modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .padding(16.dp),
+                modifier =
+                    Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .padding(16.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -78,6 +80,7 @@ fun SpecialEventScreen(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun SpecialEventScreenPreview() = GrodnoRoadsM3ThemePreview {
-    SpecialEventScreen(onBack = {})
-}
+private fun SpecialEventScreenPreview() =
+    GrodnoRoadsM3ThemePreview {
+        SpecialEventScreen(onBack = {})
+    }

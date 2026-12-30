@@ -24,9 +24,10 @@ internal fun BottomActions(
     onResult: () -> Unit
 ) {
     CenterVerticallyRow(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(top = 24.dp, bottom = 16.dp),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(top = 24.dp, bottom = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally)
     ) {
         SecondaryButton(

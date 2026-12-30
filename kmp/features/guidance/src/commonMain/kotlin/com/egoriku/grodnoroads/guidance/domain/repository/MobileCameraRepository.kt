@@ -5,6 +5,5 @@ import com.egoriku.grodnoroads.guidance.domain.model.MapEvent.Camera.MobileCamer
 import kotlinx.coroutines.flow.Flow
 
 interface MobileCameraRepository {
-
     fun loadAsFlow(): Flow<ResultOf<List<MobileCamera>>>
 }

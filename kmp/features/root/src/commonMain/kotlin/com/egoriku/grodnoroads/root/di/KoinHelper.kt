@@ -25,35 +25,33 @@ import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
-fun appModule() = listOf(
-    rootModule,
+fun appModule() =
+    listOf(
+        rootModule,
+        introModule,
+        guidanceModule,
+        eventReportingModule,
+        quickSettingsModule,
+        specialEventModule,
+        alertsModule,
+        appearanceModule,
+        authModule,
+        changelogModule,
+        faqModule,
+        mapSettingsModule,
+        appScopeModule,
+        analyticsModule,
+        crashlyticsModule,
+        platformDataStoreModule
+    )
 
-    introModule,
-
-    guidanceModule,
-    eventReportingModule,
-    quickSettingsModule,
-    specialEventModule,
-
-    alertsModule,
-    appearanceModule,
-    authModule,
-    changelogModule,
-    faqModule,
-    mapSettingsModule,
-
-    appScopeModule,
-    analyticsModule,
-    crashlyticsModule,
-    platformDataStoreModule
-)
-
-val appScopeModule = module {
-    singleOf(::DefaultStoreFactory) { bind<StoreFactory>() }
-    single { Firebase.analytics }
-    single { Firebase.crashlytics }
-    single { Firebase.database.reference() }
-    single { Firebase.firestore }
-}
+val appScopeModule =
+    module {
+        singleOf(::DefaultStoreFactory) { bind<StoreFactory>() }
+        single { Firebase.analytics }
+        single { Firebase.crashlytics }
+        single { Firebase.database.reference() }
+        single { Firebase.firestore }
+    }
 
 internal expect val platformDataStoreModule: Module

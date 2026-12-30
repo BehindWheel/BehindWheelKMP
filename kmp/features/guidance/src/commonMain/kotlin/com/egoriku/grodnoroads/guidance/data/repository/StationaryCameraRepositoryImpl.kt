@@ -17,7 +17,6 @@ import kotlinx.coroutines.flow.map
 internal class StationaryCameraRepositoryImpl(
     private val databaseReference: DatabaseReference
 ) : StationaryCameraRepository {
-
     override fun loadAsFlow(): Flow<ResultOf<List<StationaryCamera>>> {
         return databaseReference
             .child("v2/stationary_cameras")
@@ -39,8 +38,7 @@ internal class StationaryCameraRepositoryImpl(
                             )
                         }
                 )
-            }
-            .catch { ResultOf.Failure(it) }
+            }.catch { ResultOf.Failure(it) }
             .flowOn(Dispatchers.IO)
     }
 }

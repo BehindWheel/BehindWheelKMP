@@ -13,26 +13,28 @@ import kotlinx.coroutines.withContext
 internal class FaqRepositoryImpl(
     private val firestore: FirebaseFirestore
 ) : FaqRepository {
-
-    override suspend fun load() = withContext(Dispatchers.IO) {
-        runCatchingCancellable {
-            val faq = firestore
-                .collection("faq")
-                .orderBy("id")
-                .get()
-                .documents.map {
-                    it.data<FaqDTO>()
-                }
-            ResultOf.Success(
-                faq.map {
-                    FAQ(
-                        question = it.question,
-                        answer = it.answer.replace("\\n", "\n")
-                    )
-                }
-            )
-        }.getOrElse {
-            ResultOf.Failure(it)
+    override suspend fun load() =
+        withContext(Dispatchers.IO) {
+            runCatchingCancellable {
+                val faq =
+                    firestore
+                        .collection("faq")
+                        .orderBy("id")
+                        .get()
+                        .documents
+                        .map {
+                            it.data<FaqDTO>()
+                        }
+                ResultOf.Success(
+                    faq.map {
+                        FAQ(
+                            question = it.question,
+                            answer = it.answer.replace("\\n", "\n")
+                        )
+                    }
+                )
+            }.getOrElse {
+                ResultOf.Failure(it)
+            }
         }
-    }
 }

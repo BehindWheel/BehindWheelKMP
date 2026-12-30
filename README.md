@@ -47,7 +47,7 @@ The application can be customised for yourself:
 - Custom Compose multiplatform Google Maps wrapper
 - Voice alerts system using device TTS capabilities
 - Material 3 design system
-- Spotless for code style enforcement
+- Ktlint for code style enforcement
 
 ## App screenshots
 
@@ -61,9 +61,9 @@ The application can be customised for yourself:
 
 ### Useful Gradle commands
 
-Update code style: `./gradlew spotlessApply`
+Update code style: `./gradlew ktlintFormat`
 
-Check code style: `./gradlew spotlessCheck`
+Check code style: `./gradlew ktlintCheck`
 
 Run compose metrics: `./gradlew app:android:assembleRelease -PenableComposeCompilerReports=true`
 

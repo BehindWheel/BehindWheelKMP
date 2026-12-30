@@ -10,7 +10,6 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class DynamicZoomCalculatorTest {
-
     private val calculator = DynamicZoomCalculatorImpl()
 
     @Test

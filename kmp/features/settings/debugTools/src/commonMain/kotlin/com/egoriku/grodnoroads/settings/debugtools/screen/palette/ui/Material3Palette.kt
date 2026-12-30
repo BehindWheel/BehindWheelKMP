@@ -23,37 +23,38 @@ internal fun Material3Palette(modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
 
     val colorScheme = MaterialTheme.colorScheme
-    val colors = remember {
-        listOf(
-            Palette(name = "primary", color = colorScheme.primary),
-            Palette(name = "onPrimary", color = colorScheme.onPrimary),
-            Palette(name = "primaryContainer", color = colorScheme.primaryContainer),
-            Palette(name = "onPrimaryContainer", color = colorScheme.onPrimaryContainer),
-            Palette(name = "inversePrimary", color = colorScheme.inversePrimary),
-            Palette(name = "secondary", color = colorScheme.secondary),
-            Palette(name = "onSecondary", color = colorScheme.onSecondary),
-            Palette(name = "secondaryContainer", color = colorScheme.secondaryContainer),
-            Palette(name = "onSecondaryContainer", color = colorScheme.onSecondaryContainer),
-            Palette(name = "tertiary", color = colorScheme.tertiary),
-            Palette(name = "onTertiary", color = colorScheme.onTertiary),
-            Palette(name = "tertiaryContainer", color = colorScheme.tertiaryContainer),
-            Palette(name = "onTertiaryContainer", color = colorScheme.onTertiaryContainer),
-            Palette(name = "background", color = colorScheme.background),
-            Palette(name = "onBackground", color = colorScheme.onBackground),
-            Palette(name = "surface", color = colorScheme.surface),
-            Palette(name = "onSurface", color = colorScheme.onSurface),
-            Palette(name = "surfaceVariant", color = colorScheme.surfaceVariant),
-            Palette(name = "onSurfaceVariant", color = colorScheme.onSurfaceVariant),
-            Palette(name = "surfaceTint", color = colorScheme.surfaceTint),
-            Palette(name = "inverseSurface", color = colorScheme.inverseSurface),
-            Palette(name = "inverseOnSurface", color = colorScheme.inverseOnSurface),
-            Palette(name = "error", color = colorScheme.error),
-            Palette(name = "onError", color = colorScheme.onError),
-            Palette(name = "errorContainer", color = colorScheme.errorContainer),
-            Palette(name = "onErrorContainer", color = colorScheme.onErrorContainer),
-            Palette(name = "outline", color = colorScheme.outline)
-        )
-    }
+    val colors =
+        remember {
+            listOf(
+                Palette(name = "primary", color = colorScheme.primary),
+                Palette(name = "onPrimary", color = colorScheme.onPrimary),
+                Palette(name = "primaryContainer", color = colorScheme.primaryContainer),
+                Palette(name = "onPrimaryContainer", color = colorScheme.onPrimaryContainer),
+                Palette(name = "inversePrimary", color = colorScheme.inversePrimary),
+                Palette(name = "secondary", color = colorScheme.secondary),
+                Palette(name = "onSecondary", color = colorScheme.onSecondary),
+                Palette(name = "secondaryContainer", color = colorScheme.secondaryContainer),
+                Palette(name = "onSecondaryContainer", color = colorScheme.onSecondaryContainer),
+                Palette(name = "tertiary", color = colorScheme.tertiary),
+                Palette(name = "onTertiary", color = colorScheme.onTertiary),
+                Palette(name = "tertiaryContainer", color = colorScheme.tertiaryContainer),
+                Palette(name = "onTertiaryContainer", color = colorScheme.onTertiaryContainer),
+                Palette(name = "background", color = colorScheme.background),
+                Palette(name = "onBackground", color = colorScheme.onBackground),
+                Palette(name = "surface", color = colorScheme.surface),
+                Palette(name = "onSurface", color = colorScheme.onSurface),
+                Palette(name = "surfaceVariant", color = colorScheme.surfaceVariant),
+                Palette(name = "onSurfaceVariant", color = colorScheme.onSurfaceVariant),
+                Palette(name = "surfaceTint", color = colorScheme.surfaceTint),
+                Palette(name = "inverseSurface", color = colorScheme.inverseSurface),
+                Palette(name = "inverseOnSurface", color = colorScheme.inverseOnSurface),
+                Palette(name = "error", color = colorScheme.error),
+                Palette(name = "onError", color = colorScheme.onError),
+                Palette(name = "errorContainer", color = colorScheme.errorContainer),
+                Palette(name = "onErrorContainer", color = colorScheme.onErrorContainer),
+                Palette(name = "outline", color = colorScheme.outline)
+            )
+        }
 
     LazyVerticalGrid(
         modifier = modifier,
@@ -81,6 +82,7 @@ private data class Palette(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun Material3PalettePreview() = GrodnoRoadsM3ThemePreview {
-    Material3Palette()
-}
+private fun Material3PalettePreview() =
+    GrodnoRoadsM3ThemePreview {
+        Material3Palette()
+    }

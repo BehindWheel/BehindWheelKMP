@@ -8,7 +8,6 @@ import com.egoriku.grodnoroads.root.init.FirebaseInit
 import com.egoriku.grodnoroads.root.init.KoinInit
 
 class RoadsApplication : Application() {
-
     override fun onCreate() {
         super.onCreate()
         FirebaseInit.start(this)

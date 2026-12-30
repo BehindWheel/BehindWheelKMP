@@ -21,7 +21,6 @@ class DynamicZoomCalculatorImpl(
     private val minSpeedThresholdKmh: Int = MIN_SPEED_THRESHOLD_KMH_DEFAULT,
     private val reMinSpeedThresholdKmh: Int = RE_MIN_SPEED_THRESHOLD_KMH_DEFAULT
 ) : DynamicZoomCalculator {
-
     companion object {
         const val MIN_DYNAMIC_ZOOM_DEFAULT = 13f
         const val MAX_DYNAMIC_ZOOM_DEFAULT = 16.1f
@@ -33,15 +32,20 @@ class DynamicZoomCalculatorImpl(
     private var lastZoom: Float = maxDynamicZoom
 
     override fun calculateZoomLevel(speedKmh: Int): Float {
-        val newZoom = when {
-            speedKmh <= reMinSpeedThresholdKmh -> maxDynamicZoom
-            speedKmh <= minSpeedThresholdKmh -> lastZoom
-            else -> {
-                val speedFraction = (speedKmh / maxSpeedForZoomKmh).coerceIn(0f, 1f)
-                val zoom = maxDynamicZoom - (maxDynamicZoom - minDynamicZoom) * speedFraction
-                (zoom * 10).roundToInt() / 10f
+        val newZoom =
+            when {
+                speedKmh <= reMinSpeedThresholdKmh -> {
+                    maxDynamicZoom
+                }
+                speedKmh <= minSpeedThresholdKmh -> {
+                    lastZoom
+                }
+                else -> {
+                    val speedFraction = (speedKmh / maxSpeedForZoomKmh).coerceIn(0f, 1f)
+                    val zoom = maxDynamicZoom - (maxDynamicZoom - minDynamicZoom) * speedFraction
+                    (zoom * 10).roundToInt() / 10f
+                }
             }
-        }
 
         lastZoom = newZoom
         return newZoom

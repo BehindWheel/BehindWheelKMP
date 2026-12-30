@@ -18,10 +18,11 @@ import com.google.android.gms.location.SettingsClient
 import kotlinx.coroutines.tasks.await
 
 @Composable
-internal fun rememberResolutionResolver(onResult: (ActivityResult) -> Unit) = rememberLauncherForActivityResult(
-    contract = ActivityResultContracts.StartIntentSenderForResult(),
-    onResult = onResult
-)
+internal fun rememberResolutionResolver(onResult: (ActivityResult) -> Unit) =
+    rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.StartIntentSenderForResult(),
+        onResult = onResult
+    )
 
 @Composable
 internal fun rememberSettingsClient(): SettingsClient {
@@ -30,35 +31,42 @@ internal fun rememberSettingsClient(): SettingsClient {
 }
 
 @Composable
-internal fun rememberLocationSettingsRequest() = remember {
-    LocationSettingsRequest.Builder()
-        .addLocationRequest(
-            LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 1000)
-                .setMinUpdateDistanceMeters(0f)
-                .setMinUpdateIntervalMillis(1000)
-                .build()
-        )
-        .build()
-}
-
-internal suspend fun SettingsClient.invalidateLocationSettings(
-    request: LocationSettingsRequest
-) = runCatchingCancellable {
-    checkLocationSettings(request).await()
-    SettingsState.Resolved
-}.getOrElse { throwable ->
-    when (throwable) {
-        is ApiException -> {
-            runCatchingCancellable {
-                SettingsState.Resolvable(throwable as ResolvableApiException)
-            }.getOrDefault(SettingsState.Unresolvable)
-        }
-        else -> SettingsState.Unresolvable
+internal fun rememberLocationSettingsRequest() =
+    remember {
+        LocationSettingsRequest
+            .Builder()
+            .addLocationRequest(
+                LocationRequest
+                    .Builder(Priority.PRIORITY_HIGH_ACCURACY, 1000)
+                    .setMinUpdateDistanceMeters(0f)
+                    .setMinUpdateIntervalMillis(1000)
+                    .build()
+            ).build()
     }
-}
+
+internal suspend fun SettingsClient.invalidateLocationSettings(request: LocationSettingsRequest) =
+    runCatchingCancellable {
+        checkLocationSettings(request).await()
+        SettingsState.Resolved
+    }.getOrElse { throwable ->
+        when (throwable) {
+            is ApiException -> {
+                runCatchingCancellable {
+                    SettingsState.Resolvable(throwable as ResolvableApiException)
+                }.getOrDefault(SettingsState.Unresolvable)
+            }
+            else -> {
+                SettingsState.Unresolvable
+            }
+        }
+    }
 
 internal sealed class SettingsState {
     data object Resolved : SettingsState()
+
     data object Unresolvable : SettingsState()
-    data class Resolvable(@Stable val exception: ResolvableApiException) : SettingsState()
+
+    data class Resolvable(
+        @Stable val exception: ResolvableApiException
+    ) : SettingsState()
 }

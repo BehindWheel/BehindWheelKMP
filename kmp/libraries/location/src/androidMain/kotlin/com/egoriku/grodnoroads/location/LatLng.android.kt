@@ -4,7 +4,9 @@ actual typealias PlatformLatLng = com.google.android.gms.maps.model.LatLng
 
 fun PlatformLatLng.toLatLng() = LatLng(this)
 
-actual data class LatLng actual constructor(val platform: PlatformLatLng) {
+actual data class LatLng actual constructor(
+    val platform: PlatformLatLng
+) {
     actual val latitude: Double
         get() = platform.latitude
 

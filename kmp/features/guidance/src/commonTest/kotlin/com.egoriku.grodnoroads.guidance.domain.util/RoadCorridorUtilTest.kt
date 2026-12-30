@@ -16,7 +16,6 @@ import kotlin.test.assertTrue
  * Tests use 20 m (clearly inside) and 60 m (clearly outside) as safe margins.
  */
 class RoadCorridorUtilTest {
-
     // ---------------------------------------------------------------------------
     // camera angle = 0° (North) — road axis = North-South, cross-track = E/W
     // ---------------------------------------------------------------------------

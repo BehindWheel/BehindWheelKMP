@@ -22,16 +22,13 @@ import kotlinx.serialization.Serializable
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 
-fun buildSpecialEventComponent(
-    componentContext: ComponentContext
-): SpecialEventComponent = SpecialEventComponentImpl(componentContext)
+fun buildSpecialEventComponent(componentContext: ComponentContext): SpecialEventComponent = SpecialEventComponentImpl(componentContext)
 
 internal class SpecialEventComponentImpl(
     componentContext: ComponentContext
 ) : SpecialEventComponent,
     ComponentContext by componentContext,
     KoinComponent {
-
     private val specialEventStore = instanceKeeper.getStore<SpecialEventStore>(::get)
     private val componentScope = coroutineScope()
 
@@ -44,27 +41,30 @@ internal class SpecialEventComponentImpl(
             .launchIn(componentScope)
     }
 
-    override val specialEvents: StateFlow<ChildSlot<*, DialogComponent>> = childSlot(
-        source = eventsNavigation,
-        serializer = EventConfig.serializer(),
-        handleBackButton = true
-    ) { config, childComponentContext ->
-        buildDialogComponent(
-            componentContext = childComponentContext,
-            eventType = config.eventType,
-            onDismissed = { dismissToday ->
-                if (dismissToday) {
-                    specialEventStore.accept(SpecialEventStore.Intent.DismissToday)
+    override val specialEvents: StateFlow<ChildSlot<*, DialogComponent>> =
+        childSlot(
+            source = eventsNavigation,
+            serializer = EventConfig.serializer(),
+            handleBackButton = true
+        ) { config, childComponentContext ->
+            buildDialogComponent(
+                componentContext = childComponentContext,
+                eventType = config.eventType,
+                onDismissed = { dismissToday ->
+                    if (dismissToday) {
+                        specialEventStore.accept(SpecialEventStore.Intent.DismissToday)
+                    }
+                    eventsNavigation.dismiss()
                 }
-                eventsNavigation.dismiss()
-            }
-        )
-    }.toStateFlow()
+            )
+        }.toStateFlow()
 
     private fun showEvent(eventType: EventType) {
         eventsNavigation.activate(EventConfig(eventType))
     }
 
     @Serializable
-    private data class EventConfig(val eventType: EventType)
+    private data class EventConfig(
+        val eventType: EventType
+    )
 }

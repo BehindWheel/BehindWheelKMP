@@ -21,10 +21,14 @@ actual fun Projection.toScreenLatLng(point: Point): LatLng {
 actual typealias PlatformPoint = IOSPoint
 
 @OptIn(ExperimentalForeignApi::class)
-class IOSPoint(val cValue: CValue<CGPoint>)
+class IOSPoint(
+    val cValue: CValue<CGPoint>
+)
 
 @OptIn(ExperimentalForeignApi::class)
-actual class Point actual constructor(private val platformPoint: PlatformPoint) {
+actual class Point actual constructor(
+    private val platformPoint: PlatformPoint
+) {
     actual val x: Float
         get() = platformPoint.cValue.useContents { x.toFloat() }
 
@@ -36,10 +40,11 @@ actual class Point actual constructor(private val platformPoint: PlatformPoint) 
 
     actual constructor(x: Float, y: Float) : this(
         IOSPoint(
-            cValue = CGPointMake(
-                x = x.toDouble(),
-                y = y.toDouble()
-            )
+            cValue =
+                CGPointMake(
+                    x = x.toDouble(),
+                    y = y.toDouble()
+                )
         )
     )
 }

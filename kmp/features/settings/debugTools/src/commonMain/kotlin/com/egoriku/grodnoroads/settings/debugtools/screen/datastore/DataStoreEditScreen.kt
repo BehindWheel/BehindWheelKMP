@@ -36,9 +36,10 @@ fun DataStoreEditScreen(
         containerColor = MaterialTheme.colorScheme.surface
     ) {
         DataStoreEdit(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(it),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(it),
             showMapDebugOverlay = showMapDebugOverlay,
             onShowMapDebugOverlayChange = dataStoreEditComponent::setShowMapDebugOverlay,
             resetOnboarding = dataStoreEditComponent::resetOnboarding,
@@ -49,9 +50,10 @@ fun DataStoreEditScreen(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DataStoreEditScreenPreview() = GrodnoRoadsM3ThemePreview {
-    DataStoreEditScreen(
-        dataStoreEditComponent = DataStoreEditComponentPreview(),
-        onBack = {}
-    )
-}
+private fun DataStoreEditScreenPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DataStoreEditScreen(
+            dataStoreEditComponent = DataStoreEditComponentPreview(),
+            onBack = {}
+        )
+    }

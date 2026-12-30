@@ -62,9 +62,10 @@ fun MapSettingsScreen(
         }
     ) { paddingValues ->
         Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
         ) {
             DialogHandler(
                 dialogState = state.mapDialogState,
@@ -92,10 +93,11 @@ private fun LoadedState(
     reset: (MapPref) -> Unit
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .navigationBarsPadding(),
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .navigationBarsPadding(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         DefaultLocationSection(
@@ -142,9 +144,10 @@ private fun DialogHandler(
 
 @PreviewGrodnoRoads
 @Composable
-private fun MapSettingsScreenPreview() = GrodnoRoadsM3ThemePreview {
-    MapSettingsScreen(
-        mapSettingsComponent = MapSettingsComponentPreview(),
-        onBack = {}
-    )
-}
+private fun MapSettingsScreenPreview() =
+    GrodnoRoadsM3ThemePreview {
+        MapSettingsScreen(
+            mapSettingsComponent = MapSettingsComponentPreview(),
+            onBack = {}
+        )
+    }

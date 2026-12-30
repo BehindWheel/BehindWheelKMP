@@ -27,7 +27,6 @@ internal class MapUpdaterAndroid(
     private val onZoomChanged: () -> Unit
 ) : MapUpdaterBase(),
     MapPaddingDecorator by paddingDecorator {
-
     private val bottomRightPoint by lazy {
         val projection = projection
         projection.toScreenLocation(projection.visibleRegion.nearRight)
@@ -42,11 +41,13 @@ internal class MapUpdaterAndroid(
         get() = googleMap.projection
 
     override fun attach() {
-        googleMap.markerClickEvents()
+        googleMap
+            .markerClickEvents()
             .onEach { emitClickedMarker(it) }
             .launchIn(scope)
 
-        googleMap.mapLongClickEvents()
+        googleMap
+            .mapLongClickEvents()
             .onEach { emitMapLongClickEvent(it.toLatLng()) }
             .launchIn(scope)
     }
@@ -81,24 +82,33 @@ internal class MapUpdaterAndroid(
         googleMap.animateCamera(CameraUpdateFactory.zoomOut())
     }
 
-    override fun animateCurrentLocation(target: LatLng, zoom: Float, bearing: Float) {
+    override fun animateCurrentLocation(
+        target: LatLng,
+        zoom: Float,
+        bearing: Float
+    ) {
         additionalPadding(top = mapView.height / 3)
         animateCamera(
-            cameraUpdate = CameraUpdateFactory.newCameraPosition(
-                cameraPosition {
-                    target(target.platform)
-                    bearing(bearing)
-                    zoom(zoom)
-                    tilt(NAVIGATION_CAMERA_TILT.toFloat())
-                }
-            ),
+            cameraUpdate =
+                CameraUpdateFactory.newCameraPosition(
+                    cameraPosition {
+                        target(target.platform)
+                        bearing(bearing)
+                        zoom(zoom)
+                        tilt(NAVIGATION_CAMERA_TILT.toFloat())
+                    }
+                ),
             duration = 700,
             onFinish = { additionalPadding(top = 0) },
             onCancel = { additionalPadding(top = 0) }
         )
     }
 
-    override fun animateCamera(target: LatLng, zoom: Float, bearing: Float) {
+    override fun animateCamera(
+        target: LatLng,
+        zoom: Float,
+        bearing: Float
+    ) {
         animateWithShadowPoint(
             target = target,
             zoom = zoom,
@@ -111,16 +121,21 @@ internal class MapUpdaterAndroid(
 
     override fun Projection.getOffsetLocation(): LatLng = fromScreenLocation(offset).toLatLng()
 
-    override fun animateShadowCamera(shadowTarget: LatLng, bearing: Double, zoom: Float) {
+    override fun animateShadowCamera(
+        shadowTarget: LatLng,
+        bearing: Double,
+        zoom: Float
+    ) {
         animateCamera(
-            cameraUpdate = CameraUpdateFactory.newCameraPosition(
-                cameraPosition {
-                    target(shadowTarget.platform)
-                    bearing(bearing.toFloat())
-                    zoom(zoom)
-                    tilt(NAVIGATION_CAMERA_TILT.toFloat())
-                }
-            ),
+            cameraUpdate =
+                CameraUpdateFactory.newCameraPosition(
+                    cameraPosition {
+                        target(shadowTarget.platform)
+                        bearing(bearing.toFloat())
+                        zoom(zoom)
+                        tilt(NAVIGATION_CAMERA_TILT.toFloat())
+                    }
+                ),
             duration = SHADOW_CAMERA_ANIMATION_DURATION_MS
         )
     }
@@ -133,14 +148,15 @@ internal class MapUpdaterAndroid(
         onCancel: () -> Unit
     ) {
         val zoomLevel = zoom ?: googleMap.zoom
-        val cameraUpdate = CameraUpdateFactory.newCameraPosition(
-            cameraPosition {
-                target(target.platform)
-                bearing(bearing)
-                zoom(zoomLevel)
-                tilt(0.0f)
-            }
-        )
+        val cameraUpdate =
+            CameraUpdateFactory.newCameraPosition(
+                cameraPosition {
+                    target(target.platform)
+                    bearing(bearing)
+                    zoom(zoomLevel)
+                    tilt(0.0f)
+                }
+            )
         animateCamera(
             cameraUpdate = cameraUpdate,
             duration = 1000,
@@ -152,14 +168,15 @@ internal class MapUpdaterAndroid(
     override fun animateZoom(zoom: Float) {
         val target = googleMap.cameraPosition.target
         val bearing = googleMap.cameraPosition.bearing
-        val cameraUpdate = CameraUpdateFactory.newCameraPosition(
-            cameraPosition {
-                target(target)
-                bearing(bearing)
-                zoom(zoom)
-                tilt(0.0f)
-            }
-        )
+        val cameraUpdate =
+            CameraUpdateFactory.newCameraPosition(
+                cameraPosition {
+                    target(target)
+                    bearing(bearing)
+                    zoom(zoom)
+                    tilt(0.0f)
+                }
+            )
         animateCamera(cameraUpdate = cameraUpdate, duration = 1000)
     }
 
@@ -169,14 +186,15 @@ internal class MapUpdaterAndroid(
             val target = googleMap.cameraPosition.target
             val zoom = googleMap.cameraPosition.zoom
             val tilt = googleMap.cameraPosition.tilt
-            val cameraUpdate = CameraUpdateFactory.newCameraPosition(
-                cameraPosition {
-                    target(target)
-                    bearing(0f)
-                    zoom(zoom)
-                    tilt(tilt)
-                }
-            )
+            val cameraUpdate =
+                CameraUpdateFactory.newCameraPosition(
+                    cameraPosition {
+                        target(target)
+                        bearing(0f)
+                        zoom(zoom)
+                        tilt(tilt)
+                    }
+                )
             animateCamera(cameraUpdate = cameraUpdate, duration = 1000)
         }
     }

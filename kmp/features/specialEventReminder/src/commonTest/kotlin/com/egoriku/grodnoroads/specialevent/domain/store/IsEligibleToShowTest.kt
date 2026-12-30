@@ -9,7 +9,6 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
 
 class IsEligibleToShowTest {
-
     private val today = LocalDate(2026, 5, 27)
     private val sunTime = SunTime(sunrise = LocalTime(5, 0), sunset = LocalTime(21, 0))
 

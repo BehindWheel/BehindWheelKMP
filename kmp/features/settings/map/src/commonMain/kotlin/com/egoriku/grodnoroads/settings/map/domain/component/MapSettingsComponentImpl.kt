@@ -15,31 +15,29 @@ import kotlinx.coroutines.flow.stateIn
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 
-fun buildMapSettingsComponent(
-    componentContext: ComponentContext
-): MapSettingsComponent = MapSettingsComponentImpl(componentContext)
+fun buildMapSettingsComponent(componentContext: ComponentContext): MapSettingsComponent = MapSettingsComponentImpl(componentContext)
 
 internal class MapSettingsComponentImpl(
     componentContext: ComponentContext
 ) : MapSettingsComponent,
     ComponentContext by componentContext,
     KoinComponent {
-
     private val mapSettingsStore: MapSettingsStore = instanceKeeper.getStore(::get)
     private val coroutineScope = coroutineScope()
 
-    override val state: StateFlow<MapSettingState> = mapSettingsStore.states
-        .map { storeState ->
-            MapSettingState(
-                isLoading = storeState.isLoading,
-                mapSettings = storeState.mapSettings,
-                mapDialogState = storeState.mapDialogState
+    override val state: StateFlow<MapSettingState> =
+        mapSettingsStore.states
+            .map { storeState ->
+                MapSettingState(
+                    isLoading = storeState.isLoading,
+                    mapSettings = storeState.mapSettings,
+                    mapDialogState = storeState.mapDialogState
+                )
+            }.stateIn(
+                scope = coroutineScope,
+                started = SharingStarted.WhileSubscribed(5_000),
+                initialValue = MapSettingState()
             )
-        }.stateIn(
-            scope = coroutineScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = MapSettingState()
-        )
 
     override fun modify(preference: MapPref) {
         mapSettingsStore.accept(Intent.Modify(preference))

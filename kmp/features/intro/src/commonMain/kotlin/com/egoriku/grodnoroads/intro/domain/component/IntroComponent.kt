@@ -11,7 +11,12 @@ interface IntroComponent {
     val childStack: StateFlow<ChildStack<*, Child>>
 
     sealed interface Child {
-        data class Onboarding(val component: OnboardingComponent) : Child
-        data class CitySelector(val component: CitySelectorComponent) : Child
+        data class Onboarding(
+            val component: OnboardingComponent
+        ) : Child
+
+        data class CitySelector(
+            val component: CitySelectorComponent
+        ) : Child
     }
 }

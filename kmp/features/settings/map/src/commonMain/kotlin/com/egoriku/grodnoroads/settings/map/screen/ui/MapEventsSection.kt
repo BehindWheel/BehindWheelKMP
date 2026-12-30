@@ -55,12 +55,13 @@ internal fun MapEventsSection(
                 Selectable.Mixed -> ToggleableState.Indeterminate
             }
         }
-        val onToggle = remember(mapInfo.selectable) {
-            {
-                val selectAll = mapInfo.selectable != Selectable.AllEnabled
-                onCheckedChange(MapPref.SelectAll(selectAll = selectAll))
+        val onToggle =
+            remember(mapInfo.selectable) {
+                {
+                    val selectAll = mapInfo.selectable != Selectable.AllEnabled
+                    onCheckedChange(MapPref.SelectAll(selectAll = selectAll))
+                }
             }
-        }
 
         SettingsSectionHeader(title = stringResource(Res.string.map_header_markers))
         TriStateCheckBoxListItem(
@@ -238,6 +239,7 @@ private fun WildAnimals(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewMapEventsSectionPreview() = GrodnoRoadsM3ThemePreview {
-    MapEventsSection(mapInfo = MapInfo()) { }
-}
+private fun PreviewMapEventsSectionPreview() =
+    GrodnoRoadsM3ThemePreview {
+        MapEventsSection(mapInfo = MapInfo()) { }
+    }

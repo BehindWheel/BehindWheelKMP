@@ -39,6 +39,7 @@ internal fun DemoSecondaryCircleButton(modifier: Modifier = Modifier) {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DemoSecondaryCircleButtonPreview() = GrodnoRoadsM3ThemePreview {
-    DemoSecondaryCircleButton()
-}
+private fun DemoSecondaryCircleButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DemoSecondaryCircleButton()
+    }

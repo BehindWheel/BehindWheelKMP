@@ -8,7 +8,9 @@ expect fun Projection.toScreenLatLng(point: Point): LatLng
 
 expect class PlatformPoint
 
-expect class Point(platformPoint: PlatformPoint) {
+expect class Point(
+    platformPoint: PlatformPoint
+) {
     val x: Float
     val y: Float
 

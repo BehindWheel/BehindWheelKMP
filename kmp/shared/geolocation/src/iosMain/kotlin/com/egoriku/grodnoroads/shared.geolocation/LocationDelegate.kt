@@ -11,7 +11,6 @@ import platform.darwin.NSObject
 internal class LocationDelegate :
     NSObject(),
     CLLocationManagerDelegateProtocol {
-
     private val manager = CLLocationManager()
     private var isTracking: Boolean = false
 
@@ -49,7 +48,10 @@ internal class LocationDelegate :
         isTracking = false
     }
 
-    override fun locationManager(manager: CLLocationManager, didUpdateLocations: List<*>) {
+    override fun locationManager(
+        manager: CLLocationManager,
+        didUpdateLocations: List<*>
+    ) {
         @Suppress("UNCHECKED_CAST")
         val locations = didUpdateLocations as? List<CLLocation>
 
@@ -64,7 +66,10 @@ internal class LocationDelegate :
         }
     }
 
-    override fun locationManager(manager: CLLocationManager, didFailWithError: NSError) {
+    override fun locationManager(
+        manager: CLLocationManager,
+        didFailWithError: NSError
+    ) {
         oneTimeLocationCallback?.let { oneTimeCallback ->
             oneTimeCallback(didFailWithError, null)
             oneTimeLocationCallback = null

@@ -46,12 +46,13 @@ fun TextButton(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun TextButtonPreview() = GrodnoRoadsM3ThemePreview {
-    Box(modifier = Modifier.padding(16.dp)) {
-        TextButton(
-            modifier = Modifier.align(Alignment.Center),
-            text = "Test text button",
-            onClick = {}
-        )
+private fun TextButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Box(modifier = Modifier.padding(16.dp)) {
+            TextButton(
+                modifier = Modifier.align(Alignment.Center),
+                text = "Test text button",
+                onClick = {}
+            )
+        }
     }
-}

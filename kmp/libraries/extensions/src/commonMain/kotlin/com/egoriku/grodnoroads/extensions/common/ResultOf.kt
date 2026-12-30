@@ -5,11 +5,17 @@ import kotlin.contracts.InvocationKind
 import kotlin.contracts.contract
 
 sealed class ResultOf<out T> {
-    data class Success<out T>(val value: T) : ResultOf<T>()
-    data class Failure(val throwable: Throwable) : ResultOf<Nothing>()
+    data class Success<out T>(
+        val value: T
+    ) : ResultOf<T>()
+
+    data class Failure(
+        val throwable: Throwable
+    ) : ResultOf<Nothing>()
 
     companion object {
         fun <T> successOf(value: T): ResultOf<T> = Success(value)
+
         fun failureOf(throwable: Throwable): ResultOf<Nothing> = Failure(throwable)
 
         @OptIn(ExperimentalContracts::class)

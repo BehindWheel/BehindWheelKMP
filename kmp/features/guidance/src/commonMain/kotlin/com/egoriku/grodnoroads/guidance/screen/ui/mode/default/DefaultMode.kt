@@ -31,9 +31,10 @@ fun DefaultMode(
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(start = 16.dp, bottom = 32.dp),
+            modifier =
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             PrimaryInverseCircleButton(
@@ -68,9 +69,10 @@ fun DefaultMode(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DefaultModePreview() = GrodnoRoadsM3ThemePreview {
-    DefaultMode(
-        onLocationRequestStateChange = {},
-        openReportFlow = {}
-    )
-}
+private fun DefaultModePreview() =
+    GrodnoRoadsM3ThemePreview {
+        DefaultMode(
+            onLocationRequestStateChange = {},
+            openReportFlow = {}
+        )
+    }

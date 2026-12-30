@@ -56,12 +56,13 @@ fun EventReportingScreen(
             }
         }
     }
-    val sheetCloseBehaviour = rememberSheetCloseBehaviour(
-        onCancel = onClose,
-        onResult = {
-            reportParams?.let(onReport)
-        }
-    )
+    val sheetCloseBehaviour =
+        rememberSheetCloseBehaviour(
+            onCancel = onClose,
+            onResult = {
+                reportParams?.let(onReport)
+            }
+        )
 
     BasicModalBottomSheet(
         sheetState = sheetCloseBehaviour.sheetState,
@@ -106,20 +107,22 @@ private fun ReportingUi(
     val focusManager = LocalFocusManager.current
 
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .animateContentSize()
-            .verticalScroll(rememberScrollState())
-            .pointerInput(Unit) {
-                detectTapGestures(onTap = {
-                    focusManager.clearFocus()
-                })
-            }
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .animateContentSize()
+                .verticalScroll(rememberScrollState())
+                .pointerInput(Unit) {
+                    detectTapGestures(onTap = {
+                        focusManager.clearFocus()
+                    })
+                }
     ) {
         Text(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp),
             text = stringResource(Res.string.reporting_header),
             style = MaterialTheme.typography.headlineSmall
         )
@@ -146,10 +149,11 @@ private fun ReportingUi(
 
 @PreviewGrodnoRoads
 @Composable
-private fun ReportingUiPreview() = GrodnoRoadsM3ThemePreview {
-    ReportingUi(
-        reportType = ReportType.TrafficPolice,
-        onReportTypeChange = {},
-        onReportParamsChange = {}
-    )
-}
+private fun ReportingUiPreview() =
+    GrodnoRoadsM3ThemePreview {
+        ReportingUi(
+            reportType = ReportType.TrafficPolice,
+            onReportTypeChange = {},
+            onReportParamsChange = {}
+        )
+    }

@@ -39,13 +39,14 @@ fun OutlinedTextField(
     var isFirstFocus by rememberMutableState { true }
 
     OutlinedTextField(
-        modifier = modifier
-            .onFocusChanged { focusState ->
-                when {
-                    isFirstFocus -> isFirstFocus = false
-                    !focusState.isFocused -> onFocusChange()
-                }
-            },
+        modifier =
+            modifier
+                .onFocusChanged { focusState ->
+                    when {
+                        isFirstFocus -> isFirstFocus = false
+                        !focusState.isFocused -> onFocusChange()
+                    }
+                },
         value = value,
         isError = isError,
         onValueChange = onValueChange,
@@ -117,73 +118,77 @@ fun OutlinedTextField(
 }
 
 @Composable
-private fun grodnoRoadsOutlinedTextFieldColors() = OutlinedTextFieldDefaults.colors().copy(
-    focusedIndicatorColor = MaterialTheme.colorScheme.primary,
-    unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
-    disabledIndicatorColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
+private fun grodnoRoadsOutlinedTextFieldColors() =
+    OutlinedTextFieldDefaults.colors().copy(
+        focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+        unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
+        disabledIndicatorColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
+        focusedLabelColor = MaterialTheme.colorScheme.onSurface,
+        unfocusedLabelColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+        disabledLabelColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+        errorLabelColor = MaterialTheme.colorScheme.error,
+        errorSupportingTextColor = MaterialTheme.colorScheme.error,
+        disabledTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+    )
 
-    focusedLabelColor = MaterialTheme.colorScheme.onSurface,
-    unfocusedLabelColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
-    disabledLabelColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-
-    errorLabelColor = MaterialTheme.colorScheme.error,
-
-    errorSupportingTextColor = MaterialTheme.colorScheme.error,
-
-    disabledTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-)
-
-private fun errorTrailingIcon(isError: Boolean): (@Composable () -> Unit)? = when {
-    isError -> {
-        {
-            Icon(
-                imageVector = GrodnoRoads.Outlined.Error,
-                contentDescription = null
-            )
+private fun errorTrailingIcon(isError: Boolean): (@Composable () -> Unit)? =
+    when {
+        isError -> {
+            {
+                Icon(
+                    imageVector = GrodnoRoads.Outlined.Error,
+                    contentDescription = null
+                )
+            }
+        }
+        else -> {
+            null
         }
     }
-    else -> null
-}
 
-private fun supportingTextComposable(supportingText: String?): (@Composable () -> Unit)? = when {
-    supportingText != null -> {
-        {
-            Text(text = supportingText)
+private fun supportingTextComposable(supportingText: String?): (@Composable () -> Unit)? =
+    when {
+        supportingText != null -> {
+            {
+                Text(text = supportingText)
+            }
+        }
+        else -> {
+            null
         }
     }
-    else -> null
-}
 
 @PreviewGrodnoRoads
 @Composable
-private fun OutlinedTextFieldPreview() = GrodnoRoadsM3ThemePreview {
-    Column(
-        modifier = Modifier.padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        OutlinedTextField(
-            value = "",
-            onValueChange = {},
-            label = "Опциональное сообщение"
-        )
-        OutlinedTextField(
-            value = "Тавлая",
-            onValueChange = {},
-            isError = true,
-            label = "Обязательное сообщение*",
-            supportingText = "Текст описания ошибки"
-        )
-        OutlinedTextField(
-            value = "Тавлая",
-            onValueChange = {},
-            label = "Опциональное сообщение"
-        )
+private fun OutlinedTextFieldPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            OutlinedTextField(
+                value = "",
+                onValueChange = {},
+                label = "Опциональное сообщение"
+            )
+            OutlinedTextField(
+                value = "Тавлая",
+                onValueChange = {},
+                isError = true,
+                label = "Обязательное сообщение*",
+                supportingText = "Текст описания ошибки"
+            )
+            OutlinedTextField(
+                value = "Тавлая",
+                onValueChange = {},
+                label = "Опциональное сообщение"
+            )
 
-        OutlinedTextField(
-            value = "Тавлая",
-            enabled = false,
-            onValueChange = {},
-            label = "Опциональное сообщение"
-        )
+            OutlinedTextField(
+                value = "Тавлая",
+                enabled = false,
+                onValueChange = {},
+                label = "Опциональное сообщение"
+            )
+        }
     }
-}

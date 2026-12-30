@@ -9,19 +9,25 @@ import com.egoriku.grodnoroads.cityselector.domain.store.CitySelectorStore.State
 import com.egoriku.grodnoroads.shared.persistent.map.location.City
 
 interface CitySelectorStore : Store<Intent, State, Label> {
-
     sealed interface Intent {
         data object CompleteIntro : Intent
-        data class Modify(val preference: CitySelectorPref) : Intent
+
+        data class Modify(
+            val preference: CitySelectorPref
+        ) : Intent
     }
 
-    data class State(val defaultCity: DefaultCity = DefaultCity())
+    data class State(
+        val defaultCity: DefaultCity = DefaultCity()
+    )
 
     sealed interface Label {
         data object FinishIntro : Label
     }
 
     sealed interface Message {
-        data class OnUpdateCity(val city: City) : Message
+        data class OnUpdateCity(
+            val city: City
+        ) : Message
     }
 }

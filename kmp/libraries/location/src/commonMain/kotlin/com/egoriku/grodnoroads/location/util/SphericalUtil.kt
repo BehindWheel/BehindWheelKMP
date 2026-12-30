@@ -14,16 +14,20 @@ import kotlin.math.sin
 object SphericalUtil {
     private const val EARTH_RADIUS = 6371009.0
 
-    fun computeHeading(from: LatLng, to: LatLng): Double {
+    fun computeHeading(
+        from: LatLng,
+        to: LatLng
+    ): Double {
         val fromLat: Double = toRadians(from.latitude)
         val fromLng: Double = toRadians(from.longitude)
         val toLat: Double = toRadians(to.latitude)
         val toLng: Double = toRadians(to.longitude)
         val dLng = toLng - fromLng
-        val heading = atan2(
-            sin(dLng) * cos(toLat),
-            cos(fromLat) * sin(toLat) - sin(fromLat) * cos(toLat) * cos(dLng)
-        )
+        val heading =
+            atan2(
+                sin(dLng) * cos(toLat),
+                cos(fromLat) * sin(toLat) - sin(fromLat) * cos(toLat) * cos(dLng)
+            )
         return wrap(
             n = toDegrees(heading),
             min = -180.0,
@@ -31,7 +35,11 @@ object SphericalUtil {
         )
     }
 
-    fun computeOffset(from: LatLng, distance: Double, heading: Double): LatLng {
+    fun computeOffset(
+        from: LatLng,
+        distance: Double,
+        heading: Double
+    ): LatLng {
         val d = distance / EARTH_RADIUS
         val h = toRadians(heading)
         // http://williams.best.vwh.net/avform.htm#LL
@@ -42,21 +50,28 @@ object SphericalUtil {
         val sinFromLat = sin(fromLat)
         val cosFromLat = cos(fromLat)
         val sinLat = cosDistance * sinFromLat + sinDistance * cosFromLat * cos(h)
-        val dLng = atan2(
-            sinDistance * cosFromLat * sin(h),
-            cosDistance - sinFromLat * sinLat
-        )
+        val dLng =
+            atan2(
+                sinDistance * cosFromLat * sin(h),
+                cosDistance - sinFromLat * sinLat
+            )
         return LatLng(
             latitude = toDegrees(asin(sinLat)),
             longitude = toDegrees(fromLng + dLng)
         )
     }
 
-    fun computeDistanceBetween(from: LatLng, to: LatLng): Double {
+    fun computeDistanceBetween(
+        from: LatLng,
+        to: LatLng
+    ): Double {
         return computeAngleBetween(from, to) * EARTH_RADIUS
     }
 
-    private fun computeAngleBetween(from: LatLng, to: LatLng): Double {
+    private fun computeAngleBetween(
+        from: LatLng,
+        to: LatLng
+    ): Double {
         return distanceRadians(
             lat1 = toRadians(from.latitude),
             lng1 = toRadians(from.longitude),
@@ -65,7 +80,12 @@ object SphericalUtil {
         )
     }
 
-    private fun distanceRadians(lat1: Double, lng1: Double, lat2: Double, lng2: Double): Double {
+    private fun distanceRadians(
+        lat1: Double,
+        lng1: Double,
+        lat2: Double,
+        lng2: Double
+    ): Double {
         return arcHav(
             havDistance(
                 lat1 = lat1,

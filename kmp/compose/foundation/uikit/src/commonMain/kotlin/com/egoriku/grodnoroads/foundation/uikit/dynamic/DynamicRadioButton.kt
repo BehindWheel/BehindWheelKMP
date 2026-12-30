@@ -42,9 +42,10 @@ fun DynamicRadioButton(
         Android -> {
             RadioButton(
                 modifier = modifier,
-                colors = RadioButtonDefaults.colors(
-                    selectedColor = MaterialTheme.colorScheme.secondary
-                ),
+                colors =
+                    RadioButtonDefaults.colors(
+                        selectedColor = MaterialTheme.colorScheme.secondary
+                    ),
                 enabled = enabled,
                 selected = selected,
                 onClick = onClick
@@ -70,38 +71,41 @@ private fun RadioButtonIos(
 ) {
     val checkCache = remember { CheckDrawingCache() }
 
-    val boxColor = when {
-        !enabled && selected -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-        selected -> MaterialTheme.colorScheme.secondary
-        else -> Color.Transparent
-    }
-    val checkmarkColor = when {
-        !enabled -> Color.Transparent
-        selected -> MaterialTheme.colorScheme.onSecondary
-        else -> Color.Transparent
-    }
-    val borderColor = when {
-        !enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-        selected -> Color.Transparent
-        else -> MaterialTheme.colorScheme.onSurfaceVariant
-    }
+    val boxColor =
+        when {
+            !enabled && selected -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+            selected -> MaterialTheme.colorScheme.secondary
+            else -> Color.Transparent
+        }
+    val checkmarkColor =
+        when {
+            !enabled -> Color.Transparent
+            selected -> MaterialTheme.colorScheme.onSecondary
+            else -> Color.Transparent
+        }
+    val borderColor =
+        when {
+            !enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+            selected -> Color.Transparent
+            else -> MaterialTheme.colorScheme.onSurfaceVariant
+        }
 
     Canvas(
-        modifier = modifier
-            .minimumInteractiveComponentSize()
-            .defaultMinSize(24.dp, 24.dp)
-            .padding(4.dp)
-            .clip(CircleShape)
-            .selectable(
-                selected = selected,
-                onClick = onClick,
-                enabled = enabled,
-                role = Role.RadioButton,
-                interactionSource = null,
-                indication = LocalIndication.current
-            )
-            .wrapContentSize(Alignment.Center)
-            .requiredSize(24.dp)
+        modifier =
+            modifier
+                .minimumInteractiveComponentSize()
+                .defaultMinSize(24.dp, 24.dp)
+                .padding(4.dp)
+                .clip(CircleShape)
+                .selectable(
+                    selected = selected,
+                    onClick = onClick,
+                    enabled = enabled,
+                    role = Role.RadioButton,
+                    interactionSource = null,
+                    indication = LocalIndication.current
+                ).wrapContentSize(Alignment.Center)
+                .requiredSize(24.dp)
     ) {
         drawCircle(color = boxColor)
         drawCircle(

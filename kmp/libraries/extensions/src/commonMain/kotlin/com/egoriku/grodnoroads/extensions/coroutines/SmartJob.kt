@@ -12,12 +12,18 @@ import kotlinx.coroutines.cancelChildren
 private class SmartJobImpl(
     private val onCancelled: (Job) -> Unit = {}
 ) : ReadWriteProperty<Any?, Job?> {
-
     private var job: Job? = null
 
-    override fun getValue(thisRef: Any?, property: KProperty<*>): Job? = job
+    override fun getValue(
+        thisRef: Any?,
+        property: KProperty<*>
+    ): Job? = job
 
-    override fun setValue(thisRef: Any?, property: KProperty<*>, value: Job?) {
+    override fun setValue(
+        thisRef: Any?,
+        property: KProperty<*>,
+        value: Job?
+    ) {
         job?.apply {
             onCancelled(this)
             cancelChildren()
@@ -31,6 +37,4 @@ private class SmartJobImpl(
  * [Job] delegate which automatically cancels previous instance after setting new value.
  * @param onCancelled called when previous job is about to cancel
  */
-fun smartJob(
-    onCancelled: (Job) -> Unit = {}
-): ReadWriteProperty<Any?, Job?> = SmartJobImpl(onCancelled)
+fun smartJob(onCancelled: (Job) -> Unit = {}): ReadWriteProperty<Any?, Job?> = SmartJobImpl(onCancelled)

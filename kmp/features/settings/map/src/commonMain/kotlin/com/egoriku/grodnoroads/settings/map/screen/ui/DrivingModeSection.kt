@@ -48,9 +48,10 @@ internal fun DrivingModeSection(
         val selectedIndex = if (driveModeZoom.dynamicZoomEnabled.isEnabled) 0 else 1
 
         SingleChoiceSegmentedButtonRow(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
         ) {
             SegmentedButton(
                 shape = SegmentedButtonDefaults.itemShape(index = 0, count = 2),
@@ -74,9 +75,10 @@ internal fun DrivingModeSection(
             )
         }
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .animateContentSize(),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .animateContentSize(),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             if (!driveModeZoom.dynamicZoomEnabled.isEnabled) {
@@ -141,21 +143,23 @@ private fun MapZoomOutCity(
 
 @PreviewGrodnoRoads
 @Composable
-private fun DrivingModeSectionSectionPreview() = GrodnoRoadsM3ThemePreview {
-    var driveModeZoom by rememberMutableState { DriveModeZoom() }
+private fun DrivingModeSectionSectionPreview() =
+    GrodnoRoadsM3ThemePreview {
+        var driveModeZoom by rememberMutableState { DriveModeZoom() }
 
-    Box(modifier = Modifier.height(200.dp)) {
-        DrivingModeSection(
-            driveModeZoom = driveModeZoom,
-            modify = {
-                driveModeZoom = when (it) {
-                    is MapPref.MapZoomInCity -> driveModeZoom.copy(mapZoomInCity = it)
-                    is MapPref.MapZoomOutCity -> driveModeZoom.copy(mapZoomOutCity = it)
-                    is MapPref.DynamicZoomEnabled -> driveModeZoom.copy(dynamicZoomEnabled = it)
-                    else -> error("Unhandled MapPref type")
-                }
-            },
-            reset = { driveModeZoom = DriveModeZoom() }
-        )
+        Box(modifier = Modifier.height(200.dp)) {
+            DrivingModeSection(
+                driveModeZoom = driveModeZoom,
+                modify = {
+                    driveModeZoom =
+                        when (it) {
+                            is MapPref.MapZoomInCity -> driveModeZoom.copy(mapZoomInCity = it)
+                            is MapPref.MapZoomOutCity -> driveModeZoom.copy(mapZoomOutCity = it)
+                            is MapPref.DynamicZoomEnabled -> driveModeZoom.copy(dynamicZoomEnabled = it)
+                            else -> error("Unhandled MapPref type")
+                        }
+                },
+                reset = { driveModeZoom = DriveModeZoom() }
+            )
+        }
     }
-}

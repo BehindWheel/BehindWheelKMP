@@ -8,6 +8,7 @@ fun StringBuilder.appendIfNotEmpty(
 fun StringBuilder.appendIf(
     condition: () -> Boolean,
     vararg toAppend: String
-): StringBuilder = apply {
-    if (condition()) toAppend.forEach { append(it) }
-}
+): StringBuilder =
+    apply {
+        if (condition()) toAppend.forEach { append(it) }
+    }

@@ -27,7 +27,6 @@ class MapUpdaterIos(
     private val onZoomChanged: () -> Unit
 ) : MapUpdaterBase(),
     MapPaddingDecorator by paddingDecorator {
-
     private val bottomRightPoint: CGPoint by lazy {
         val projection = projection
         val point = projection.visibleRegion().useContents { nearRight }
@@ -70,25 +69,28 @@ class MapUpdaterIos(
     override fun attach() = Unit
 
     override fun addMarker(markerOptions: MarkerOptions): Marker? {
-        val marker = Marker.markerWithPosition(
-            position = markerOptions.position.cValue
-        ).apply {
-            title = markerOptions.title
-            icon = markerOptions.icon
-            zIndex = markerOptions.zIndex.toInt()
+        val marker =
+            Marker
+                .markerWithPosition(
+                    position = markerOptions.position.cValue
+                ).apply {
+                    title = markerOptions.title
+                    icon = markerOptions.icon
+                    zIndex = markerOptions.zIndex.toInt()
 
-            if (markerOptions.rotation != null) {
-                rotation = markerOptions.rotation.toDouble()
-            }
-            if (markerOptions.anchor != null) {
-                groundAnchor = CGPointMake(
-                    x = markerOptions.anchor.u.toDouble(),
-                    y = markerOptions.anchor.v.toDouble()
-                )
-            }
-            map = googleMap
-            tappable = true
-        }
+                    if (markerOptions.rotation != null) {
+                        rotation = markerOptions.rotation.toDouble()
+                    }
+                    if (markerOptions.anchor != null) {
+                        groundAnchor =
+                            CGPointMake(
+                                x = markerOptions.anchor.u.toDouble(),
+                                y = markerOptions.anchor.v.toDouble()
+                            )
+                    }
+                    map = googleMap
+                    tappable = true
+                }
         return marker
     }
 
@@ -104,24 +106,33 @@ class MapUpdaterIos(
         googleMap.animateWithCameraUpdate(GMSCameraUpdate.zoomOut())
     }
 
-    override fun animateCurrentLocation(target: LatLng, zoom: Float, bearing: Float) {
+    override fun animateCurrentLocation(
+        target: LatLng,
+        zoom: Float,
+        bearing: Float
+    ) {
         additionalPadding(top = (googleMap.frame.useContents { size.height } / 3).toInt())
 
         animateCamera(
-            cameraUpdate = GMSCameraUpdate.setCamera(
-                GMSCameraPosition(
-                    target = target.cValue,
-                    bearing = bearing.toDouble(),
-                    zoom = zoom,
-                    viewingAngle = NAVIGATION_CAMERA_TILT
-                )
-            ),
+            cameraUpdate =
+                GMSCameraUpdate.setCamera(
+                    GMSCameraPosition(
+                        target = target.cValue,
+                        bearing = bearing.toDouble(),
+                        zoom = zoom,
+                        viewingAngle = NAVIGATION_CAMERA_TILT
+                    )
+                ),
             duration = 0.7,
             onFinish = { additionalPadding(top = 0) }
         )
     }
 
-    override fun animateCamera(target: LatLng, zoom: Float, bearing: Float) {
+    override fun animateCamera(
+        target: LatLng,
+        zoom: Float,
+        bearing: Float
+    ) {
         animateWithShadowPoint(target = target, zoom = zoom, bearing = bearing.toDouble())
         updateLastLocationAndZoom(target, zoom)
     }
@@ -130,7 +141,11 @@ class MapUpdaterIos(
 
     override fun Projection.getOffsetLocation(): LatLng = coordinateForPoint(offset).toLatLng()
 
-    override fun animateShadowCamera(shadowTarget: LatLng, bearing: Double, zoom: Float) {
+    override fun animateShadowCamera(
+        shadowTarget: LatLng,
+        bearing: Double,
+        zoom: Float
+    ) {
         animateCamera(
             GMSCameraUpdate.setCamera(
                 GMSCameraPosition(
@@ -153,14 +168,15 @@ class MapUpdaterIos(
     ) {
         val zoomLevel = zoom ?: googleMap.zoom
         animateCamera(
-            cameraUpdate = GMSCameraUpdate.setCamera(
-                GMSCameraPosition(
-                    target = target.cValue,
-                    bearing = bearing.toDouble(),
-                    zoom = zoomLevel,
-                    viewingAngle = 0.0
-                )
-            ),
+            cameraUpdate =
+                GMSCameraUpdate.setCamera(
+                    GMSCameraPosition(
+                        target = target.cValue,
+                        bearing = bearing.toDouble(),
+                        zoom = zoomLevel,
+                        viewingAngle = 0.0
+                    )
+                ),
             duration = 1.0,
             onFinish = onFinish
         )
@@ -171,14 +187,15 @@ class MapUpdaterIos(
         val bearing = googleMap.camera.bearing
 
         animateCamera(
-            cameraUpdate = GMSCameraUpdate.setCamera(
-                GMSCameraPosition(
-                    target = target,
-                    bearing = bearing,
-                    zoom = zoom,
-                    viewingAngle = 0.0
-                )
-            ),
+            cameraUpdate =
+                GMSCameraUpdate.setCamera(
+                    GMSCameraPosition(
+                        target = target,
+                        bearing = bearing,
+                        zoom = zoom,
+                        viewingAngle = 0.0
+                    )
+                ),
             duration = 1.0
         )
     }
@@ -190,14 +207,15 @@ class MapUpdaterIos(
             val zoom = googleMap.zoom
             val viewingAngle = googleMap.camera.viewingAngle
             animateCamera(
-                cameraUpdate = GMSCameraUpdate.setCamera(
-                    GMSCameraPosition(
-                        target = target,
-                        bearing = 0.0,
-                        zoom = zoom,
-                        viewingAngle = viewingAngle
-                    )
-                ),
+                cameraUpdate =
+                    GMSCameraUpdate.setCamera(
+                        GMSCameraPosition(
+                            target = target,
+                            bearing = 0.0,
+                            zoom = zoom,
+                            viewingAngle = viewingAngle
+                        )
+                    ),
                 duration = 1.0
             )
         }

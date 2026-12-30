@@ -58,16 +58,18 @@ internal fun CameraInfo(
     Column(modifier = modifier.fillMaxWidth()) {
         Info(
             camera = camera,
-            imageVector = when (camera) {
-                is StationaryCamera -> GrodnoRoads.Colored.StationaryCameraBold
-                is MediumSpeedCamera -> GrodnoRoads.Colored.MediumSpeedCameraBold
-                is MobileCamera -> GrodnoRoads.Colored.MobileCameraBold
-            },
-            cameraResource = when (camera) {
-                is StationaryCamera -> Res.string.alerts_stationary_camera
-                is MediumSpeedCamera -> Res.string.alerts_medium_speed_camera
-                is MobileCamera -> Res.string.alerts_mobile_camera
-            }
+            imageVector =
+                when (camera) {
+                    is StationaryCamera -> GrodnoRoads.Colored.StationaryCameraBold
+                    is MediumSpeedCamera -> GrodnoRoads.Colored.MediumSpeedCameraBold
+                    is MobileCamera -> GrodnoRoads.Colored.MobileCameraBold
+                },
+            cameraResource =
+                when (camera) {
+                    is StationaryCamera -> Res.string.alerts_stationary_camera
+                    is MediumSpeedCamera -> Res.string.alerts_medium_speed_camera
+                    is MobileCamera -> Res.string.alerts_mobile_camera
+                }
         )
         Spacer(32.dp)
     }
@@ -97,10 +99,11 @@ private fun Info(
                     style = MaterialTheme.typography.bodyMedium
                 )
                 DisabledText(
-                    text = stringResource(
-                        Res.string.camera_info_last_update,
-                        camera.formattedUpdateTime
-                    ),
+                    text =
+                        stringResource(
+                            Res.string.camera_info_last_update,
+                            camera.formattedUpdateTime
+                        ),
                     style = MaterialTheme.typography.bodySmall
                 )
             }
@@ -154,12 +157,16 @@ private fun SpeedLimitGroup(
 }
 
 @Composable
-private fun SpeedLimit(value: Int, size: Dp = 44.dp) {
+private fun SpeedLimit(
+    value: Int,
+    size: Dp = 44.dp
+) {
     Box(
-        modifier = Modifier
-            .size(size)
-            .background(Color.White, shape = CircleShape)
-            .border(width = 3.dp, color = Red, shape = CircleShape)
+        modifier =
+            Modifier
+                .size(size)
+                .background(Color.White, shape = CircleShape)
+                .border(width = 3.dp, color = Red, shape = CircleShape)
     ) {
         Text(
             modifier = Modifier.align(Alignment.Center),
@@ -173,49 +180,53 @@ private fun SpeedLimit(value: Int, size: Dp = 44.dp) {
 
 @PreviewGrodnoRoads
 @Composable
-private fun CameraInfoPreview() = GrodnoRoadsM3ThemePreview {
-    Column(
-        modifier = Modifier.background(MaterialTheme.colorScheme.background),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        CameraInfo(
-            modifier = Modifier.background(MaterialTheme.colorScheme.surface),
-            camera = StationaryCamera(
-                id = "",
-                name = "Гродно, ул. Магистральная",
-                angle = -1.0f,
-                bidirectional = false,
-                formattedUpdateTime = "05.05.2023",
-                speedCar = 100,
-                speedTruck = 80,
-                position = LatLng(-1.0, -1.0)
+private fun CameraInfoPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column(
+            modifier = Modifier.background(MaterialTheme.colorScheme.background),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            CameraInfo(
+                modifier = Modifier.background(MaterialTheme.colorScheme.surface),
+                camera =
+                    StationaryCamera(
+                        id = "",
+                        name = "Гродно, ул. Магистральная",
+                        angle = -1.0f,
+                        bidirectional = false,
+                        formattedUpdateTime = "05.05.2023",
+                        speedCar = 100,
+                        speedTruck = 80,
+                        position = LatLng(-1.0, -1.0)
+                    )
             )
-        )
-        CameraInfo(
-            modifier = Modifier.background(MaterialTheme.colorScheme.surface),
-            camera = MediumSpeedCamera(
-                id = "",
-                name = "Гродно, ул. Магистральная",
-                angle = -1.0f,
-                bidirectional = false,
-                formattedUpdateTime = "05.05.2023",
-                speedCar = 100,
-                speedTruck = 80,
-                position = LatLng(-1.0, -1.0)
+            CameraInfo(
+                modifier = Modifier.background(MaterialTheme.colorScheme.surface),
+                camera =
+                    MediumSpeedCamera(
+                        id = "",
+                        name = "Гродно, ул. Магистральная",
+                        angle = -1.0f,
+                        bidirectional = false,
+                        formattedUpdateTime = "05.05.2023",
+                        speedCar = 100,
+                        speedTruck = 80,
+                        position = LatLng(-1.0, -1.0)
+                    )
             )
-        )
-        CameraInfo(
-            modifier = Modifier.background(MaterialTheme.colorScheme.surface),
-            camera = MobileCamera(
-                id = "",
-                name = "Гродно, ул. Магистральная",
-                angle = -1.0f,
-                bidirectional = false,
-                formattedUpdateTime = "05.05.2023",
-                speedCar = 100,
-                speedTruck = 80,
-                position = LatLng(-1.0, -1.0)
+            CameraInfo(
+                modifier = Modifier.background(MaterialTheme.colorScheme.surface),
+                camera =
+                    MobileCamera(
+                        id = "",
+                        name = "Гродно, ул. Магистральная",
+                        angle = -1.0f,
+                        bidirectional = false,
+                        formattedUpdateTime = "05.05.2023",
+                        speedCar = 100,
+                        speedTruck = 80,
+                        position = LatLng(-1.0, -1.0)
+                    )
             )
-        )
+        }
     }
-}

@@ -24,12 +24,16 @@ fun IntroScreen(
         stack = childStack
     ) {
         when (val child = it.instance) {
-            is Onboarding -> OnboardingScreen(
-                onboardingComponent = child.component
-            )
-            is CitySelector -> CitySelectorScreen(
-                citySelectorComponent = child.component
-            )
+            is Onboarding -> {
+                OnboardingScreen(
+                    onboardingComponent = child.component
+                )
+            }
+            is CitySelector -> {
+                CitySelectorScreen(
+                    citySelectorComponent = child.component
+                )
+            }
         }
     }
 }

@@ -13,16 +13,13 @@ import kotlinx.coroutines.flow.StateFlow
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 
-fun buildAppearanceComponent(
-    componentContext: ComponentContext
-): AppearanceComponent = AppearanceComponentImpl(componentContext)
+fun buildAppearanceComponent(componentContext: ComponentContext): AppearanceComponent = AppearanceComponentImpl(componentContext)
 
 internal class AppearanceComponentImpl(
     componentContext: ComponentContext
 ) : AppearanceComponent,
     ComponentContext by componentContext,
     KoinComponent {
-
     private val appearanceStore: AppearanceStore = instanceKeeper.getStore(::get)
 
     @OptIn(ExperimentalCoroutinesApi::class)

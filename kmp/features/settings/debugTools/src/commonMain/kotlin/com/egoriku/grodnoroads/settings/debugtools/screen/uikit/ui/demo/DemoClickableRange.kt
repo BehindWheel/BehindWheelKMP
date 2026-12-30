@@ -29,6 +29,7 @@ internal fun DemoClickableRange(modifier: Modifier = Modifier) {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DemoSwitchPreview() = GrodnoRoadsM3ThemePreview {
-    DemoClickableRange()
-}
+private fun DemoSwitchPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DemoClickableRange()
+    }

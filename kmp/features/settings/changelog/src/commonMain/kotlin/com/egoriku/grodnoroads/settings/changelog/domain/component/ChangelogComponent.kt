@@ -14,6 +14,7 @@ interface ChangelogComponent {
     val labels: Flow<Label>
 
     fun selectPlatform(platform: ChangelogPlatform)
+
     fun deleteEntry(id: String)
 
     sealed interface Label {

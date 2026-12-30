@@ -38,10 +38,11 @@ internal fun ReportingOptionalMessage(
 
     when (reportType) {
         ReportType.MobileCamera -> {
-            val inputErrorText = stringResource(
-                Res.string.reporting_input_length_error,
-                MAX_CAMERA_DESCRIPTION_SYMBOLS
-            )
+            val inputErrorText =
+                stringResource(
+                    Res.string.reporting_input_length_error,
+                    MAX_CAMERA_DESCRIPTION_SYMBOLS
+                )
             val errorLabel by rememberMutableState(inputText) {
                 when {
                     inputText.length > MAX_CAMERA_DESCRIPTION_SYMBOLS -> inputErrorText
@@ -52,12 +53,13 @@ internal fun ReportingOptionalMessage(
             OutlinedTextField(
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(
-                    onDone = {
-                        keyboardController?.hide()
-                        focusManager.clearFocus()
-                    }
-                ),
+                keyboardActions =
+                    KeyboardActions(
+                        onDone = {
+                            keyboardController?.hide()
+                            focusManager.clearFocus()
+                        }
+                    ),
                 value = inputText,
                 isError = errorLabel != null,
                 onValueChange = { inputText = it },
@@ -66,10 +68,11 @@ internal fun ReportingOptionalMessage(
             )
         }
         ReportType.Other, ReportType.RoadIncidents, ReportType.TrafficPolice -> {
-            val inputErrorText = stringResource(
-                Res.string.reporting_input_length_error,
-                MAX_EVENT_DESCRIPTION_SYMBOLS
-            )
+            val inputErrorText =
+                stringResource(
+                    Res.string.reporting_input_length_error,
+                    MAX_EVENT_DESCRIPTION_SYMBOLS
+                )
             val errorLabel by rememberMutableState(inputText) {
                 when {
                     inputText.length > MAX_EVENT_DESCRIPTION_SYMBOLS -> inputErrorText
@@ -80,12 +83,13 @@ internal fun ReportingOptionalMessage(
             OutlinedTextField(
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(
-                    onDone = {
-                        keyboardController?.hide()
-                        focusManager.clearFocus()
-                    }
-                ),
+                keyboardActions =
+                    KeyboardActions(
+                        onDone = {
+                            keyboardController?.hide()
+                            focusManager.clearFocus()
+                        }
+                    ),
                 value = inputText,
                 isError = errorLabel != null,
                 onValueChange = { inputText = it },

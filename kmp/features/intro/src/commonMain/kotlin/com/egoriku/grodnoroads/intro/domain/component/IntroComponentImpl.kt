@@ -15,26 +15,27 @@ import kotlinx.serialization.Serializable
 fun buildIntroComponent(
     componentContext: ComponentContext,
     onFinishIntro: () -> Unit
-): IntroComponent = IntroComponentImpl(
-    componentContext = componentContext,
-    onFinishIntro = onFinishIntro
-)
+): IntroComponent =
+    IntroComponentImpl(
+        componentContext = componentContext,
+        onFinishIntro = onFinishIntro
+    )
 
 internal class IntroComponentImpl(
     componentContext: ComponentContext,
     private val onFinishIntro: () -> Unit
 ) : IntroComponent,
     ComponentContext by componentContext {
-
     private val navigation = StackNavigation<Config>()
-    private val stack = childStack(
-        source = navigation,
-        serializer = Config.serializer(),
-        initialConfiguration = Config.Onboarding,
-        handleBackButton = true,
-        key = "Intro",
-        childFactory = ::processChild
-    )
+    private val stack =
+        childStack(
+            source = navigation,
+            serializer = Config.serializer(),
+            initialConfiguration = Config.Onboarding,
+            handleBackButton = true,
+            key = "Intro",
+            childFactory = ::processChild
+        )
 
     override val childStack: StateFlow<ChildStack<*, Child>> = stack.toStateFlow()
 
@@ -44,20 +45,22 @@ internal class IntroComponentImpl(
     ) = when (config) {
         is Config.Onboarding -> {
             Child.Onboarding(
-                component = buildOnboardingComponent(
-                    componentContext = componentContext,
-                    onCompleteOnboarding = {
-                        navigation.replaceCurrent(Config.CitySelector)
-                    }
-                )
+                component =
+                    buildOnboardingComponent(
+                        componentContext = componentContext,
+                        onCompleteOnboarding = {
+                            navigation.replaceCurrent(Config.CitySelector)
+                        }
+                    )
             )
         }
         is Config.CitySelector -> {
             Child.CitySelector(
-                component = buildCitySelectorComponent(
-                    componentContext = componentContext,
-                    onFinishIntro = onFinishIntro
-                )
+                component =
+                    buildCitySelectorComponent(
+                        componentContext = componentContext,
+                        onFinishIntro = onFinishIntro
+                    )
             )
         }
     }

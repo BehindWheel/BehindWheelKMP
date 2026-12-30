@@ -59,6 +59,7 @@ private enum class Option {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DemoRadioButtonPreview() = GrodnoRoadsM3ThemePreview {
-    DemoRadioButton()
-}
+private fun DemoRadioButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DemoRadioButton()
+    }

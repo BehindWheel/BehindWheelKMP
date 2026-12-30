@@ -18,24 +18,22 @@ import com.egoriku.grodnoroads.shared.models.Page
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 
-fun buildMainFlowComponent(
-    componentContext: ComponentContext
-): MainFlowComponent = MainFlowComponentImpl(componentContext)
+fun buildMainFlowComponent(componentContext: ComponentContext): MainFlowComponent = MainFlowComponentImpl(componentContext)
 
 internal class MainFlowComponentImpl(
     componentContext: ComponentContext
 ) : MainFlowComponent,
     ComponentContext by componentContext {
-
     private val navigation = StackNavigation<Config>()
-    private val stack = childStack(
-        source = navigation,
-        serializer = Config.serializer(),
-        initialConfiguration = Config.Tabs,
-        handleBackButton = true,
-        key = "MainFlow",
-        childFactory = ::processChild
-    )
+    private val stack =
+        childStack(
+            source = navigation,
+            serializer = Config.serializer(),
+            initialConfiguration = Config.Tabs,
+            handleBackButton = true,
+            key = "MainFlow",
+            childFactory = ::processChild
+        )
 
     override val childStack: StateFlow<ChildStack<*, Child>> = stack.toStateFlow()
 
@@ -45,18 +43,32 @@ internal class MainFlowComponentImpl(
         config: Config,
         componentContext: ComponentContext
     ) = when (config) {
-        is Config.Tabs -> Child.Tabs(
-            buildTabComponent(
-                componentContext = componentContext,
-                onOpenPage = ::open
+        is Config.Tabs -> {
+            Child.Tabs(
+                buildTabComponent(
+                    componentContext = componentContext,
+                    onOpenPage = ::open
+                )
             )
-        )
-        is Config.Appearance -> Child.Appearance(buildAppearanceComponent(componentContext))
-        is Config.Alerts -> Child.Alerts(buildAlertsComponent(componentContext))
-        is Config.Changelog -> Child.Changelog(buildChangelogFlowComponent(componentContext))
-        is Config.FAQ -> Child.FAQ(buildFaqComponent(componentContext))
-        is Config.MapSettings -> Child.MapSettings(buildMapSettingsComponent(componentContext))
-        is Config.DebugTools -> Child.DebugTools(buildDebugToolsComponent(componentContext))
+        }
+        is Config.Appearance -> {
+            Child.Appearance(buildAppearanceComponent(componentContext))
+        }
+        is Config.Alerts -> {
+            Child.Alerts(buildAlertsComponent(componentContext))
+        }
+        is Config.Changelog -> {
+            Child.Changelog(buildChangelogFlowComponent(componentContext))
+        }
+        is Config.FAQ -> {
+            Child.FAQ(buildFaqComponent(componentContext))
+        }
+        is Config.MapSettings -> {
+            Child.MapSettings(buildMapSettingsComponent(componentContext))
+        }
+        is Config.DebugTools -> {
+            Child.DebugTools(buildDebugToolsComponent(componentContext))
+        }
     }
 
     private fun open(page: Page) {

@@ -5,6 +5,5 @@ import com.egoriku.grodnoroads.specialevent.domain.component.dialog.DialogCompon
 import kotlinx.coroutines.flow.StateFlow
 
 interface SpecialEventComponent {
-
     val specialEvents: StateFlow<ChildSlot<*, DialogComponent>>
 }

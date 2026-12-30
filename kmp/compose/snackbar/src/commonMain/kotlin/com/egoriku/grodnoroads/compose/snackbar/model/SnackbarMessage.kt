@@ -7,10 +7,14 @@ import org.jetbrains.compose.resources.StringResource
 
 sealed interface MessageData {
     @JvmInline
-    value class StringRes(val resource: StringResource) : MessageData
+    value class StringRes(
+        val resource: StringResource
+    ) : MessageData
 
     @JvmInline
-    value class Raw(val text: String) : MessageData
+    value class Raw(
+        val text: String
+    ) : MessageData
 }
 
 sealed interface SnackbarMessage {

@@ -20,11 +20,12 @@ internal fun DemoTriStateCheckbox(modifier: Modifier = Modifier) {
         var state by rememberMutableState { ToggleableState.Off }
 
         fun onClick() {
-            state = when (state) {
-                ToggleableState.Off -> ToggleableState.Indeterminate
-                ToggleableState.Indeterminate -> ToggleableState.On
-                ToggleableState.On -> ToggleableState.Off
-            }
+            state =
+                when (state) {
+                    ToggleableState.Off -> ToggleableState.Indeterminate
+                    ToggleableState.Indeterminate -> ToggleableState.On
+                    ToggleableState.On -> ToggleableState.Off
+                }
         }
 
         Row(modifier = Modifier.fillMaxWidth()) {
@@ -40,6 +41,7 @@ internal fun DemoTriStateCheckbox(modifier: Modifier = Modifier) {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DemoTriStateCheckboxPreview() = GrodnoRoadsM3ThemePreview {
-    DemoTriStateCheckbox()
-}
+private fun DemoTriStateCheckboxPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DemoTriStateCheckbox()
+    }

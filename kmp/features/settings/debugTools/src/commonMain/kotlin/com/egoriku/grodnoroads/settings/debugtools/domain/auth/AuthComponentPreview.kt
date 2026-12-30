@@ -5,9 +5,12 @@ import com.egoriku.grodnoroads.extensions.coroutines.stateFlowOf
 import kotlinx.coroutines.flow.StateFlow
 
 class AuthComponentPreview : AuthComponent {
-
     override val isSignedIn: StateFlow<Boolean> = stateFlowOf { false }
 
-    override suspend fun signIn(email: String, password: String): ResultOf<Unit> = ResultOf.Success(Unit)
+    override suspend fun signIn(
+        email: String,
+        password: String
+    ): ResultOf<Unit> = ResultOf.Success(Unit)
+
     override fun signOut() = Unit
 }

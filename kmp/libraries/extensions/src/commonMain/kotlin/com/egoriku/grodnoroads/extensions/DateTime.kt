@@ -8,7 +8,6 @@ import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 
 object DateTime {
-
     @VisibleForTesting
     var defaultTimeZone = TimeZoneContext.System.get("Europe/Minsk")
 

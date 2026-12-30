@@ -12,10 +12,11 @@ internal fun CLLocation.toLocationInfo(): LocationInfo {
         LocationInfo(
             latLng = LatLng(latitude, longitude),
             bearing = course.toFloat(),
-            speed = when {
-                speed >= 0 -> speed.toKilometersPerHour()
-                else -> 0
-            }
+            speed =
+                when {
+                    speed >= 0 -> speed.toKilometersPerHour()
+                    else -> 0
+                }
         )
     }
 }

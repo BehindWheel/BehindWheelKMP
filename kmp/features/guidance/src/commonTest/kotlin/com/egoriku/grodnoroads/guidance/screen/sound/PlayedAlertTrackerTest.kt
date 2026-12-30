@@ -6,7 +6,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class PlayedAlertTrackerTest {
-
     private var currentTime = 1000L
     private val tracker = PlayedAlertTracker { currentTime }
 

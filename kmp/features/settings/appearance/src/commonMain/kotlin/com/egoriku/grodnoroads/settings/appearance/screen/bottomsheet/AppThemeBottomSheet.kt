@@ -28,10 +28,11 @@ fun AppThemeBottomSheet(
 ) {
     var theme by rememberMutableState { themeDialogState.themes }
 
-    val sheetCloseBehaviour = rememberSheetCloseBehaviour(
-        onCancel = onCancel,
-        onResult = { onResult(theme) }
-    )
+    val sheetCloseBehaviour =
+        rememberSheetCloseBehaviour(
+            onCancel = onCancel,
+            onResult = { onResult(theme) }
+        )
 
     BasicModalBottomSheet(
         sheetState = sheetCloseBehaviour.sheetState,
@@ -57,10 +58,11 @@ fun AppThemeBottomSheet(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewAppThemeBottomSheetPreview() = GrodnoRoadsM3ThemePreview {
-    AppThemeBottomSheet(
-        themeDialogState = ThemeDialogState(themes = AppTheme()),
-        onCancel = {},
-        onResult = {}
-    )
-}
+private fun PreviewAppThemeBottomSheetPreview() =
+    GrodnoRoadsM3ThemePreview {
+        AppThemeBottomSheet(
+            themeDialogState = ThemeDialogState(themes = AppTheme()),
+            onCancel = {},
+            onResult = {}
+        )
+    }

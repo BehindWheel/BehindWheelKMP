@@ -8,11 +8,18 @@ import com.egoriku.grodnoroads.settings.changelog.domain.model.ErrorType
 import com.egoriku.grodnoroads.settings.changelog.domain.store.ChangelogStore.State
 
 interface ChangelogStore : Store<ChangelogStore.Intent, State, ChangelogStore.Label> {
-
     sealed interface Intent {
-        data class SelectPlatform(val platform: ChangelogPlatform) : Intent
-        data class DeleteEntry(val id: String) : Intent
-        data class EntryUpserted(val entry: ChangelogEntry) : Intent
+        data class SelectPlatform(
+            val platform: ChangelogPlatform
+        ) : Intent
+
+        data class DeleteEntry(
+            val id: String
+        ) : Intent
+
+        data class EntryUpserted(
+            val entry: ChangelogEntry
+        ) : Intent
     }
 
     sealed interface Label {
@@ -20,11 +27,23 @@ interface ChangelogStore : Store<ChangelogStore.Intent, State, ChangelogStore.La
     }
 
     sealed interface Message {
-        data class PlatformUpdated(val platform: ChangelogPlatform) : Message
+        data class PlatformUpdated(
+            val platform: ChangelogPlatform
+        ) : Message
+
         data object Loading : Message
-        data class Success(val entries: List<ChangelogEntry>) : Message
-        data class Error(val errorType: ErrorType) : Message
-        data class EntryUpserted(val entry: ChangelogEntry) : Message
+
+        data class Success(
+            val entries: List<ChangelogEntry>
+        ) : Message
+
+        data class Error(
+            val errorType: ErrorType
+        ) : Message
+
+        data class EntryUpserted(
+            val entry: ChangelogEntry
+        ) : Message
     }
 
     data class State(
@@ -34,8 +53,14 @@ interface ChangelogStore : Store<ChangelogStore.Intent, State, ChangelogStore.La
         @Stable
         sealed interface Content {
             data object Loading : Content
-            data class Loaded(val entries: List<ChangelogEntry>) : Content
-            data class Error(val errorType: ErrorType) : Content
+
+            data class Loaded(
+                val entries: List<ChangelogEntry>
+            ) : Content
+
+            data class Error(
+                val errorType: ErrorType
+            ) : Content
         }
     }
 }

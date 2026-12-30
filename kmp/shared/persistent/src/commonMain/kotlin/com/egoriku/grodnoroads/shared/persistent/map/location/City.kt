@@ -6,12 +6,19 @@ import com.egoriku.grodnoroads.compose.resources.region_grodno
 import com.egoriku.grodnoroads.location.LatLng
 import org.jetbrains.compose.resources.StringResource
 
-enum class Region(val stringResource: StringResource) {
+enum class Region(
+    val stringResource: StringResource
+) {
     Grodno(Res.string.region_grodno),
     Brest(Res.string.region_brest)
 }
 
-enum class City(val cityName: String, val latLng: LatLng, val defaultZoom: Float, val region: Region) {
+enum class City(
+    val cityName: String,
+    val latLng: LatLng,
+    val defaultZoom: Float,
+    val region: Region
+) {
     Berestovitca(
         cityName = "berestovitca",
         latLng = LatLng(53.191924, 24.018453),

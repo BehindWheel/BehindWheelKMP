@@ -42,94 +42,106 @@ class AppearanceStoreFactory(
     private val storeFactory: StoreFactory,
     private val dataStore: DataStore<Preferences>
 ) {
+    fun create(): AppearanceStore =
+        object :
+            AppearanceStore,
+            Store<Intent, State, Nothing> by storeFactory.create(
+                initialState = State(),
+                executorFactory =
+                    coroutineExecutorFactory(Dispatchers.Main) {
+                        onAction<Unit> {
+                            dataStore.data
+                                .map { preferences ->
+                                    AppearanceState(
+                                        appTheme = AppTheme(current = preferences.appTheme),
+                                        appLanguage =
+                                            AppLanguage(
+                                                current = getCurrentLanguage()
+                                            ),
+                                        mapTypeAppearance = MapTypeAppearance(current = preferences.mapType),
+                                        keepScreenOn = KeepScreenOn(enabled = preferences.keepScreenOn)
+                                    )
+                                }.distinctUntilChanged()
+                                .onEach { dispatch(Message.NewSettings(it)) }
+                                .launchIn(this)
+                        }
+                        onIntent<CloseDialog> {
+                            dispatch(Message.Dialog(dialogState = None))
+                        }
+                        onIntent<Modify> { modify ->
+                            when (modify.preference) {
+                                is AppTheme -> {
+                                    dispatch(
+                                        Message.Dialog(dialogState = ThemeDialogState(modify.preference))
+                                    )
+                                }
+                                is AppLanguage -> {
+                                    dispatch(
+                                        Message.Dialog(dialogState = LanguageDialogState(modify.preference))
+                                    )
+                                }
+                                is KeepScreenOn -> {
+                                    error("Not supported")
+                                }
+                                is MapTypeAppearance -> {
+                                    error("Not supported")
+                                }
+                            }
+                        }
+                        onIntent<Update> { update ->
+                            when (update.preference) {
+                                is AppTheme -> {
+                                    launch {
+                                        dataStore.edit {
+                                            updateAppTheme(update.preference.current)
+                                        }
+                                    }
+                                }
+                                is AppLanguage -> {
+                                    val language = update.preference.current
 
-    fun create(): AppearanceStore = object :
-        AppearanceStore,
-        Store<Intent, State, Nothing> by storeFactory.create(
-            initialState = State(),
-            executorFactory = coroutineExecutorFactory(Dispatchers.Main) {
-                onAction<Unit> {
-                    dataStore.data
-                        .map { preferences ->
-                            AppearanceState(
-                                appTheme = AppTheme(current = preferences.appTheme),
-                                appLanguage = AppLanguage(
-                                    current = getCurrentLanguage()
-                                ),
-                                mapTypeAppearance = MapTypeAppearance(current = preferences.mapType),
-                                keepScreenOn = KeepScreenOn(enabled = preferences.keepScreenOn)
+                                    when (language) {
+                                        Language.System -> resetAppLanguage()
+                                        else -> setAppLanguage(language.lang)
+                                    }
+
+                                    dispatch(Message.UpdateLanguage(AppLanguage(current = language)))
+                                }
+                                is MapTypeAppearance -> {
+                                    launch {
+                                        dataStore.edit {
+                                            updateMapType(update.preference.current)
+                                        }
+                                    }
+                                }
+                                is KeepScreenOn -> {
+                                    launch {
+                                        dataStore.edit {
+                                            updateKeepScreenOn(update.preference.enabled)
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                bootstrapper = SimpleBootstrapper(Unit),
+                reducer = { message: Message ->
+                    when (message) {
+                        is Message.NewSettings -> {
+                            copy(appearanceState = message.appearanceState)
+                        }
+                        is Message.Dialog -> {
+                            copy(dialogState = message.dialogState)
+                        }
+                        is Message.UpdateLanguage -> {
+                            copy(
+                                appearanceState =
+                                    appearanceState.copy(
+                                        appLanguage = message.appLanguage
+                                    )
                             )
                         }
-                        .distinctUntilChanged()
-                        .onEach { dispatch(Message.NewSettings(it)) }
-                        .launchIn(this)
-                }
-                onIntent<CloseDialog> {
-                    dispatch(Message.Dialog(dialogState = None))
-                }
-                onIntent<Modify> { modify ->
-                    when (modify.preference) {
-                        is AppTheme -> {
-                            dispatch(
-                                Message.Dialog(dialogState = ThemeDialogState(modify.preference))
-                            )
-                        }
-                        is AppLanguage -> {
-                            dispatch(
-                                Message.Dialog(dialogState = LanguageDialogState(modify.preference))
-                            )
-                        }
-                        is KeepScreenOn -> error("Not supported")
-                        is MapTypeAppearance -> error("Not supported")
                     }
                 }
-                onIntent<Update> { update ->
-                    when (update.preference) {
-                        is AppTheme -> {
-                            launch {
-                                dataStore.edit {
-                                    updateAppTheme(update.preference.current)
-                                }
-                            }
-                        }
-                        is AppLanguage -> {
-                            val language = update.preference.current
-
-                            when (language) {
-                                Language.System -> resetAppLanguage()
-                                else -> setAppLanguage(language.lang)
-                            }
-
-                            dispatch(Message.UpdateLanguage(AppLanguage(current = language)))
-                        }
-                        is MapTypeAppearance -> {
-                            launch {
-                                dataStore.edit {
-                                    updateMapType(update.preference.current)
-                                }
-                            }
-                        }
-                        is KeepScreenOn -> {
-                            launch {
-                                dataStore.edit {
-                                    updateKeepScreenOn(update.preference.enabled)
-                                }
-                            }
-                        }
-                    }
-                }
-            },
-            bootstrapper = SimpleBootstrapper(Unit),
-            reducer = { message: Message ->
-                when (message) {
-                    is Message.NewSettings -> copy(appearanceState = message.appearanceState)
-                    is Message.Dialog -> copy(dialogState = message.dialogState)
-                    is Message.UpdateLanguage -> copy(
-                        appearanceState = appearanceState.copy(
-                            appLanguage = message.appLanguage
-                        )
-                    )
-                }
-            }
-        ) {}
+            ) {}
 }

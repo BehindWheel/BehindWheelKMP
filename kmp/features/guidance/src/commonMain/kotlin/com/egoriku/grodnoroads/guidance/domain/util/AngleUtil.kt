@@ -4,7 +4,11 @@ import kotlin.math.abs
 
 private const val THRESHOLD = 25f
 
-fun isAngleInRange(cameraAngle: Float, bearing: Float, bidirectional: Boolean): Boolean {
+fun isAngleInRange(
+    cameraAngle: Float,
+    bearing: Float,
+    bidirectional: Boolean
+): Boolean {
     return if (bidirectional) {
         isOppositeAngle(cameraAngle, bearing) || isOppositeAngle(cameraAngle.opposite(), bearing)
     } else {
@@ -12,7 +16,10 @@ fun isAngleInRange(cameraAngle: Float, bearing: Float, bidirectional: Boolean): 
     }
 }
 
-private fun isOppositeAngle(a: Float, b: Float): Boolean {
+private fun isOppositeAngle(
+    a: Float,
+    b: Float
+): Boolean {
     return abs(a - b) in 180 - THRESHOLD..180 + THRESHOLD
 }
 

@@ -18,26 +18,24 @@ import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
-fun buildDataStoreEditComponent(
-    componentContext: ComponentContext
-): DataStoreEditComponent = DataStoreEditComponentImpl(componentContext)
+fun buildDataStoreEditComponent(componentContext: ComponentContext): DataStoreEditComponent = DataStoreEditComponentImpl(componentContext)
 
 internal class DataStoreEditComponentImpl(
     componentContext: ComponentContext
 ) : DataStoreEditComponent,
     ComponentContext by componentContext,
     KoinComponent {
-
     private val dataStore: DataStore<Preferences> by inject()
     private val componentScope = coroutineScope()
 
-    override val showMapDebugOverlay: StateFlow<Boolean> = dataStore.data
-        .map { it.showMapDebugOverlay }
-        .stateIn(
-            scope = componentScope,
-            started = SharingStarted.WhileSubscribed(5000),
-            initialValue = false
-        )
+    override val showMapDebugOverlay: StateFlow<Boolean> =
+        dataStore.data
+            .map { it.showMapDebugOverlay }
+            .stateIn(
+                scope = componentScope,
+                started = SharingStarted.WhileSubscribed(5000),
+                initialValue = false
+            )
 
     override fun setShowMapDebugOverlay(enabled: Boolean) {
         componentScope.launch {

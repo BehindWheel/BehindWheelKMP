@@ -10,17 +10,24 @@ import kotlinx.coroutines.flow.StateFlow
 
 @Stable
 interface TabsComponent {
-
     val childStack: StateFlow<ChildStack<*, Child>>
     val childSlot: StateFlow<ChildSlot<*, Any>>
 
     fun onSelectTab(index: Int)
 
     fun closeReporting()
+
     fun processReporting(params: ReportParams)
 
-    sealed class Child(val index: Int) {
-        data class Guidance(val component: GuidanceComponent) : Child(index = 0)
-        data class AppSettings(val component: AppSettingsComponent) : Child(index = 1)
+    sealed class Child(
+        val index: Int
+    ) {
+        data class Guidance(
+            val component: GuidanceComponent
+        ) : Child(index = 0)
+
+        data class AppSettings(
+            val component: AppSettingsComponent
+        ) : Child(index = 1)
     }
 }

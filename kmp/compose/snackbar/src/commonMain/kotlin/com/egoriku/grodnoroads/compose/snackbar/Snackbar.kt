@@ -48,64 +48,68 @@ fun Snackbar(snackbarData: SnackbarData) {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun SnakbarPreview() = GrodnoRoadsM3ThemePreview {
-    val toastHelper = rememberToastHelper()
-    val scope = rememberCoroutineScope()
-    val snackbarState = remember { SnackbarState() }
+private fun SnakbarPreview() =
+    GrodnoRoadsM3ThemePreview {
+        val toastHelper = rememberToastHelper()
+        val scope = rememberCoroutineScope()
+        val snackbarState = remember { SnackbarState() }
 
-    fun showSnack(message: SnackbarMessage) {
-        scope.launch {
-            snackbarState.show(message)
+        fun showSnack(message: SnackbarMessage) {
+            scope.launch {
+                snackbarState.show(message)
+            }
         }
-    }
 
-    val isInPreview = LocalInspectionMode.current
+        val isInPreview = LocalInspectionMode.current
 
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(300.dp)
-    ) {
-        SnackbarHost(
-            hostState = snackbarState,
-            modifier = Modifier.align(Alignment.BottomCenter),
-            paddingValues = PaddingValues(16.dp)
-        )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceAround
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(300.dp)
         ) {
-            Button(
-                onClick = {
-                    showSnack(
-                        message = ActionMessage(
-                            title = Raw("Службы определения геолокации выключены. Вы можете включить их в разделе настройки"),
-                            description = Raw("Используются для доступа к данным карт и работы функций навигации"),
-                            onAction = {
-                                if (!isInPreview) {
-                                    toastHelper.show("action performed")
-                                }
-                            }
-                        )
-                    )
-                },
-                content = {
-                    Text(text = "with action")
-                }
+            SnackbarHost(
+                hostState = snackbarState,
+                modifier = Modifier.align(Alignment.BottomCenter),
+                paddingValues = PaddingValues(16.dp)
             )
-            Button(
-                onClick = {
-                    showSnack(
-                        message = SimpleMessage(
-                            title = Raw("Службы определения геолокации выключены."),
-                            description = Raw("Используются для доступа к данным карт и работы функций навигации")
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceAround
+            ) {
+                Button(
+                    onClick = {
+                        showSnack(
+                            message =
+                                ActionMessage(
+                                    title = Raw("Службы определения геолокации выключены. Вы можете включить их в разделе настройки"),
+                                    description = Raw("Используются для доступа к данным карт и работы функций навигации"),
+                                    onAction = {
+                                        if (!isInPreview) {
+                                            toastHelper.show("action performed")
+                                        }
+                                    }
+                                )
                         )
-                    )
-                },
-                content = {
-                    Text(text = "only message")
-                }
-            )
+                    },
+                    content = {
+                        Text(text = "with action")
+                    }
+                )
+                Button(
+                    onClick = {
+                        showSnack(
+                            message =
+                                SimpleMessage(
+                                    title = Raw("Службы определения геолокации выключены."),
+                                    description = Raw("Используются для доступа к данным карт и работы функций навигации")
+                                )
+                        )
+                    },
+                    content = {
+                        Text(text = "only message")
+                    }
+                )
+            }
         }
     }
-}

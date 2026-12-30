@@ -25,16 +25,18 @@ internal fun PageIndicator(
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         repeat(pagerState.pageCount) { index ->
-            val color = if (pagerState.currentPage == index) {
-                MaterialTheme.colorScheme.primary
-            } else {
-                MaterialTheme.colorScheme.outlineVariant
-            }
+            val color =
+                if (pagerState.currentPage == index) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.outlineVariant
+                }
             Box(
-                modifier = Modifier
-                    .clip(RoundedCornerShape(4.dp))
-                    .background(color)
-                    .size(16.dp, 4.dp)
+                modifier =
+                    Modifier
+                        .clip(RoundedCornerShape(4.dp))
+                        .background(color)
+                        .size(16.dp, 4.dp)
             )
         }
     }

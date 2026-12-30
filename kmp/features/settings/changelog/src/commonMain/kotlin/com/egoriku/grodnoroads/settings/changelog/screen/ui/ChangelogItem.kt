@@ -47,25 +47,30 @@ internal fun ChangelogItem(
         Box {
             if (allowedModify) {
                 ChangelogItemMenu(
-                    modifier = Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(8.dp),
+                    modifier =
+                        Modifier
+                            .align(Alignment.TopEnd)
+                            .padding(8.dp),
                     onEditClick = onEditClick,
                     onDeleteClick = onDeleteClick
                 )
             }
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp)
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
             ) {
-                val versionName = when {
-                    isLatestRelease -> {
-                        val emoji = remember { latestReleaseEmojis.random() }
-                        release.latestReleaseBadge(emoji)
+                val versionName =
+                    when {
+                        isLatestRelease -> {
+                            val emoji = remember { latestReleaseEmojis.random() }
+                            release.latestReleaseBadge(emoji)
+                        }
+                        else -> {
+                            release.versionName
+                        }
                     }
-                    else -> release.versionName
-                }
                 Text(
                     text = versionName,
                     style = MaterialTheme.typography.titleMedium,
@@ -121,33 +126,37 @@ private fun ChangelogItemMenu(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun ChangelogPreview() = GrodnoRoadsM3ThemePreview {
-    Column(
-        modifier = Modifier
-            .background(MaterialTheme.colorScheme.background)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        ChangelogItem(
-            isLatestRelease = true,
-            allowedModify = true,
-            release = ChangelogEntry(
-                id = "1",
-                platform = ChangelogPlatform.Android,
-                versionName = "1.0.2",
-                notes = LoremIpsum.generateLoremIpsum(10),
-                releaseDateMillis = 1653004800000L
+private fun ChangelogPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column(
+            modifier =
+                Modifier
+                    .background(MaterialTheme.colorScheme.background)
+                    .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            ChangelogItem(
+                isLatestRelease = true,
+                allowedModify = true,
+                release =
+                    ChangelogEntry(
+                        id = "1",
+                        platform = ChangelogPlatform.Android,
+                        versionName = "1.0.2",
+                        notes = LoremIpsum.generateLoremIpsum(10),
+                        releaseDateMillis = 1653004800000L
+                    )
             )
-        )
-        ChangelogItem(
-            isLatestRelease = false,
-            release = ChangelogEntry(
-                id = "2",
-                platform = ChangelogPlatform.Android,
-                versionName = "1.0.1",
-                notes = LoremIpsum.generateLoremIpsum(20),
-                releaseDateMillis = 1653868800000L
+            ChangelogItem(
+                isLatestRelease = false,
+                release =
+                    ChangelogEntry(
+                        id = "2",
+                        platform = ChangelogPlatform.Android,
+                        versionName = "1.0.1",
+                        notes = LoremIpsum.generateLoremIpsum(20),
+                        releaseDateMillis = 1653868800000L
+                    )
             )
-        )
+        }
     }
-}

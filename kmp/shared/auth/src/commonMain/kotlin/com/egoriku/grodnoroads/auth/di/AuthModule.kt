@@ -8,7 +8,8 @@ import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
-val authModule = module {
-    single { Firebase.auth }
-    singleOf(::AuthImpl) { bind<Auth>() }
-}
+val authModule =
+    module {
+        single { Firebase.auth }
+        singleOf(::AuthImpl) { bind<Auth>() }
+    }

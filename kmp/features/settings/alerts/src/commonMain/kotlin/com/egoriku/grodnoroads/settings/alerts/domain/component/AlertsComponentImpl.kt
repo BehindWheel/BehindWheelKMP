@@ -11,24 +11,22 @@ import kotlinx.coroutines.flow.map
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 
-fun buildAlertsComponent(
-    componentContext: ComponentContext
-): AlertsComponent = AlertsComponentImpl(componentContext)
+fun buildAlertsComponent(componentContext: ComponentContext): AlertsComponent = AlertsComponentImpl(componentContext)
 
 internal class AlertsComponentImpl(
     componentContext: ComponentContext
 ) : AlertsComponent,
     ComponentContext by componentContext,
     KoinComponent {
-
     private val alertsStore: AlertsStore = instanceKeeper.getStore(::get)
 
-    override val state: Flow<AlertState> = alertsStore.states.map {
-        AlertState(
-            isLoading = it.isLoading,
-            alertSettings = it.alertSettings
-        )
-    }
+    override val state: Flow<AlertState> =
+        alertsStore.states.map {
+            AlertState(
+                isLoading = it.isLoading,
+                alertSettings = it.alertSettings
+            )
+        }
 
     override fun modify(pref: AlertsComponent.AlertsPref) {
         alertsStore.accept(AlertsIntent.Modify(pref))

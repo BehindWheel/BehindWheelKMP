@@ -23,7 +23,6 @@ class OffsetUtil(
     private val density: Density,
     private val platform: Platform
 ) {
-
     fun offsetToPoint(offset: Offset): Point {
         return when (platform) {
             IOS -> {

@@ -7,7 +7,6 @@ import kotlinx.coroutines.flow.StateFlow
 
 @Stable
 interface QuickSettingsComponent {
-
     val quickSettingsState: StateFlow<QuickSettingsState>
 
     fun updatePreferences(pref: QuickSettingsPref)

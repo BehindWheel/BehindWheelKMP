@@ -4,7 +4,6 @@ import swiftPMImport.Grodno.Roads.kmp.compose.kmp.compose.maps.compose.GMSServic
 
 @Suppress("unused")
 object GoogleMapsInit {
-
     fun start() {
         GMSServices.provideAPIKey(MapsConfig.apiKey)
     }

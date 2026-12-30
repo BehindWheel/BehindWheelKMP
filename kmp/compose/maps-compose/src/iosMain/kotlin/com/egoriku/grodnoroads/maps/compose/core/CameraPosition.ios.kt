@@ -17,11 +17,12 @@ actual class CameraPosition actual constructor(
         bearing: Float,
         tilt: Float
     ) : this(
-        platformCameraPosition = GMSCameraPosition.cameraWithTarget(
-            target = target.cValue,
-            zoom = zoom,
-            bearing = bearing.toDouble(),
-            viewingAngle = tilt.toDouble()
-        )
+        platformCameraPosition =
+            GMSCameraPosition.cameraWithTarget(
+                target = target.cValue,
+                zoom = zoom,
+                bearing = bearing.toDouble(),
+                viewingAngle = tilt.toDouble()
+            )
     )
 }

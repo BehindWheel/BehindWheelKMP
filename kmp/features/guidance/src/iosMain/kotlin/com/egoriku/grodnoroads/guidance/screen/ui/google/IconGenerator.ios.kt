@@ -29,7 +29,9 @@ actual fun rememberMarkerGenerator(): MarkerGenerator {
 }
 
 @OptIn(ExperimentalForeignApi::class)
-class MapReportView(text: String) : UIView(frame = CGRectZero.readValue()) {
+class MapReportView(
+    text: String
+) : UIView(frame = CGRectZero.readValue()) {
     private val maxLabelWidth = 300.0
 
     private val titleLabel by lazy {
@@ -136,8 +138,9 @@ class MapReportView(text: String) : UIView(frame = CGRectZero.readValue()) {
 private val UIView.snapshot: UIImage
     get() {
         val renderer = UIGraphicsImageRenderer(bounds = bounds)
-        val image = renderer.imageWithActions {
-            drawViewHierarchyInRect(rect = bounds, afterScreenUpdates = true)
-        }
+        val image =
+            renderer.imageWithActions {
+                drawViewHierarchyInRect(rect = bounds, afterScreenUpdates = true)
+            }
         return image
     }

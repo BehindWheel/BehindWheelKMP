@@ -76,17 +76,18 @@ actual fun GoogleMap(
     val density = LocalDensity.current
     val layoutDirection = LocalLayoutDirection.current
 
-    val mapView = remember {
-        MapView(
-            /* context = */
-            context,
-            /* options = */
-            buildGoogleMapOptions {
-                backgroundColor(backgroundColor.toArgb())
-                camera(updatedCameraPositionProvider().platformCameraPosition)
-            }
-        )
-    }
+    val mapView =
+        remember {
+            MapView(
+                // context =
+                context,
+                // options =
+                buildGoogleMapOptions {
+                    backgroundColor(backgroundColor.toArgb())
+                    camera(updatedCameraPositionProvider().platformCameraPosition)
+                }
+            )
+        }
     var googleMap by rememberMutableState<GoogleMap?> { null }
     var mapUpdater by remember(googleMap) {
         mutableStateOf(
@@ -103,14 +104,15 @@ actual fun GoogleMap(
     }
 
     AndroidView(
-        modifier = modifier
-            .fillMaxSize()
-            .motionEventSpy {
-                when (it.action) {
-                    MotionEvent.ACTION_DOWN -> updatedCameraMoveState(CameraMoveState.UserGesture)
-                    MotionEvent.ACTION_UP -> updatedCameraMoveState(CameraMoveState.Idle)
-                }
-            },
+        modifier =
+            modifier
+                .fillMaxSize()
+                .motionEventSpy {
+                    when (it.action) {
+                        MotionEvent.ACTION_DOWN -> updatedCameraMoveState(CameraMoveState.UserGesture)
+                        MotionEvent.ACTION_UP -> updatedCameraMoveState(CameraMoveState.Idle)
+                    }
+                },
         factory = { mapView }
     )
 
@@ -152,11 +154,19 @@ actual fun GoogleMap(
 
         googleMap.setOnMapLoadedCallback { updatedOnMapLoaded(googleMap) }
         googleMap.setOnCameraMoveStartedListener { reason ->
-            val state = when (reason) {
-                GoogleMap.OnCameraMoveStartedListener.REASON_GESTURE -> CameraMoveState.UserGesture
-                GoogleMap.OnCameraMoveStartedListener.REASON_API_ANIMATION, GoogleMap.OnCameraMoveStartedListener.REASON_DEVELOPER_ANIMATION -> CameraMoveState.Animating
-                else -> error("unsupported value")
-            }
+            val state =
+                when (reason) {
+                    GoogleMap.OnCameraMoveStartedListener.REASON_GESTURE -> {
+                        CameraMoveState.UserGesture
+                    }
+                    GoogleMap.OnCameraMoveStartedListener.REASON_API_ANIMATION,
+                    GoogleMap.OnCameraMoveStartedListener.REASON_DEVELOPER_ANIMATION -> {
+                        CameraMoveState.Animating
+                    }
+                    else -> {
+                        error("unsupported value")
+                    }
+                }
             updatedCameraMoveState(state)
         }
         googleMap.setOnCameraIdleListener {
@@ -194,7 +204,10 @@ private fun MapPaddingDecorator.updateContentPadding(
 }
 
 @SuppressLint("MissingPermission")
-private fun updateMapProperties(googleMap: GoogleMap, mapProperties: MapProperties) {
+private fun updateMapProperties(
+    googleMap: GoogleMap,
+    mapProperties: MapProperties
+) {
     googleMap.apply {
         isMyLocationEnabled = mapProperties.isMyLocationEnabled
         mapType = mapProperties.mapType.toAndroidMapType()
@@ -205,7 +218,10 @@ private fun updateMapProperties(googleMap: GoogleMap, mapProperties: MapProperti
     }
 }
 
-private fun updateMapUiSettings(googleMap: GoogleMap, mapUiSettings: MapUiSettings) {
+private fun updateMapUiSettings(
+    googleMap: GoogleMap,
+    mapUiSettings: MapUiSettings
+) {
     with(googleMap.uiSettings) {
         isCompassEnabled = mapUiSettings.compassEnabled
         isMyLocationButtonEnabled = mapUiSettings.myLocationButtonEnabled
@@ -249,30 +265,41 @@ private fun MapView.lifecycleObserver(previousState: MutableState<Lifecycle.Even
                     this.onCreate(Bundle())
                 }
             }
-            Lifecycle.Event.ON_START -> this.onStart()
-            Lifecycle.Event.ON_RESUME -> this.onResume()
-            Lifecycle.Event.ON_PAUSE -> this.onPause()
-            Lifecycle.Event.ON_STOP -> this.onStop()
+            Lifecycle.Event.ON_START -> {
+                this.onStart()
+            }
+            Lifecycle.Event.ON_RESUME -> {
+                this.onResume()
+            }
+            Lifecycle.Event.ON_PAUSE -> {
+                this.onPause()
+            }
+            Lifecycle.Event.ON_STOP -> {
+                this.onStop()
+            }
             Lifecycle.Event.ON_DESTROY -> {
                 // handled in onDispose
             }
-            else -> throw IllegalStateException()
+            else -> {
+                throw IllegalStateException()
+            }
         }
         previousState.value = event
     }
 }
 
-private fun MapView.componentCallbacks(): ComponentCallbacks2 = object : ComponentCallbacks2 {
-    override fun onConfigurationChanged(p0: Configuration) {
-        // no-op
-    }
+private fun MapView.componentCallbacks(): ComponentCallbacks2 =
+    object : ComponentCallbacks2 {
+        override fun onConfigurationChanged(p0: Configuration) {
+            // no-op
+        }
 
-    @Deprecated("Deprecated in Java")
-    override fun onLowMemory() {
-        this@componentCallbacks.onLowMemory()
-    }
+        @Deprecated("Deprecated in Java")
+        override fun onLowMemory() {
+            this@componentCallbacks.onLowMemory()
+        }
 
-    override fun onTrimMemory(p0: Int) {
-        this@componentCallbacks.onLowMemory()
+        override fun onTrimMemory(p0: Int) {
+            this@componentCallbacks.onLowMemory()
+        }
     }
-}

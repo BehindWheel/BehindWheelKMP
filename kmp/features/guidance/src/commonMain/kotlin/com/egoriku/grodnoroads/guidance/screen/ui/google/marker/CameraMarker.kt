@@ -22,13 +22,14 @@ fun MapUpdater.CameraMarker(
 ) {
     val updatedIcon by rememberUpdatedState(icon)
 
-    val marker = rememberIconMarker(
-        mapUpdater = this,
-        position = position,
-        icon = updatedIcon,
-        onMarkerClick = onClick,
-        zIndex = zIndex
-    )
+    val marker =
+        rememberIconMarker(
+            mapUpdater = this,
+            position = position,
+            icon = updatedIcon,
+            onMarkerClick = onClick,
+            zIndex = zIndex
+        )
 
     LaunchedEffect(markerSize) {
         marker.inScope {

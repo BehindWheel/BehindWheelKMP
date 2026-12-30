@@ -68,6 +68,7 @@ internal fun DemoFilterChip(modifier: Modifier = Modifier) {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DemoFilterChipPreview() = GrodnoRoadsM3ThemePreview {
-    DemoFilterChip()
-}
+private fun DemoFilterChipPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DemoFilterChip()
+    }

@@ -20,37 +20,52 @@ fun MainFlowScreen(mainFlowComponent: MainFlowComponent) {
 
     Children(
         stack = stack,
-        animation = backAnimation(
-            backHandler = mainFlowComponent.backHandler,
-            onBack = mainFlowComponent::onBack
-        )
+        animation =
+            backAnimation(
+                backHandler = mainFlowComponent.backHandler,
+                onBack = mainFlowComponent::onBack
+            )
     ) {
         when (val child = it.instance) {
-            is Child.Tabs -> TabsScreen(tabsComponent = child.component)
-            is Child.Alerts -> AlertsScreen(
-                alertsComponent = child.component,
-                onBack = mainFlowComponent::onBack
-            )
-            is Child.Appearance -> AppearanceScreen(
-                appearanceComponent = child.component,
-                onBack = mainFlowComponent::onBack
-            )
-            is Child.Changelog -> ChangelogFlowScreen(
-                changelogFlowComponent = child.component,
-                onBack = mainFlowComponent::onBack
-            )
-            is Child.FAQ -> FaqScreen(
-                faqComponent = child.component,
-                onBack = mainFlowComponent::onBack
-            )
-            is Child.MapSettings -> MapSettingsScreen(
-                mapSettingsComponent = child.component,
-                onBack = mainFlowComponent::onBack
-            )
-            is Child.DebugTools -> DebugToolsScreen(
-                debugToolsComponent = child.component,
-                onBack = mainFlowComponent::onBack
-            )
+            is Child.Tabs -> {
+                TabsScreen(tabsComponent = child.component)
+            }
+            is Child.Alerts -> {
+                AlertsScreen(
+                    alertsComponent = child.component,
+                    onBack = mainFlowComponent::onBack
+                )
+            }
+            is Child.Appearance -> {
+                AppearanceScreen(
+                    appearanceComponent = child.component,
+                    onBack = mainFlowComponent::onBack
+                )
+            }
+            is Child.Changelog -> {
+                ChangelogFlowScreen(
+                    changelogFlowComponent = child.component,
+                    onBack = mainFlowComponent::onBack
+                )
+            }
+            is Child.FAQ -> {
+                FaqScreen(
+                    faqComponent = child.component,
+                    onBack = mainFlowComponent::onBack
+                )
+            }
+            is Child.MapSettings -> {
+                MapSettingsScreen(
+                    mapSettingsComponent = child.component,
+                    onBack = mainFlowComponent::onBack
+                )
+            }
+            is Child.DebugTools -> {
+                DebugToolsScreen(
+                    debugToolsComponent = child.component,
+                    onBack = mainFlowComponent::onBack
+                )
+            }
         }
     }
 }

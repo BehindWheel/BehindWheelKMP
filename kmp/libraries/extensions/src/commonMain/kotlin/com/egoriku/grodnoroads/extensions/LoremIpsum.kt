@@ -1,6 +1,7 @@
 package com.egoriku.grodnoroads.extensions
 
-private val LOREM_IPSUM_SOURCE = """
+private val LOREM_IPSUM_SOURCE =
+    """
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer sodales
 laoreet commodo. Phasellus a purus eu risus elementum consequat. Aenean eu
 elit ut nunc convallis laoreet non ut libero. Suspendisse interdum placerat

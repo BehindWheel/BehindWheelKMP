@@ -40,10 +40,11 @@ internal fun CitySelectorScreen(citySelectorComponent: CitySelectorComponent) {
             onModify = citySelectorComponent::modify
         )
         PrimaryButton(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .padding(bottom = 16.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp)
+                    .padding(bottom = 16.dp),
             text = stringResource(Res.string.city_selector_done),
             onClick = citySelectorComponent::completeIntro
         )
@@ -56,10 +57,13 @@ private fun CitySelectorScreenPreview(
     @PreviewParameter(PlatformPreviewProvider::class) platform: Platform
 ) = GrodnoRoadsM3ThemePreview(platform = platform) {
     CitySelectorScreen(
-        citySelectorComponent = object : CitySelectorComponent {
-            override val state: StateFlow<State> = MutableStateFlow(State())
-            override fun modify(preference: CitySelectorPref) = Unit
-            override fun completeIntro() = Unit
-        }
+        citySelectorComponent =
+            object : CitySelectorComponent {
+                override val state: StateFlow<State> = MutableStateFlow(State())
+
+                override fun modify(preference: CitySelectorPref) = Unit
+
+                override fun completeIntro() = Unit
+            }
     )
 }

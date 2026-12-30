@@ -20,31 +20,35 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.tasks.await
 
-class AndroidLocationService(context: Context) : LocationService {
+class AndroidLocationService(
+    context: Context
+) : LocationService {
     private val fusedLocationProvider = LocationServices.getFusedLocationProviderClient(context)
 
     private var lastKnownLocation: LocationInfo? = null
 
     // Note: each collector creates a separate LocationCallback — prefer single collector
     @SuppressLint("MissingPermission")
-    override fun locationUpdates(): Flow<LocationInfo?> = callbackFlow {
-        val callback = object : LocationCallback() {
-            override fun onLocationResult(result: LocationResult) {
-                val location = result.lastLocation ?: return
-                trySend(location.toLocationInfo())
+    override fun locationUpdates(): Flow<LocationInfo?> =
+        callbackFlow {
+            val callback =
+                object : LocationCallback() {
+                    override fun onLocationResult(result: LocationResult) {
+                        val location = result.lastLocation ?: return
+                        trySend(location.toLocationInfo())
+                    }
+                }
+
+            fusedLocationProvider.requestLocationUpdates(
+                highPrecisionLowIntervalRequest,
+                callback,
+                Looper.getMainLooper()
+            )
+
+            awaitClose {
+                fusedLocationProvider.removeLocationUpdates(callback)
             }
         }
-
-        fusedLocationProvider.requestLocationUpdates(
-            highPrecisionLowIntervalRequest,
-            callback,
-            Looper.getMainLooper()
-        )
-
-        awaitClose {
-            fusedLocationProvider.removeLocationUpdates(callback)
-        }
-    }
 
     override suspend fun getLastKnownLocation(): LocationInfo? {
         if (lastKnownLocation == null) {
@@ -59,10 +63,12 @@ class AndroidLocationService(context: Context) : LocationService {
         val cancellationTokenSource = CancellationTokenSource()
 
         return try {
-            fusedLocationProvider.getCurrentLocation(
-                QUALITY_HIGH_ACCURACY,
-                cancellationTokenSource.token
-            ).await(cancellationTokenSource).toLocationInfo()
+            fusedLocationProvider
+                .getCurrentLocation(
+                    QUALITY_HIGH_ACCURACY,
+                    cancellationTokenSource.token
+                ).await(cancellationTokenSource)
+                .toLocationInfo()
         } catch (c: CancellationException) {
             throw c
         } catch (e: Exception) {
@@ -74,9 +80,9 @@ class AndroidLocationService(context: Context) : LocationService {
     }
 
     companion object {
-
         private val highPrecisionLowIntervalRequest =
-            LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, 1000)
+            LocationRequest
+                .Builder(Priority.PRIORITY_HIGH_ACCURACY, 1000)
                 .setMinUpdateDistanceMeters(0f)
                 .setMinUpdateIntervalMillis(1000)
                 .build()
@@ -84,15 +90,20 @@ class AndroidLocationService(context: Context) : LocationService {
         private fun Location?.toLocationInfo(): LocationInfo? {
             val location = this
             return when {
-                location != null -> LocationInfo(
-                    latLng = LatLng(location.latitude, location.longitude),
-                    bearing = location.bearing,
-                    speed = when {
-                        location.hasSpeed() -> location.speed.toKilometersPerHour()
-                        else -> 0
-                    }
-                )
-                else -> null
+                location != null -> {
+                    LocationInfo(
+                        latLng = LatLng(location.latitude, location.longitude),
+                        bearing = location.bearing,
+                        speed =
+                            when {
+                                location.hasSpeed() -> location.speed.toKilometersPerHour()
+                                else -> 0
+                            }
+                    )
+                }
+                else -> {
+                    null
+                }
             }
         }
     }

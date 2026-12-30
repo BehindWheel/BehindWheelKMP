@@ -17,15 +17,17 @@ import okio.Path.Companion.toPath
 
 internal const val dataStoreFileName = "settings.preferences_pb"
 
-fun createDataStore(
-    producePath: () -> String
-): DataStore<Preferences> = PreferenceDataStoreFactory.createWithPath(
-    corruptionHandler = null,
-    migrations = emptyList(),
-    produceFile = { producePath().toPath() }
-)
+fun createDataStore(producePath: () -> String): DataStore<Preferences> =
+    PreferenceDataStoreFactory.createWithPath(
+        corruptionHandler = null,
+        migrations = emptyList(),
+        produceFile = { producePath().toPath() }
+    )
 
-suspend fun <T> DataStore<Preferences>.put(key: String, value: T) {
+suspend fun <T> DataStore<Preferences>.put(
+    key: String,
+    value: T
+) {
     edit {
         when (value) {
             is Int -> it[intPreferencesKey(key)] = value
@@ -39,6 +41,4 @@ suspend fun <T> DataStore<Preferences>.put(key: String, value: T) {
     }
 }
 
-suspend inline fun DataStore<Preferences>.edit(
-    noinline transform: suspend MutablePreferences.() -> Unit
-) = edit(transform)
+suspend inline fun DataStore<Preferences>.edit(noinline transform: suspend MutablePreferences.() -> Unit) = edit(transform)
