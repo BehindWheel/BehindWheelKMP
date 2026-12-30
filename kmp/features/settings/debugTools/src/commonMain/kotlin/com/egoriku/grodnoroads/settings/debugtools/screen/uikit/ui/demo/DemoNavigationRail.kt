@@ -106,6 +106,7 @@ private enum class RailElement {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DemoNavigationRailPreview() = GrodnoRoadsM3ThemePreview {
-    DemoNavigationRail()
-}
+private fun DemoNavigationRailPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DemoNavigationRail()
+    }

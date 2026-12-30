@@ -68,177 +68,221 @@ internal class MapConfigStoreFactory(
     private val cityAreasRepository: CityAreasRepository,
     private val dynamicZoomCalculator: DynamicZoomCalculator = DynamicZoomCalculatorImpl()
 ) {
-
     private sealed interface Message {
-        data class OnMapConfigInternal(val mapConfig: MapInternalConfig) : Message
-        data class OnZoomLevel(val zoomLevel: Float) : Message
-        data class OnAlertRadius(val radius: Int) : Message
-        data class OnUserZoomLevel(val userZoomLevel: Float) : Message
+        data class OnMapConfigInternal(
+            val mapConfig: MapInternalConfig
+        ) : Message
+
+        data class OnZoomLevel(
+            val zoomLevel: Float
+        ) : Message
+
+        data class OnAlertRadius(
+            val radius: Int
+        ) : Message
+
+        data class OnUserZoomLevel(
+            val userZoomLevel: Float
+        ) : Message
+
         data class ChangeAppMode(
             val appMode: AppMode,
             val isChooseInDriveMode: Boolean = false,
             val longPressReportingInDriveMode: Boolean = false
         ) : Message
 
-        data class LongPressReporting(val longPressReportingInDriveMode: Boolean) : Message
-        data class OnAreasParsed(val areas: List<Area>) : Message
+        data class LongPressReporting(
+            val longPressReportingInDriveMode: Boolean
+        ) : Message
+
+        data class OnAreasParsed(
+            val areas: List<Area>
+        ) : Message
     }
 
-    fun create(): MapConfigStore = object :
-        MapConfigStore,
-        Store<Intent, StoreState, Nothing> by storeFactory.create(
-            initialState = StoreState(),
-            executorFactory = coroutineExecutorFactory(Dispatchers.Main) {
-                onAction<Unit> {
-                    dataStore.data
-                        .map { pref ->
-                            MapInternalConfig(
-                                zoomLevelInCity = pref.mapZoomInCity,
-                                zoomLevelOutOfCity = pref.mapZoomOutCity,
-                                dynamicZoomEnabled = pref.dynamicZoomEnabled,
-                                alertsDistanceInCity = pref.alertsDistanceInCity,
-                                alertsDistanceOutCity = pref.alertsDistanceOutsideCity,
-                                mapInfo = MapInternalConfig.MapInfo(
-                                    showStationaryCameras = pref.isShowStationaryCameras,
-                                    showMediumSpeedCameras = pref.isShowMediumSpeedCameras,
-                                    showMobileCameras = pref.isShowMobileCameras,
-                                    showRoadIncident = pref.isShowRoadIncidents,
-                                    showTrafficPolice = pref.isShowTrafficPolice,
-                                    showTrafficJam = pref.isShowTrafficJam,
-                                    showCarCrash = pref.isShowCarCrash,
-                                    showWildAnimals = pref.isShowWildAnimals
-                                ),
-                                alertsInfo = MapInternalConfig.AlertsInfo(
-                                    alertsEnabled = pref.alertsEnabled,
-                                    alertsVolumeLevel = pref.alertsVolumeLevel,
-                                    voiceAlertsEnabled = pref.alertsVoiceAlertEnabled,
-                                    notifyStationaryCameras = pref.isNotifyStationaryCameras,
-                                    notifyMediumSpeedCameras = pref.isNotifyMediumSpeedCameras,
-                                    notifyMobileCameras = pref.isNotifyMobileCameras,
-                                    notifyRoadIncident = pref.isNotifyRoadIncidents,
-                                    notifyTrafficPolice = pref.isNotifyTrafficPolice,
-                                    notifyTrafficJam = pref.isNotifyTrafficJam,
-                                    notifyCarCrash = pref.isNotifyCarCrash,
-                                    notifyWildAnimals = pref.isNotifyWildAnimals
-                                ),
-                                trafficJanOnMap = pref.trafficJamOnMap,
-                                mapType = pref.mapType,
-                                keepScreenOn = pref.keepScreenOn,
-                                showMapDebugOverlay = pref.showMapDebugOverlay
-                            )
-                        }
-                        .distinctUntilChanged()
-                        .onEach { dispatch(OnMapConfigInternal(it)) }
-                        .launchIn(this)
+    fun create(): MapConfigStore =
+        object :
+            MapConfigStore,
+            Store<Intent, StoreState, Nothing> by storeFactory.create(
+                initialState = StoreState(),
+                executorFactory =
+                    coroutineExecutorFactory(Dispatchers.Main) {
+                        onAction<Unit> {
+                            dataStore.data
+                                .map { pref ->
+                                    MapInternalConfig(
+                                        zoomLevelInCity = pref.mapZoomInCity,
+                                        zoomLevelOutOfCity = pref.mapZoomOutCity,
+                                        dynamicZoomEnabled = pref.dynamicZoomEnabled,
+                                        alertsDistanceInCity = pref.alertsDistanceInCity,
+                                        alertsDistanceOutCity = pref.alertsDistanceOutsideCity,
+                                        mapInfo =
+                                            MapInternalConfig.MapInfo(
+                                                showStationaryCameras = pref.isShowStationaryCameras,
+                                                showMediumSpeedCameras = pref.isShowMediumSpeedCameras,
+                                                showMobileCameras = pref.isShowMobileCameras,
+                                                showRoadIncident = pref.isShowRoadIncidents,
+                                                showTrafficPolice = pref.isShowTrafficPolice,
+                                                showTrafficJam = pref.isShowTrafficJam,
+                                                showCarCrash = pref.isShowCarCrash,
+                                                showWildAnimals = pref.isShowWildAnimals
+                                            ),
+                                        alertsInfo =
+                                            MapInternalConfig.AlertsInfo(
+                                                alertsEnabled = pref.alertsEnabled,
+                                                alertsVolumeLevel = pref.alertsVolumeLevel,
+                                                voiceAlertsEnabled = pref.alertsVoiceAlertEnabled,
+                                                notifyStationaryCameras = pref.isNotifyStationaryCameras,
+                                                notifyMediumSpeedCameras = pref.isNotifyMediumSpeedCameras,
+                                                notifyMobileCameras = pref.isNotifyMobileCameras,
+                                                notifyRoadIncident = pref.isNotifyRoadIncidents,
+                                                notifyTrafficPolice = pref.isNotifyTrafficPolice,
+                                                notifyTrafficJam = pref.isNotifyTrafficJam,
+                                                notifyCarCrash = pref.isNotifyCarCrash,
+                                                notifyWildAnimals = pref.isNotifyWildAnimals
+                                            ),
+                                        trafficJanOnMap = pref.trafficJamOnMap,
+                                        mapType = pref.mapType,
+                                        keepScreenOn = pref.keepScreenOn,
+                                        showMapDebugOverlay = pref.showMapDebugOverlay
+                                    )
+                                }.distinctUntilChanged()
+                                .onEach { dispatch(OnMapConfigInternal(it)) }
+                                .launchIn(this)
 
-                    dataStore.data
-                        .map { it.defaultCity }
-                        .distinctUntilChanged()
-                        .onEach { city -> dispatch(OnZoomLevel(city.defaultZoom)) }
-                        .launchIn(this)
+                            dataStore.data
+                                .map { it.defaultCity }
+                                .distinctUntilChanged()
+                                .onEach { city -> dispatch(OnZoomLevel(city.defaultZoom)) }
+                                .launchIn(this)
 
-                    launch {
-                        dispatch(OnAreasParsed(cityAreasRepository.load()))
-                    }
-                }
-                onIntent<CheckLocation> { location ->
-                    val areas = state().areas
-                    val latLng = location.latLng
-
-                    if (areas.isEmpty()) return@onIntent
-                    val isCityArea = areas.any {
-                        PolyUtil.containsLocation(latLng, it.coordinates, false)
-                    }
-
-                    val internalConfig = state().mapInternalConfig
-                    val zoomLevel = when {
-                        internalConfig.dynamicZoomEnabled && state().currentAppMode == AppMode.Drive -> {
-                            dynamicZoomCalculator.calculateZoomLevel(speedKmh = location.speed)
-                        }
-                        isCityArea -> internalConfig.zoomLevelInCity
-                        else -> internalConfig.zoomLevelOutOfCity
-                    }
-                    dispatch(OnZoomLevel(zoomLevel))
-
-                    val alertRadius = when {
-                        isCityArea -> internalConfig.alertsDistanceInCity
-                        else -> internalConfig.alertsDistanceOutCity
-                    }
-                    dispatch(OnAlertRadius(radius = alertRadius))
-                }
-                onIntent<StartDriveMode> {
-                    dispatch(ChangeAppMode(appMode = AppMode.Drive))
-                    dispatch(OnZoomLevel(zoomLevel = state().mapInternalConfig.zoomLevelInCity))
-                }
-                onIntent<StopDriveMode> {
-                    dispatch(ChangeAppMode(appMode = AppMode.Default))
-                    dispatch(OnZoomLevel(zoomLevel = state().userZoomLevel))
-                }
-                onIntent<ChooseLocation.OpenChooseLocation> {
-                    val state = state()
-
-                    when (state.currentAppMode) {
-                        AppMode.Default -> {
-                            dispatch(
-                                ChangeAppMode(
-                                    appMode = AppMode.ChooseLocation,
-                                    isChooseInDriveMode = false
-                                )
-                            )
-                            if (state.userZoomLevel < state.mapInternalConfig.zoomLevelInCity) {
-                                dispatch(OnZoomLevel(zoomLevel = state.mapInternalConfig.zoomLevelInCity))
-                            } else {
-                                dispatch(OnZoomLevel(zoomLevel = state.userZoomLevel))
+                            launch {
+                                dispatch(OnAreasParsed(cityAreasRepository.load()))
                             }
                         }
-                        AppMode.Drive -> {
-                            dispatch(
-                                ChangeAppMode(
-                                    appMode = AppMode.ChooseLocation,
-                                    isChooseInDriveMode = true
-                                )
-                            )
-                            dispatch(OnZoomLevel(zoomLevel = state.userZoomLevel))
+                        onIntent<CheckLocation> { location ->
+                            val areas = state().areas
+                            val latLng = location.latLng
+
+                            if (areas.isEmpty()) return@onIntent
+                            val isCityArea =
+                                areas.any {
+                                    PolyUtil.containsLocation(latLng, it.coordinates, false)
+                                }
+
+                            val internalConfig = state().mapInternalConfig
+                            val zoomLevel =
+                                when {
+                                    internalConfig.dynamicZoomEnabled && state().currentAppMode == AppMode.Drive -> {
+                                        dynamicZoomCalculator.calculateZoomLevel(speedKmh = location.speed)
+                                    }
+                                    isCityArea -> {
+                                        internalConfig.zoomLevelInCity
+                                    }
+                                    else -> {
+                                        internalConfig.zoomLevelOutOfCity
+                                    }
+                                }
+                            dispatch(OnZoomLevel(zoomLevel))
+
+                            val alertRadius =
+                                when {
+                                    isCityArea -> internalConfig.alertsDistanceInCity
+                                    else -> internalConfig.alertsDistanceOutCity
+                                }
+                            dispatch(OnAlertRadius(radius = alertRadius))
                         }
-                        else -> {}
+                        onIntent<StartDriveMode> {
+                            dispatch(ChangeAppMode(appMode = AppMode.Drive))
+                            dispatch(OnZoomLevel(zoomLevel = state().mapInternalConfig.zoomLevelInCity))
+                        }
+                        onIntent<StopDriveMode> {
+                            dispatch(ChangeAppMode(appMode = AppMode.Default))
+                            dispatch(OnZoomLevel(zoomLevel = state().userZoomLevel))
+                        }
+                        onIntent<ChooseLocation.OpenChooseLocation> {
+                            val state = state()
+
+                            when (state.currentAppMode) {
+                                AppMode.Default -> {
+                                    dispatch(
+                                        ChangeAppMode(
+                                            appMode = AppMode.ChooseLocation,
+                                            isChooseInDriveMode = false
+                                        )
+                                    )
+                                    if (state.userZoomLevel < state.mapInternalConfig.zoomLevelInCity) {
+                                        dispatch(OnZoomLevel(zoomLevel = state.mapInternalConfig.zoomLevelInCity))
+                                    } else {
+                                        dispatch(OnZoomLevel(zoomLevel = state.userZoomLevel))
+                                    }
+                                }
+                                AppMode.Drive -> {
+                                    dispatch(
+                                        ChangeAppMode(
+                                            appMode = AppMode.ChooseLocation,
+                                            isChooseInDriveMode = true
+                                        )
+                                    )
+                                    dispatch(OnZoomLevel(zoomLevel = state.userZoomLevel))
+                                }
+                                else -> {}
+                            }
+                        }
+                        onIntent<ChooseLocation.LongPressReporting> {
+                            when (state().currentAppMode) {
+                                AppMode.Default -> {
+                                    dispatch(LongPressReporting(longPressReportingInDriveMode = false))
+                                }
+                                AppMode.Drive -> {
+                                    dispatch(LongPressReporting(longPressReportingInDriveMode = true))
+                                }
+                                else -> {}
+                            }
+                        }
+                        onIntent<ChooseLocation.CancelChooseLocation> {
+                            if (state().isChooseInDriveMode || state().longPressReportingInDriveMode) {
+                                dispatch(ChangeAppMode(appMode = AppMode.Drive))
+                            } else {
+                                dispatch(ChangeAppMode(appMode = AppMode.Default))
+                                dispatch(OnZoomLevel(zoomLevel = state().userZoomLevel))
+                            }
+                        }
+                        onIntent<ChooseLocation.UserMapZoom> {
+                            if (state().userZoomLevel != it.zoom) {
+                                dispatch(OnUserZoomLevel(it.zoom))
+                            }
+                        }
+                    },
+                bootstrapper = SimpleBootstrapper(Unit),
+                reducer = { message: Message ->
+                    when (message) {
+                        is OnMapConfigInternal -> {
+                            copy(mapInternalConfig = message.mapConfig)
+                        }
+                        is OnZoomLevel -> {
+                            copy(zoomLevel = message.zoomLevel)
+                        }
+                        is ChangeAppMode -> {
+                            copy(
+                                currentAppMode = message.appMode,
+                                isChooseInDriveMode = message.isChooseInDriveMode,
+                                longPressReportingInDriveMode = message.longPressReportingInDriveMode
+                            )
+                        }
+                        is OnUserZoomLevel -> {
+                            copy(userZoomLevel = message.userZoomLevel)
+                        }
+                        is OnAlertRadius -> {
+                            copy(alertRadius = message.radius)
+                        }
+                        is OnAreasParsed -> {
+                            copy(areas = message.areas)
+                        }
+                        is LongPressReporting -> {
+                            copy(longPressReportingInDriveMode = message.longPressReportingInDriveMode)
+                        }
                     }
                 }
-                onIntent<ChooseLocation.LongPressReporting> {
-                    when (state().currentAppMode) {
-                        AppMode.Default -> dispatch(LongPressReporting(longPressReportingInDriveMode = false))
-                        AppMode.Drive -> dispatch(LongPressReporting(longPressReportingInDriveMode = true))
-                        else -> {}
-                    }
-                }
-                onIntent<ChooseLocation.CancelChooseLocation> {
-                    if (state().isChooseInDriveMode || state().longPressReportingInDriveMode) {
-                        dispatch(ChangeAppMode(appMode = AppMode.Drive))
-                    } else {
-                        dispatch(ChangeAppMode(appMode = AppMode.Default))
-                        dispatch(OnZoomLevel(zoomLevel = state().userZoomLevel))
-                    }
-                }
-                onIntent<ChooseLocation.UserMapZoom> {
-                    if (state().userZoomLevel != it.zoom) {
-                        dispatch(OnUserZoomLevel(it.zoom))
-                    }
-                }
-            },
-            bootstrapper = SimpleBootstrapper(Unit),
-            reducer = { message: Message ->
-                when (message) {
-                    is OnMapConfigInternal -> copy(mapInternalConfig = message.mapConfig)
-                    is OnZoomLevel -> copy(zoomLevel = message.zoomLevel)
-                    is ChangeAppMode -> copy(
-                        currentAppMode = message.appMode,
-                        isChooseInDriveMode = message.isChooseInDriveMode,
-                        longPressReportingInDriveMode = message.longPressReportingInDriveMode
-                    )
-                    is OnUserZoomLevel -> copy(userZoomLevel = message.userZoomLevel)
-                    is OnAlertRadius -> copy(alertRadius = message.radius)
-                    is OnAreasParsed -> copy(areas = message.areas)
-                    is LongPressReporting -> copy(longPressReportingInDriveMode = message.longPressReportingInDriveMode)
-                }
-            }
-        ) {}
+            ) {}
 }

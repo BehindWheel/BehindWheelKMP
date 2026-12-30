@@ -12,6 +12,5 @@ data class ChangelogEntry(
     val notes: String,
     val releaseDateMillis: Long
 ) {
-
     fun latestReleaseBadge(emoji: String): String = "$versionName $emoji"
 }

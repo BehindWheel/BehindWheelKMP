@@ -55,11 +55,12 @@ fun NavigationBar(
         contentColor = MaterialTheme.colorScheme.onSurface
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
-                .defaultMinSize(minHeight = 56.dp)
-                .selectableGroup(),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .windowInsetsPadding(WindowInsets.systemBars.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom))
+                    .defaultMinSize(minHeight = 56.dp)
+                    .selectableGroup(),
             verticalAlignment = Alignment.CenterVertically,
             content = content
         )
@@ -73,15 +74,17 @@ data class NavigationBarItemColors(
     val unselectedIconColor: Color,
     val unselectedTextColor: Color
 ) {
-    fun iconColor(selected: Boolean): Color = when {
-        selected -> selectedIconColor
-        else -> unselectedIconColor
-    }
+    fun iconColor(selected: Boolean): Color =
+        when {
+            selected -> selectedIconColor
+            else -> unselectedIconColor
+        }
 
-    fun textColor(selected: Boolean): Color = when {
-        selected -> selectedTextColor
-        else -> unselectedTextColor
-    }
+    fun textColor(selected: Boolean): Color =
+        when {
+            selected -> selectedTextColor
+            else -> unselectedTextColor
+        }
 }
 
 object NavigationBarItemDefaults {
@@ -121,15 +124,16 @@ fun RowScope.NavigationBarItem(
     )
 
     Box(
-        modifier = modifier
-            .defaultMinSize(minHeight = 56.dp)
-            .weight(1f)
-            .selectable(
-                selected = selected,
-                onClick = onClick,
-                role = Role.Tab,
-                interactionSource = interactionSource
-            ),
+        modifier =
+            modifier
+                .defaultMinSize(minHeight = 56.dp)
+                .weight(1f)
+                .selectable(
+                    selected = selected,
+                    onClick = onClick,
+                    role = Role.Tab,
+                    interactionSource = interactionSource
+                ),
         contentAlignment = Alignment.Center
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
@@ -148,38 +152,39 @@ fun RowScope.NavigationBarItem(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun NavigationBarPreview() = GrodnoRoadsM3ThemePreview {
-    var selectedTab by rememberMutableState { 0 }
+private fun NavigationBarPreview() =
+    GrodnoRoadsM3ThemePreview {
+        var selectedTab by rememberMutableState { 0 }
 
-    Box(modifier = Modifier.background(Color.Blue.copy(alpha = 0.5f))) {
-        NavigationBar {
-            NavigationBarItem(
-                selected = selectedTab == 0,
-                onClick = { selectedTab = 0 },
-                icon = {
-                    Icon(
-                        modifier = Modifier.size(22.dp),
-                        imageVector = GrodnoRoads.Outlined.Map,
-                        contentDescription = null
-                    )
-                },
-                label = {
-                    Text(text = "Map")
-                }
-            )
-            NavigationBarItem(
-                selected = selectedTab == 1,
-                onClick = { selectedTab = 1 },
-                icon = {
-                    Icon(
-                        imageVector = GrodnoRoads.Outlined.Settings,
-                        contentDescription = null
-                    )
-                },
-                label = {
-                    Text("Settings")
-                }
-            )
+        Box(modifier = Modifier.background(Color.Blue.copy(alpha = 0.5f))) {
+            NavigationBar {
+                NavigationBarItem(
+                    selected = selectedTab == 0,
+                    onClick = { selectedTab = 0 },
+                    icon = {
+                        Icon(
+                            modifier = Modifier.size(22.dp),
+                            imageVector = GrodnoRoads.Outlined.Map,
+                            contentDescription = null
+                        )
+                    },
+                    label = {
+                        Text(text = "Map")
+                    }
+                )
+                NavigationBarItem(
+                    selected = selectedTab == 1,
+                    onClick = { selectedTab = 1 },
+                    icon = {
+                        Icon(
+                            imageVector = GrodnoRoads.Outlined.Settings,
+                            contentDescription = null
+                        )
+                    },
+                    label = {
+                        Text("Settings")
+                    }
+                )
+            }
         }
     }
-}

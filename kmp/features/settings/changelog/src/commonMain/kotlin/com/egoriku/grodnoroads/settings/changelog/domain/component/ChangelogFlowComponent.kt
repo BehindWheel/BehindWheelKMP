@@ -8,15 +8,21 @@ import kotlinx.coroutines.flow.StateFlow
 
 @Stable
 interface ChangelogFlowComponent : BackHandlerOwner {
-
     val childStack: StateFlow<ChildStack<*, Child>>
 
     fun onBack()
+
     fun onAddClick()
+
     fun onEditClick(entry: ChangelogEntry)
 
     sealed interface Child {
-        data class List(val component: ChangelogComponent) : Child
-        data class AddEdit(val component: ChangelogAddComponent) : Child
+        data class List(
+            val component: ChangelogComponent
+        ) : Child
+
+        data class AddEdit(
+            val component: ChangelogAddComponent
+        ) : Child
     }
 }

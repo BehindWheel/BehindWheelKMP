@@ -6,7 +6,6 @@ import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 
 actual object AppBuildConfig : KoinComponent {
-
     private val application: Application by inject()
 
     private val packageManager = application.packageManager

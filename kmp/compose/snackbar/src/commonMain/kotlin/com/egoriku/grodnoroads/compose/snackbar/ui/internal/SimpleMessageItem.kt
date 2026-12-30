@@ -31,9 +31,10 @@ fun SimpleMessageItem(
 ) {
     SnackbarSurface(modifier = modifier) {
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Row(
@@ -51,20 +52,22 @@ fun SimpleMessageItem(
                 }
                 Text(
                     modifier = Modifier.fillMaxWidth(),
-                    text = when (val title = message.title) {
-                        is Raw -> title.text
-                        is StringRes -> stringResource(title.resource)
-                    }
+                    text =
+                        when (val title = message.title) {
+                            is Raw -> title.text
+                            is StringRes -> stringResource(title.resource)
+                        }
                 )
             }
             val description = message.description
             if (description != null) {
                 DisabledText(
                     modifier = Modifier.fillMaxWidth(),
-                    text = when (description) {
-                        is Raw -> description.text
-                        is StringRes -> stringResource(description.resource)
-                    },
+                    text =
+                        when (description) {
+                            is Raw -> description.text
+                            is StringRes -> stringResource(description.resource)
+                        },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.inverseOnSurface
                 )
@@ -75,23 +78,26 @@ fun SimpleMessageItem(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun SimpleMessageItemPreview() = GrodnoRoadsM3ThemePreview {
-    Column(
-        modifier = Modifier.padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        SimpleMessageItem(
-            message = SimpleMessage(
-                title = Raw("Доступ к геолокации запрещен."),
-                description = Raw("Используется для доступа к данным карт")
+private fun SimpleMessageItemPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            SimpleMessageItem(
+                message =
+                    SimpleMessage(
+                        title = Raw("Доступ к геолокации запрещен."),
+                        description = Raw("Используется для доступа к данным карт")
+                    )
             )
-        )
-        SimpleMessageItem(message = SimpleMessage(title = Raw("Доступ к геолокации запрещен.")))
-        SimpleMessageItem(
-            message = SimpleMessage(
-                title = Raw("Доступ к геолокации запрещен."),
-                imageVector = GrodnoRoads.Outlined.CheckCircle
+            SimpleMessageItem(message = SimpleMessage(title = Raw("Доступ к геолокации запрещен.")))
+            SimpleMessageItem(
+                message =
+                    SimpleMessage(
+                        title = Raw("Доступ к геолокации запрещен."),
+                        imageVector = GrodnoRoads.Outlined.CheckCircle
+                    )
             )
-        )
+        }
     }
-}

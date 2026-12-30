@@ -64,6 +64,7 @@ private fun LinkButton(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PrivacyPolicySectionPreview() = GrodnoRoadsM3ThemePreview {
-    PrivacyPolicySection()
-}
+private fun PrivacyPolicySectionPreview() =
+    GrodnoRoadsM3ThemePreview {
+        PrivacyPolicySection()
+    }

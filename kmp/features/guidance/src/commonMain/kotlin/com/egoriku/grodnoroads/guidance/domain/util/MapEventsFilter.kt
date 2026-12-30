@@ -17,14 +17,16 @@ internal fun filterMapEvents(): suspend (
     List<MobileCamera>,
     List<MediumSpeedCamera>,
     MapInfo
-) -> MapEvents = { reports, stationary, mobile, mediumSpeed, mapInfo ->
-    MapEvents(
-        data = mapEvents(
-            events = reports + stationary + mediumSpeed + mobile,
-            mapInfo = mapInfo
+) -> MapEvents =
+    { reports, stationary, mobile, mediumSpeed, mapInfo ->
+        MapEvents(
+            data =
+                mapEvents(
+                    events = reports + stationary + mediumSpeed + mobile,
+                    mapInfo = mapInfo
+                )
         )
-    )
-}
+    }
 
 private fun mapEvents(
     events: List<MapEvent>,
@@ -33,17 +35,23 @@ private fun mapEvents(
     when (event) {
         is Camera -> {
             when (event.cameraType) {
-                CameraType.MobileCamera -> when {
-                    mapInfo.showMobileCameras -> event
-                    else -> null
+                CameraType.MobileCamera -> {
+                    when {
+                        mapInfo.showMobileCameras -> event
+                        else -> null
+                    }
                 }
-                CameraType.StationaryCamera -> when {
-                    mapInfo.showStationaryCameras -> event
-                    else -> null
+                CameraType.StationaryCamera -> {
+                    when {
+                        mapInfo.showStationaryCameras -> event
+                        else -> null
+                    }
                 }
-                CameraType.MediumSpeedCamera -> when {
-                    mapInfo.showMediumSpeedCameras -> event
-                    else -> null
+                CameraType.MediumSpeedCamera -> {
+                    when {
+                        mapInfo.showMediumSpeedCameras -> event
+                        else -> null
+                    }
                 }
             }
         }
@@ -79,7 +87,9 @@ private fun mapEvents(
                         else -> null
                     }
                 }
-                else -> event
+                else -> {
+                    event
+                }
             }
         }
     }

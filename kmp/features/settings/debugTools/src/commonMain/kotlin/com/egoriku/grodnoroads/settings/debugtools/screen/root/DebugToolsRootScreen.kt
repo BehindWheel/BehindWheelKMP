@@ -29,13 +29,14 @@ fun DebugToolsRootScreen(
     modifier: Modifier = Modifier,
     onBack: () -> Unit
 ) {
-    val features = listOf(
-        DebugFeature(title = "Auth", onClick = debugToolsRootComponent::onOpenAuth),
-        DebugFeature(title = "DataStore", onClick = debugToolsRootComponent::onOpenDataStoreEdit),
-        DebugFeature(title = "Palette", onClick = debugToolsRootComponent::onOpenPalette),
-        DebugFeature(title = "Special Events", onClick = debugToolsRootComponent::onOpenSpecialEvents),
-        DebugFeature(title = "UIKit", onClick = debugToolsRootComponent::onOpenUiKit)
-    )
+    val features =
+        listOf(
+            DebugFeature(title = "Auth", onClick = debugToolsRootComponent::onOpenAuth),
+            DebugFeature(title = "DataStore", onClick = debugToolsRootComponent::onOpenDataStoreEdit),
+            DebugFeature(title = "Palette", onClick = debugToolsRootComponent::onOpenPalette),
+            DebugFeature(title = "Special Events", onClick = debugToolsRootComponent::onOpenSpecialEvents),
+            DebugFeature(title = "UIKit", onClick = debugToolsRootComponent::onOpenUiKit)
+        )
 
     Scaffold(
         modifier = modifier,
@@ -47,9 +48,10 @@ fun DebugToolsRootScreen(
         }
     ) {
         LazyColumn(
-            modifier = Modifier
-                .padding(horizontal = 16.dp)
-                .padding(it),
+            modifier =
+                Modifier
+                    .padding(horizontal = 16.dp)
+                    .padding(it),
             verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(vertical = 16.dp)
         ) {
@@ -78,9 +80,10 @@ private fun FeatureCard(
 ) {
     Card(onClick = onClick) {
         Text(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 16.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 16.dp),
             text = text
         )
     }
@@ -88,9 +91,10 @@ private fun FeatureCard(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DebugToolsRootScreenPreview() = GrodnoRoadsM3ThemePreview {
-    DebugToolsRootScreen(
-        debugToolsRootComponent = DebugToolsRootComponentPreview(),
-        onBack = {}
-    )
-}
+private fun DebugToolsRootScreenPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DebugToolsRootScreen(
+            debugToolsRootComponent = DebugToolsRootComponentPreview(),
+            onBack = {}
+        )
+    }

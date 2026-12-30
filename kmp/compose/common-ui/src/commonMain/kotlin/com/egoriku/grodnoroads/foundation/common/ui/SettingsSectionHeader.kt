@@ -17,9 +17,10 @@ fun SettingsSectionHeader(
     description: String? = null
 ) {
     Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 8.dp)
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp, vertical = 8.dp)
     ) {
         Text(
             modifier = Modifier.fillMaxWidth(),

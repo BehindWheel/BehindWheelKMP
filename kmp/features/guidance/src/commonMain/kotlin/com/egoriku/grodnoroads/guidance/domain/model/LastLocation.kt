@@ -12,10 +12,11 @@ data class LastLocation(
     companion object {
         val UNKNOWN_LOCATION = LatLng(0.0, 0.0)
 
-        val None = LastLocation(
-            latLng = UNKNOWN_LOCATION,
-            bearing = -1f,
-            speed = 0
-        )
+        val None =
+            LastLocation(
+                latLng = UNKNOWN_LOCATION,
+                bearing = -1f,
+                speed = 0
+            )
     }
 }

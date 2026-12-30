@@ -24,15 +24,17 @@ import kotlinx.coroutines.launch
 
 sealed interface Label {
     data object ReportingSuccess : Label
+
     data object ReportingTooOften : Label
+
     data object ReportingDisabled : Label
+
     data object GeneralError : Label
 }
 
 internal typealias ReportingScope = CoroutineExecutorScope<State, Nothing, Unit, Label>
 
 internal interface ReportingStore : Store<Intent, State, Label> {
-
     sealed interface Intent {
         data class ReportAction(
             val params: ReportParams,
@@ -49,22 +51,24 @@ internal class ReportingStoreFactory(
     private val analyticsTracker: AnalyticsTracker,
     private val crashlyticsTracker: CrashlyticsTracker
 ) {
-    fun create(): ReportingStore = object :
-        ReportingStore,
-        Store<Intent, State, Label> by storeFactory.create<Intent, Unit, Nothing, State, Label>(
-            initialState = State(),
-            bootstrapper = SimpleBootstrapper(Unit),
-            executorFactory = coroutineExecutorFactory {
-                onIntent<ReportAction> { data ->
-                    launch {
-                        when (val params = data.params) {
-                            is EventReport -> reportEvent(data, params)
-                            is MobileCameraReport -> reportMobileCamera(data, params)
+    fun create(): ReportingStore =
+        object :
+            ReportingStore,
+            Store<Intent, State, Label> by storeFactory.create<Intent, Unit, Nothing, State, Label>(
+                initialState = State(),
+                bootstrapper = SimpleBootstrapper(Unit),
+                executorFactory =
+                    coroutineExecutorFactory {
+                        onIntent<ReportAction> { data ->
+                            launch {
+                                when (val params = data.params) {
+                                    is EventReport -> reportEvent(data, params)
+                                    is MobileCameraReport -> reportMobileCamera(data, params)
+                                }
+                            }
                         }
                     }
-                }
-            }
-        ) {}
+            ) {}
 
     private suspend fun ReportingScope.reportEvent(
         data: ReportAction,
@@ -72,12 +76,12 @@ internal class ReportingStoreFactory(
     ) {
         reportingRepository
             .reportEvent(
-                reportsDTO = ReportEventMapper(
-                    latLng = data.latLng,
-                    eventReport = params
-                )
-            )
-            .fold(
+                reportsDTO =
+                    ReportEventMapper(
+                        latLng = data.latLng,
+                        eventReport = params
+                    )
+            ).fold(
                 onSuccess = {
                     publish(Label.ReportingSuccess)
 
@@ -104,10 +108,11 @@ internal class ReportingStoreFactory(
     ) {
         reportingRepository
             .reportMobileCamera(
-                mobileCameraDTO = MobileCameraReportMapper(
-                    latLng = data.latLng,
-                    cameraReport = params
-                )
+                mobileCameraDTO =
+                    MobileCameraReportMapper(
+                        latLng = data.latLng,
+                        cameraReport = params
+                    )
             ).fold(
                 onSuccess = {
                     publish(Label.ReportingSuccess)

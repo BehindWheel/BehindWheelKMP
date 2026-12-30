@@ -8,6 +8,11 @@ actual val GoogleMap.zoom: Float
 actual val GoogleMap.projection: Projection
     get() = projection
 
-actual fun GoogleMap.updatePadding(left: Int, top: Int, right: Int, bottom: Int) {
+actual fun GoogleMap.updatePadding(
+    left: Int,
+    top: Int,
+    right: Int,
+    bottom: Int
+) {
     setPadding(left, top, right, bottom)
 }

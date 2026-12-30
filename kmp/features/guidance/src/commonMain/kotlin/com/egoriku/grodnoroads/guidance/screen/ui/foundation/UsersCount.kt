@@ -40,17 +40,21 @@ import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun UsersCount(count: Int, modifier: Modifier = Modifier) {
+fun UsersCount(
+    count: Int,
+    modifier: Modifier = Modifier
+) {
     val tooltipState = rememberTooltipState(isPersistent = true)
     val scope = rememberCoroutineScope()
 
     Box(modifier = modifier) {
         TooltipBox(
             focusable = true,
-            positionProvider = TooltipDefaults.rememberTooltipPositionProvider(
-                positioning = TooltipAnchorPosition.Above,
-                spacingBetweenTooltipAndAnchor = 8.dp
-            ),
+            positionProvider =
+                TooltipDefaults.rememberTooltipPositionProvider(
+                    positioning = TooltipAnchorPosition.Above,
+                    spacingBetweenTooltipAndAnchor = 8.dp
+                ),
             tooltip = {
                 PlainTooltip(
                     caretShape = TooltipDefaults.caretShape(),
@@ -82,20 +86,21 @@ fun UsersCountBadge(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    val shadowColor = when {
-        MaterialTheme.colorScheme.isLight -> MaterialTheme.colorScheme.outline
-        else -> Color.Black
-    }
+    val shadowColor =
+        when {
+            MaterialTheme.colorScheme.isLight -> MaterialTheme.colorScheme.outline
+            else -> Color.Black
+        }
     Surface(
-        modifier = modifier
-            .shadow(
-                elevation = 12.dp,
-                shape = RoundedCornerShape(10.dp),
-                ambientColor = shadowColor,
-                spotColor = shadowColor
-            )
-            .clip(RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
+        modifier =
+            modifier
+                .shadow(
+                    elevation = 12.dp,
+                    shape = RoundedCornerShape(10.dp),
+                    ambientColor = shadowColor,
+                    spotColor = shadowColor
+                ).clip(RoundedCornerShape(10.dp))
+                .clickable(onClick = onClick)
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -117,17 +122,20 @@ fun UsersCountBadge(
 
 @PreviewGrodnoRoads
 @Composable
-private fun UsersCountBadgePreview() = GrodnoRoadsM3ThemePreview {
-    Box(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(200.dp)
-    ) {
-        UsersCount(
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(16.dp),
-            count = 10
-        )
+private fun UsersCountBadgePreview() =
+    GrodnoRoadsM3ThemePreview {
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .height(200.dp)
+        ) {
+            UsersCount(
+                modifier =
+                    Modifier
+                        .align(Alignment.BottomEnd)
+                        .padding(16.dp),
+                count = 10
+            )
+        }
     }
-}

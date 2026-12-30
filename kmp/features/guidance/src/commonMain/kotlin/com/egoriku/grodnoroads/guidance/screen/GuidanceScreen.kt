@@ -150,14 +150,15 @@ fun GuidanceScreen(
             .notificationEvents
             .onEach {
                 when (it) {
-                    Notification.RepostingSuccess ->
+                    Notification.RepostingSuccess -> {
                         snackbarState.show(
                             SimpleMessage(
                                 title = StringRes(Res.string.reporting_notification_sent),
                                 imageVector = GrodnoRoads.Outlined.CheckCircle
                             )
                         )
-                    Notification.GeneralError ->
+                    }
+                    Notification.GeneralError -> {
                         snackbarState.show(
                             SimpleMessage(
                                 title = StringRes(Res.string.reporting_notification_error),
@@ -165,7 +166,8 @@ fun GuidanceScreen(
                                 tint = errorColor
                             )
                         )
-                    Notification.ReportingDisabled ->
+                    }
+                    Notification.ReportingDisabled -> {
                         snackbarState.show(
                             SimpleMessage(
                                 title = StringRes(Res.string.reporting_notification_disabled),
@@ -173,7 +175,8 @@ fun GuidanceScreen(
                                 tint = errorColor
                             )
                         )
-                    Notification.ReportingTooOften ->
+                    }
+                    Notification.ReportingTooOften -> {
                         snackbarState.show(
                             SimpleMessage(
                                 title = StringRes(Res.string.reporting_notification_too_often),
@@ -181,9 +184,9 @@ fun GuidanceScreen(
                                 tint = errorColor
                             )
                         )
+                    }
                 }
-            }
-            .launchIn(this)
+            }.launchIn(this)
 
         component.alertEvents
             .onEach {
@@ -201,15 +204,18 @@ fun GuidanceScreen(
                             mapEventType = it.mapEventType
                         )
                     }
-                    is AlertEvent.OverSpeed -> soundController.playOverSpeed()
-                    is AlertEvent.OverSpeedDouble -> soundController.playOverSpeedDouble(id = it.id)
+                    is AlertEvent.OverSpeed -> {
+                        soundController.playOverSpeed()
+                    }
+                    is AlertEvent.OverSpeedDouble -> {
+                        soundController.playOverSpeedDouble(id = it.id)
+                    }
                     is AlertEvent.VolumeChange -> {
                         soundController.setVolume(level = it.volume)
                         soundController.setLoudness(loudness = it.loudness)
                     }
                 }
-            }
-            .launchIn(this)
+            }.launchIn(this)
     }
 
     Surface(modifier = modifier) {
@@ -282,17 +288,17 @@ fun GuidanceScreen(
                 mapUpdater.mapLongClickEvents
                     .onEach {
                         component.longPressReporting(latLng = it)
-                    }
-                    .launchIn(this)
+                    }.launchIn(this)
             }
         }
 
         if (mapConfig != MapConfig.EMPTY && initialLocation != UNKNOWN_LOCATION) {
-            val mapProperties = rememberMapProperties(
-                mapConfig = mapConfig,
-                appMode = appMode,
-                isRequestCurrentLocation = isRequestCurrentLocation
-            )
+            val mapProperties =
+                rememberMapProperties(
+                    mapConfig = mapConfig,
+                    appMode = appMode,
+                    isRequestCurrentLocation = isRequestCurrentLocation
+                )
             GoogleMap(
                 backgroundColor = MaterialTheme.colorScheme.surface,
                 contentPadding = contentPadding,
@@ -323,7 +329,9 @@ fun GuidanceScreen(
                             idleZoomLevel = zoom
                             component.setUserMapZoom(zoom)
                         }
-                        is ZoomLevelState.Moving -> Unit
+                        is ZoomLevelState.Moving -> {
+                            Unit
+                        }
                     }
                 },
                 cameraMoveStateChange = { state ->
@@ -335,11 +343,12 @@ fun GuidanceScreen(
                         }
                         AppMode.Drive -> {
                             if (cameraMoveState == CameraMoveState.UserGesture) {
-                                cameraUpdatesJob = coroutineScope.reLaunch(cameraUpdatesJob) {
-                                    isCameraUpdatesEnabled = false
-                                    delay(5000.milliseconds)
-                                    isCameraUpdatesEnabled = true
-                                }
+                                cameraUpdatesJob =
+                                    coroutineScope.reLaunch(cameraUpdatesJob) {
+                                        isCameraUpdatesEnabled = false
+                                        delay(5000.milliseconds)
+                                        isCameraUpdatesEnabled = true
+                                    }
                             }
                         }
                         else -> {
@@ -360,7 +369,9 @@ fun GuidanceScreen(
                     AppMode.Drive -> {
                         if (cameraMoveState == CameraMoveState.Animating) return@LaunchedEffect
 
-                        if (!isCameraUpdatesEnabled || cameraInfo != null || mapBottomSheet != MapBottomSheet.None || longPressInDriveMode) {
+                        if (!isCameraUpdatesEnabled || cameraInfo != null || mapBottomSheet != MapBottomSheet.None ||
+                            longPressInDriveMode
+                        ) {
                             return@LaunchedEffect
                         }
 
@@ -416,10 +427,14 @@ fun GuidanceScreen(
 
             LaunchedEffect(appMode) {
                 when (appMode) {
-                    AppMode.Default -> updatedBottomNavigationVisibility(true)
-                    AppMode.Drive, AppMode.ChooseLocation -> updatedBottomNavigationVisibility(
-                        false
-                    )
+                    AppMode.Default -> {
+                        updatedBottomNavigationVisibility(true)
+                    }
+                    AppMode.Drive, AppMode.ChooseLocation -> {
+                        updatedBottomNavigationVisibility(
+                            false
+                        )
+                    }
                 }
             }
             mapUpdater.onMapScope {
@@ -434,19 +449,21 @@ fun GuidanceScreen(
                     when (mapEvent) {
                         is MapEvent.Camera -> {
                             when (mapEvent) {
-                                is StationaryCamera -> CameraMarker(
-                                    position = mapEvent.position,
-                                    markerSize = markerSize,
-                                    icon = {
-                                        when (markerSize) {
-                                            Large -> markerCache.getOrPut(Stationary)
-                                            Small -> markerCache.getOrPut(StationarySmall)
-                                            Circle -> markerCache.getOrPutCircle(Stationary)
-                                        }
-                                    },
-                                    onClick = { cameraInfo = mapEvent },
-                                    zIndex = 1f
-                                )
+                                is StationaryCamera -> {
+                                    CameraMarker(
+                                        position = mapEvent.position,
+                                        markerSize = markerSize,
+                                        icon = {
+                                            when (markerSize) {
+                                                Large -> markerCache.getOrPut(Stationary)
+                                                Small -> markerCache.getOrPut(StationarySmall)
+                                                Circle -> markerCache.getOrPutCircle(Stationary)
+                                            }
+                                        },
+                                        onClick = { cameraInfo = mapEvent },
+                                        zIndex = 1f
+                                    )
+                                }
                                 is MediumSpeedCamera -> {
                                     CameraMarker(
                                         position = mapEvent.position,
@@ -485,11 +502,13 @@ fun GuidanceScreen(
                                 markerSize = markerSize,
                                 message = mapEvent.markerMessage,
                                 iconProvider = {
-                                    mapEvent.mapEventType.toAvailableMarker()
+                                    mapEvent.mapEventType
+                                        .toAvailableMarker()
                                         ?.let(markerCache::getOrPut)
                                 },
                                 circleIconProvider = {
-                                    mapEvent.mapEventType.toAvailableMarker()
+                                    mapEvent.mapEventType
+                                        .toAvailableMarker()
                                         ?.let(markerCache::getOrPutCircle)
                                 },
                                 markerGenerator = { iconGenerator },
@@ -504,16 +523,18 @@ fun GuidanceScreen(
 
         FadeInOutAnimatedVisibility(visible = isMapLoaded) {
             Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .thenIf(mapConfig.keepScreenOn) {
-                        keepScreenOn()
-                    }
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .thenIf(mapConfig.keepScreenOn) {
+                            keepScreenOn()
+                        }
             ) {
                 AnimatedContent(
-                    modifier = Modifier
-                        .matchParentSize()
-                        .padding(contentPadding),
+                    modifier =
+                        Modifier
+                            .matchParentSize()
+                            .padding(contentPadding),
                     targetState = appMode,
                     label = "app_mode"
                 ) { state ->
@@ -546,10 +567,11 @@ fun GuidanceScreen(
                                 markerVerticalOffset = (contentPadding.calculateBottomPadding() - contentPadding.calculateTopPadding()) / 2,
                                 onCancel = component::cancelChooseLocationFlow,
                                 onLocationSelect = { offset ->
-                                    val latLng = projection
-                                        ?.toScreenLatLng(point = offsetUtil.offsetToPoint(offset))
-                                        ?.validateOrNull()
-                                        ?: return@ChooseLocation
+                                    val latLng =
+                                        projection
+                                            ?.toScreenLatLng(point = offsetUtil.offsetToPoint(offset))
+                                            ?.validateOrNull()
+                                            ?: return@ChooseLocation
                                     component.startReporting(latLng)
                                 }
                             )
@@ -558,15 +580,17 @@ fun GuidanceScreen(
                 }
                 UsersCount(
                     count = userCount,
-                    modifier = Modifier
-                        .align(Alignment.BottomEnd)
-                        .padding(bottom = 4.dp, end = 16.dp)
-                        .padding(contentPadding)
+                    modifier =
+                        Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(bottom = 4.dp, end = 16.dp)
+                            .padding(contentPadding)
                 )
                 FadeInOutAnimatedVisibility(
-                    modifier = Modifier
-                        .padding(contentPadding)
-                        .align(OffsetAlignment(xOffset = 1f, yOffset = 0.45f)),
+                    modifier =
+                        Modifier
+                            .padding(contentPadding)
+                            .align(OffsetAlignment(xOffset = 1f, yOffset = 0.45f)),
                     visible = overlayVisible
                 ) {
                     MapOverlayActions(
@@ -611,17 +635,19 @@ fun GuidanceScreen(
                 )
                 if (mapConfig.showMapDebugOverlay) {
                     MapDebugOverlay(
-                        modifier = Modifier
-                            .align(Alignment.TopCenter)
-                            .padding(contentPadding),
+                        modifier =
+                            Modifier
+                                .align(Alignment.TopCenter)
+                                .padding(contentPadding),
                         mapZoom = idleZoomLevel,
                         targetZoom = mapConfig.zoomLevel
                     )
                 }
                 SnackbarHost(
-                    modifier = Modifier
-                        .align(Alignment.BottomCenter)
-                        .padding(contentPadding),
+                    modifier =
+                        Modifier
+                            .align(Alignment.BottomCenter)
+                            .padding(contentPadding),
                     hostState = snackbarState,
                     paddingValues = PaddingValues(16.dp)
                 )

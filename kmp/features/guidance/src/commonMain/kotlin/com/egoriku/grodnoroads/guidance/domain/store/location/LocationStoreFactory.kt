@@ -32,87 +32,92 @@ internal class LocationStoreFactory(
     private val locationService: LocationService,
     private val dataStore: DataStore<Preferences>
 ) {
+    fun create(): LocationStore =
+        object :
+            LocationStore,
+            Store<Intent, State, Label> by storeFactory.create(
+                initialState = State(),
+                executorFactory =
+                    coroutineExecutorFactory(Dispatchers.Main) {
+                        var locationJob by smartJob()
 
-    fun create(): LocationStore = object :
-        LocationStore,
-        Store<Intent, State, Label> by storeFactory.create(
-            initialState = State(),
-            executorFactory = coroutineExecutorFactory(Dispatchers.Main) {
-                var locationJob by smartJob()
+                        onAction<Unit> {
+                            launch {
+                                val lastLocation = locationService.getLastKnownLocation()
 
-                onAction<Unit> {
-                    launch {
-                        val lastLocation = locationService.getLastKnownLocation()
-
-                        if (lastLocation != null) {
-                            dispatch(Message.OnInitialLocation(lastLocation.latLng))
-                        } else {
-                            dataStore.data
-                                .map { it.defaultCity }
-                                .distinctUntilChanged()
-                                .onEach { dispatch(Message.OnInitialLocation(it.latLng)) }
-                                .launchIn(this)
-                        }
-                    }
-                }
-                onIntent<StartLocationUpdates> {
-                    dispatch(Message.OnNewLocation(LastLocation.None))
-
-                    locationJob = launch {
-                        locationService.locationUpdates()
-                            .filterNotNull()
-                            .map { LastLocation(it.latLng, it.bearing, it.speed) }
-                            .collect {
-                                dispatch(Message.OnNewLocation(lastLocation = it))
-                                dispatch(Message.OnInitialLocation(it.latLng))
-
-                                publish(Label.NewLocation(it.latLng, it.speed))
+                                if (lastLocation != null) {
+                                    dispatch(Message.OnInitialLocation(lastLocation.latLng))
+                                } else {
+                                    dataStore.data
+                                        .map { it.defaultCity }
+                                        .distinctUntilChanged()
+                                        .onEach { dispatch(Message.OnInitialLocation(it.latLng)) }
+                                        .launchIn(this)
+                                }
                             }
-                    }
-                }
-                onIntent<StopLocationUpdates> {
-                    locationJob?.cancel()
-                    locationJob = null
-                }
-                onIntent<RequestCurrentLocation> {
-                    launch {
-                        val location = locationService.requestCurrentLocation()
+                        }
+                        onIntent<StartLocationUpdates> {
+                            dispatch(Message.OnNewLocation(LastLocation.None))
 
-                        if (location != null) {
-                            dispatch(
-                                Message.OnNewLocation(
-                                    lastLocation = LastLocation(
-                                        latLng = location.latLng,
-                                        bearing = location.bearing,
-                                        speed = location.speed
+                            locationJob =
+                                launch {
+                                    locationService
+                                        .locationUpdates()
+                                        .filterNotNull()
+                                        .map { LastLocation(it.latLng, it.bearing, it.speed) }
+                                        .collect {
+                                            dispatch(Message.OnNewLocation(lastLocation = it))
+                                            dispatch(Message.OnInitialLocation(it.latLng))
+
+                                            publish(Label.NewLocation(it.latLng, it.speed))
+                                        }
+                                }
+                        }
+                        onIntent<StopLocationUpdates> {
+                            locationJob?.cancel()
+                            locationJob = null
+                        }
+                        onIntent<RequestCurrentLocation> {
+                            launch {
+                                val location = locationService.requestCurrentLocation()
+
+                                if (location != null) {
+                                    dispatch(
+                                        Message.OnNewLocation(
+                                            lastLocation =
+                                                LastLocation(
+                                                    latLng = location.latLng,
+                                                    bearing = location.bearing,
+                                                    speed = location.speed
+                                                )
+                                        )
                                     )
+                                }
+                            }
+                        }
+                        onIntent<SetUserLocation> {
+                            dispatch(
+                                Message.OnUserLocation(
+                                    lastLocation =
+                                        LastLocation(
+                                            latLng = it.latLng,
+                                            bearing = 0f,
+                                            speed = 0
+                                        )
                                 )
                             )
                         }
+                        onIntent<InvalidateLocation> {
+                            dispatch(Message.OnNewLocation(lastLocation = state().userLocation))
+                        }
+                    },
+                bootstrapper = SimpleBootstrapper(Unit),
+                reducer = { message: Message ->
+                    when (message) {
+                        is Message.OnNewLocation -> copy(lastLocation = message.lastLocation)
+                        is Message.OnUserLocation -> copy(userLocation = message.lastLocation)
+                        is Message.OnInitialLocation -> copy(initialLocation = message.latLng)
                     }
                 }
-                onIntent<SetUserLocation> {
-                    dispatch(
-                        Message.OnUserLocation(
-                            lastLocation = LastLocation(
-                                latLng = it.latLng,
-                                bearing = 0f,
-                                speed = 0
-                            )
-                        )
-                    )
-                }
-                onIntent<InvalidateLocation> {
-                    dispatch(Message.OnNewLocation(lastLocation = state().userLocation))
-                }
-            },
-            bootstrapper = SimpleBootstrapper(Unit),
-            reducer = { message: Message ->
-                when (message) {
-                    is Message.OnNewLocation -> copy(lastLocation = message.lastLocation)
-                    is Message.OnUserLocation -> copy(userLocation = message.lastLocation)
-                    is Message.OnInitialLocation -> copy(initialLocation = message.latLng)
-                }
-            }
-        ) {}
+            ) {}
 }

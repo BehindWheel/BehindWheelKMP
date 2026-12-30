@@ -80,10 +80,11 @@ fun AlertRadiusSection(
 
 @PreviewGrodnoRoads
 @Composable
-private fun AlertRadiusSectionPreview() = GrodnoRoadsM3ThemePreview {
-    AlertRadiusSection(
-        alertRadius = AlertRadius(),
-        modify = {},
-        reset = {}
-    )
-}
+private fun AlertRadiusSectionPreview() =
+    GrodnoRoadsM3ThemePreview {
+        AlertRadiusSection(
+            alertRadius = AlertRadius(),
+            modify = {},
+            reset = {}
+        )
+    }

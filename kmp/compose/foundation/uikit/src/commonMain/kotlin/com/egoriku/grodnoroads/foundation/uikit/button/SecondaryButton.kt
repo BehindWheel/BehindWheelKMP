@@ -45,10 +45,11 @@ fun SecondaryButton(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun SecondaryButtonPreview() = GrodnoRoadsM3ThemePreview {
-    Box(modifier = Modifier.padding(16.dp)) {
-        SecondaryButton(onClick = {}) {
-            Text(text = "Sample text")
+private fun SecondaryButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Box(modifier = Modifier.padding(16.dp)) {
+            SecondaryButton(onClick = {}) {
+                Text(text = "Sample text")
+            }
         }
     }
-}

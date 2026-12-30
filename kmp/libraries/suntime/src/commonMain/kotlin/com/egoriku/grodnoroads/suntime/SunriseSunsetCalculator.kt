@@ -22,7 +22,6 @@ import kotlinx.datetime.toInstant
  */
 
 object SunriseSunsetCalculator {
-
     fun calculate(
         date: LocalDateTime,
         latitude: Double,
@@ -30,22 +29,24 @@ object SunriseSunsetCalculator {
         twilight: Twilight,
         timeZone: TimeZone = TimeZoneContext.System.currentTimeZone()
     ): SunTime? {
-        val sunrise = calculateSunPosition(
-            date = date,
-            isSunrise = true,
-            latitude = latitude,
-            longitude = longitude,
-            twilight = twilight,
-            timeZone = timeZone
-        )
-        val sunset = calculateSunPosition(
-            date = date,
-            isSunrise = false,
-            latitude = latitude,
-            longitude = longitude,
-            twilight = twilight,
-            timeZone = timeZone
-        )
+        val sunrise =
+            calculateSunPosition(
+                date = date,
+                isSunrise = true,
+                latitude = latitude,
+                longitude = longitude,
+                twilight = twilight,
+                timeZone = timeZone
+            )
+        val sunset =
+            calculateSunPosition(
+                date = date,
+                isSunrise = false,
+                latitude = latitude,
+                longitude = longitude,
+                twilight = twilight,
+                timeZone = timeZone
+            )
 
         return when {
             sunrise == null || sunset == null -> null
@@ -100,11 +101,12 @@ object SunriseSunsetCalculator {
         // no transition
         if (cosH > 1 || cosH < -1) return null
 
-        val tempH = if (isSunrise) {
-            360 - acos(cosH).degrees
-        } else {
-            acos(cosH).degrees
-        }
+        val tempH =
+            if (isSunrise) {
+                360 - acos(cosH).degrees
+            } else {
+                acos(cosH).degrees
+            }
         val h = tempH / 15.0
 
         // local mean time of rising
@@ -143,23 +145,30 @@ object SunriseSunsetCalculator {
     /** Define what position on sky relative to the earth sun should reach */
     sealed interface Twilight {
         data object Official : Twilight
+
         data object Civil : Twilight
+
         data object Nautical : Twilight
+
         data object Astronomical : Twilight
-        data class Custom(val degree: Double) : Twilight
+
+        data class Custom(
+            val degree: Double
+        ) : Twilight
 
         /**
          * Angle, formed by sun position, viewer and a ray (emanating from an observer perpendicular to the zenith)
          * If sun under ray (relative to viewer) the [degrees] < 0
          */
         val degrees: Double
-            get() = when (this) {
-                is Official -> -0.833
-                is Civil -> -6.0
-                is Nautical -> -12.0
-                is Astronomical -> -15.0
-                is Custom -> degree
-            }
+            get() =
+                when (this) {
+                    is Official -> -0.833
+                    is Civil -> -6.0
+                    is Nautical -> -12.0
+                    is Astronomical -> -15.0
+                    is Custom -> degree
+                }
     }
 
     data class SunTime(

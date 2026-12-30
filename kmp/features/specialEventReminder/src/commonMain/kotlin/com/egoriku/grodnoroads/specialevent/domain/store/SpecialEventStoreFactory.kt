@@ -27,50 +27,54 @@ class SpecialEventStoreFactory(
     private val storeFactory: StoreFactory,
     private val dataStore: DataStore<Preferences>
 ) {
-
     private sealed interface Message {
-        data class EventTypeChanged(val eventType: EventType) : Message
+        data class EventTypeChanged(
+            val eventType: EventType
+        ) : Message
     }
 
-    fun create(): SpecialEventStore = object :
-        SpecialEventStore,
-        Store<Intent, State, Nothing> by storeFactory.create(
-            initialState = State(),
-            executorFactory = coroutineExecutorFactory(Dispatchers.Main) {
-                onAction<Unit> {
-                    launch {
-                        val eventType = SpecialEventDispatcher.calculateType()
-                        if (eventType != null && isEligibleToShow()) {
-                            dispatch(EventTypeChanged(eventType))
+    fun create(): SpecialEventStore =
+        object :
+            SpecialEventStore,
+            Store<Intent, State, Nothing> by storeFactory.create(
+                initialState = State(),
+                executorFactory =
+                    coroutineExecutorFactory(Dispatchers.Main) {
+                        onAction<Unit> {
+                            launch {
+                                val eventType = SpecialEventDispatcher.calculateType()
+                                if (eventType != null && isEligibleToShow()) {
+                                    dispatch(EventTypeChanged(eventType))
+                                }
+                            }
                         }
+                        onIntent<Intent.DismissToday> {
+                            launch {
+                                dataStore.edit {
+                                    updateSpecialEventDismissedDate(currentDateTime().date.toString())
+                                }
+                            }
+                        }
+                    },
+                bootstrapper = SimpleBootstrapper(Unit),
+                reducer = { message: Message ->
+                    when (message) {
+                        is EventTypeChanged -> copy(eventType = message.eventType)
                     }
                 }
-                onIntent<Intent.DismissToday> {
-                    launch {
-                        dataStore.edit {
-                            updateSpecialEventDismissedDate(currentDateTime().date.toString())
-                        }
-                    }
-                }
-            },
-            bootstrapper = SimpleBootstrapper(Unit),
-            reducer = { message: Message ->
-                when (message) {
-                    is EventTypeChanged -> copy(eventType = message.eventType)
-                }
-            }
-        ) {}
+            ) {}
 
     private suspend fun isEligibleToShow(): Boolean {
         val preferences = dataStore.data.first()
         val currentDateTime = currentDateTime()
         val city = preferences.defaultCity
-        val sunTime = SunriseSunsetCalculator.calculate(
-            date = currentDateTime,
-            latitude = city.latLng.latitude,
-            longitude = city.latLng.longitude,
-            twilight = Twilight.Official
-        )
+        val sunTime =
+            SunriseSunsetCalculator.calculate(
+                date = currentDateTime,
+                latitude = city.latLng.latitude,
+                longitude = city.latLng.longitude,
+                twilight = Twilight.Official
+            )
 
         return isEligibleToShow(
             currentDateTime = currentDateTime,

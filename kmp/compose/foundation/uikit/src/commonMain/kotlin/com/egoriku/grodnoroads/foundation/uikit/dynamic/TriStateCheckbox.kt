@@ -45,41 +45,43 @@ fun TriStateCheckbox(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun TriStateCheckboxPreview() = GrodnoRoadsM3ThemePreview {
-    Row(modifier = Modifier.padding(16.dp)) {
-        Column {
-            val (state, onStateChange) = rememberMutableState { true }
-            val (state2, onStateChange2) = rememberMutableState { false }
+private fun TriStateCheckboxPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Row(modifier = Modifier.padding(16.dp)) {
+            Column {
+                val (state, onStateChange) = rememberMutableState { true }
+                val (state2, onStateChange2) = rememberMutableState { false }
 
-            val parentState = remember(state, state2) {
-                if (state && state2) {
-                    ToggleableState.On
-                } else if (!state && !state2) {
-                    ToggleableState.Off
-                } else {
-                    ToggleableState.Indeterminate
+                val parentState =
+                    remember(state, state2) {
+                        if (state && state2) {
+                            ToggleableState.On
+                        } else if (!state && !state2) {
+                            ToggleableState.Off
+                        } else {
+                            ToggleableState.Indeterminate
+                        }
+                    }
+                val onParentClick = {
+                    val s = parentState != ToggleableState.On
+                    onStateChange(s)
+                    onStateChange2(s)
                 }
-            }
-            val onParentClick = {
-                val s = parentState != ToggleableState.On
-                onStateChange(s)
-                onStateChange2(s)
-            }
 
-            TriStateCheckbox(
-                state = parentState,
-                onClick = onParentClick
-            )
-            Checkbox(
-                modifier = Modifier.padding(start = 32.dp),
-                checked = state,
-                onCheckedChange = onStateChange
-            )
-            Checkbox(
-                modifier = Modifier.padding(start = 32.dp),
-                checked = state2,
-                onCheckedChange = onStateChange2
-            )
+                TriStateCheckbox(
+                    state = parentState,
+                    onClick = onParentClick
+                )
+                Checkbox(
+                    modifier = Modifier.padding(start = 32.dp),
+                    checked = state,
+                    onCheckedChange = onStateChange
+                )
+                Checkbox(
+                    modifier = Modifier.padding(start = 32.dp),
+                    checked = state2,
+                    onCheckedChange = onStateChange2
+                )
+            }
         }
     }
-}

@@ -6,6 +6,5 @@ import kotlinx.coroutines.flow.StateFlow
 
 @Stable
 interface FaqComponent {
-
     val state: StateFlow<FaqStore.State>
 }

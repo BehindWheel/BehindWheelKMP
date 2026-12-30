@@ -84,6 +84,7 @@ internal fun MobileCameraOptions(onReportParamsChange: (ReportParams) -> Unit) {
 
 @PreviewGrodnoRoads
 @Composable
-private fun MobileCameraOptionsPreview() = GrodnoRoadsM3ThemePreview {
-    MobileCameraOptions(onReportParamsChange = {})
-}
+private fun MobileCameraOptionsPreview() =
+    GrodnoRoadsM3ThemePreview {
+        MobileCameraOptions(onReportParamsChange = {})
+    }

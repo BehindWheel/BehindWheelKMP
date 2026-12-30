@@ -31,9 +31,10 @@ fun SocialNetworkSection(modifier: Modifier = Modifier) {
     val uriHandler = LocalUriHandler.current
 
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp),
         horizontalArrangement = Arrangement.SpaceEvenly
     ) {
         SocialNetwork(
@@ -71,6 +72,7 @@ fun SocialNetworkSection(modifier: Modifier = Modifier) {
 
 @PreviewGrodnoRoads
 @Composable
-private fun SocialNetworkSectionPreview() = GrodnoRoadsM3ThemePreview {
-    SocialNetworkSection()
-}
+private fun SocialNetworkSectionPreview() =
+    GrodnoRoadsM3ThemePreview {
+        SocialNetworkSection()
+    }

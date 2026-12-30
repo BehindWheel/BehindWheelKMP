@@ -201,10 +201,10 @@ Version catalog: `gradle/libs.versions.toml`
 ./gradlew app:android:assembleDebug
 ```
 
-**To apply linting/formatting (Spotless):**
+**To apply linting/formatting (Ktlint):**
 
 ```bash
-./gradlew spotlessApply
+./gradlew ktlintFormat
 ```
 
 **Typical workflow:**
@@ -215,7 +215,7 @@ Version catalog: `gradle/libs.versions.toml`
 ./gradlew app:android:assembleDebug
 
 # 3. Apply formatting
-./gradlew spotlessApply
+./gradlew ktlintFormat
 
 # 4. Run tests if needed
 ./gradlew test
@@ -249,7 +249,7 @@ Version catalog: `gradle/libs.versions.toml`
 
 ## Code Style & Formatting
 
-Enforced via Ktlint + Compose rules configured in root `build.gradle.kts`. Custom rules include:
+Enforced via Ktlint + Compose rules configured in root `.editorconfig`. Custom rules include:
 
 - Material 3 only (Material 2 disallowed)
 - Compose function naming
@@ -265,7 +265,7 @@ Xcode project: `app/ios/grodno-roads-ios.xcodeproj`
 - ❌ Don't create ViewModels (use Decompose Components + MVIKotlin Stores)
 - ❌ Don't use Hilt/Dagger annotations (use Koin `module {}`)
 - ❌ Don't reference Android SDK directly in commonMain (use expect/actual)
-- ❌ Don't use Material 2 (Material 3 only, enforced by Spotless rules)
+- ❌ Don't use Material 2 (Material 3 only, enforced by Ktlint rules)
 - ❌ Don't use `// region` / `// endregion` comments — extract functions instead
 
 ## Adding a New Feature
@@ -276,7 +276,7 @@ Xcode project: `app/ios/grodno-roads-ios.xcodeproj`
 4. Implement: `domain/component/`, `domain/store/`, `screen/`, `di/`
 5. Add Koin module to `root/di/KoinHelper.kt`
 6. Register in parent component's navigation (e.g., `MainFlowComponentImpl`)
-7. Run `./gradlew spotlessApply`
+7. Run `./gradlew ktlintFormat`
 
 ## Branch Naming
 

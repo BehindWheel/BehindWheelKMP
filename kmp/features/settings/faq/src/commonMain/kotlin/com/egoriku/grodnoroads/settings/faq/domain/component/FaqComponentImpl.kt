@@ -9,16 +9,13 @@ import kotlinx.coroutines.flow.StateFlow
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 
-fun buildFaqComponent(
-    componentContext: ComponentContext
-): FaqComponent = FaqComponentImpl(componentContext)
+fun buildFaqComponent(componentContext: ComponentContext): FaqComponent = FaqComponentImpl(componentContext)
 
 internal class FaqComponentImpl(
     componentContext: ComponentContext
 ) : FaqComponent,
     KoinComponent,
     ComponentContext by componentContext {
-
     private val faqStore: FaqStore = instanceKeeper.getStore(::get)
 
     @OptIn(ExperimentalCoroutinesApi::class)

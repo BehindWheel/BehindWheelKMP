@@ -25,10 +25,11 @@ fun BasicListItem(
     content: @Composable RowScope.() -> Unit = {}
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .then(touchModifier)
-            .padding(horizontal = 20.dp),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .then(touchModifier)
+                .padding(horizontal = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -40,9 +41,10 @@ fun BasicListItem(
             )
         }
         Text(
-            modifier = Modifier
-                .padding(vertical = 8.dp)
-                .weight(1f),
+            modifier =
+                Modifier
+                    .padding(vertical = 8.dp)
+                    .weight(1f),
             text = text,
             style = textStyle
         )

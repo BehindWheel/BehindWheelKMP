@@ -71,7 +71,6 @@ internal class GuidanceComponentImpl(
 ) : GuidanceComponent,
     ComponentContext by componentContext,
     KoinComponent {
-
     private val eventReportingComponent: EventReportingComponent =
         buildEventReportingComponent(childContext("event_reporting"))
 
@@ -96,18 +95,24 @@ internal class GuidanceComponentImpl(
 
     private val coroutineScope = coroutineScope(Dispatchers.Main)
 
-    private val backCallback = BackCallback {
-        when (mapConfigStore.state.currentAppMode) {
-            AppMode.Drive -> stopDriveMode()
-            AppMode.ChooseLocation -> cancelChooseLocationFlow()
-            else -> {}
+    private val backCallback =
+        BackCallback {
+            when (mapConfigStore.state.currentAppMode) {
+                AppMode.Drive -> {
+                    stopDriveMode()
+                }
+                AppMode.ChooseLocation -> {
+                    cancelChooseLocationFlow()
+                }
+                else -> {}
+            }
         }
-    }
 
     init {
         backHandler.register(backCallback)
 
-        mapConfigStore.states.map { it.currentAppMode }
+        mapConfigStore.states
+            .map { it.currentAppMode }
             .onEach { backCallback.isEnabled = it != AppMode.Default }
             .launchIn(coroutineScope)
 
@@ -123,8 +128,7 @@ internal class GuidanceComponentImpl(
                     ReportingTooOften -> notificationEvents.tryEmit(Notification.ReportingTooOften)
                     ReportingSuccess -> notificationEvents.tryEmit(Notification.RepostingSuccess)
                 }
-            }
-            .launchIn(coroutineScope)
+            }.launchIn(coroutineScope)
 
         combine(
             flow = alerts,
@@ -155,8 +159,7 @@ internal class GuidanceComponentImpl(
                         }
                     }
                 }
-            }
-            .launchIn(coroutineScope)
+            }.launchIn(coroutineScope)
 
         combine(
             flow = overSpeed,
@@ -176,8 +179,7 @@ internal class GuidanceComponentImpl(
                         }
                     }
                 }
-            }
-            .launchIn(coroutineScope)
+            }.launchIn(coroutineScope)
 
         alertInfo
             .distinctUntilChanged()
@@ -188,8 +190,7 @@ internal class GuidanceComponentImpl(
                         loudness = it.alertsVolumeLevel.loudness.value
                     )
                 )
-            }
-            .launchIn(coroutineScope)
+            }.launchIn(coroutineScope)
     }
 
     override val notificationEvents: MutableSharedFlow<Notification> =
@@ -211,28 +212,30 @@ internal class GuidanceComponentImpl(
         get() = mapConfigStore.states.map { it.longPressReportingInDriveMode }
 
     override val mapConfig: Flow<MapConfig>
-        get() = mapConfigStore.states.map {
-            MapConfig(
-                zoomLevel = it.zoomLevel,
-                trafficJanOnMap = it.mapInternalConfig.trafficJanOnMap,
-                mapType = it.mapInternalConfig.mapType,
-                keepScreenOn = it.mapInternalConfig.keepScreenOn,
-                alertRadius = it.alertRadius,
-                alertsEnabled = it.mapInternalConfig.alertsInfo.alertsEnabled,
-                isChooseInDriveMode = it.isChooseInDriveMode,
-                showMapDebugOverlay = it.mapInternalConfig.showMapDebugOverlay
-            )
-        }
+        get() =
+            mapConfigStore.states.map {
+                MapConfig(
+                    zoomLevel = it.zoomLevel,
+                    trafficJanOnMap = it.mapInternalConfig.trafficJanOnMap,
+                    mapType = it.mapInternalConfig.mapType,
+                    keepScreenOn = it.mapInternalConfig.keepScreenOn,
+                    alertRadius = it.alertRadius,
+                    alertsEnabled = it.mapInternalConfig.alertsInfo.alertsEnabled,
+                    isChooseInDriveMode = it.isChooseInDriveMode,
+                    showMapDebugOverlay = it.mapInternalConfig.showMapDebugOverlay
+                )
+            }
 
     override val mapEvents: Flow<MapEvents>
-        get() = combine(
-            flow = reports,
-            flow2 = stationary,
-            flow3 = mobile,
-            flow4 = mediumSpeed,
-            flow5 = mapInfo,
-            transform = filterMapEvents()
-        ).flowOn(Dispatchers.Default)
+        get() =
+            combine(
+                flow = reports,
+                flow2 = stationary,
+                flow3 = mobile,
+                flow4 = mediumSpeed,
+                flow5 = mapInfo,
+                transform = filterMapEvents()
+            ).flowOn(Dispatchers.Default)
 
     override val lastLocation: Flow<LastLocation>
         get() = locationStore.states.map { it.lastLocation }
@@ -241,29 +244,32 @@ internal class GuidanceComponentImpl(
         get() = locationStore.states.map { it.initialLocation }
 
     override val alerts: Flow<List<Alert>>
-        get() = combine(
-            flow = mapEvents,
-            flow2 = lastLocation,
-            flow3 = mapConfig,
-            flow4 = appMode,
-            transform = alertMessagesTransformation()
-        ).flowOn(Dispatchers.Default)
+        get() =
+            combine(
+                flow = mapEvents,
+                flow2 = lastLocation,
+                flow3 = mapConfig,
+                flow4 = appMode,
+                transform = alertMessagesTransformation()
+            ).flowOn(Dispatchers.Default)
 
     private val overSpeed: Flow<OverSpeedAlert>
-        get() = combine(
-            flow = alerts,
-            flow2 = lastLocation,
-            transform = overSpeedTransformation()
-        ).flowOn(Dispatchers.Default)
+        get() =
+            combine(
+                flow = alerts,
+                flow2 = lastLocation,
+                transform = overSpeedTransformation()
+            ).flowOn(Dispatchers.Default)
 
     override val speedLimit: Flow<Int>
-        get() = overSpeed.map {
-            when (it) {
-                OverSpeedAlert.None -> -1
-                is OverSpeedAlert.Regular -> it.speedLimit
-                is OverSpeedAlert.Double -> it.speedLimit
+        get() =
+            overSpeed.map {
+                when (it) {
+                    OverSpeedAlert.None -> -1
+                    is OverSpeedAlert.Regular -> it.speedLimit
+                    is OverSpeedAlert.Double -> it.speedLimit
+                }
             }
-        }
 
     override fun startDriveMode() {
         locationStore.accept(LocationStore.Intent.StartLocationUpdates)
@@ -332,11 +338,12 @@ internal class GuidanceComponentImpl(
 
     override fun confirmReport(reports: MapEvent.Reports) {
         eventReportingComponent.report(
-            params = ReportParams.EventReport(
-                mapEventType = reports.mapEventType,
-                shortMessage = reports.shortMessage,
-                message = "${reports.shortMessage} - актуально"
-            ),
+            params =
+                ReportParams.EventReport(
+                    mapEventType = reports.mapEventType,
+                    shortMessage = reports.shortMessage,
+                    message = "${reports.shortMessage} - актуально"
+                ),
             latLng = reports.position
         )
     }
@@ -347,7 +354,8 @@ internal class GuidanceComponentImpl(
 
     override fun closeDialog() = dialogStore.accept(DialogStore.Intent.CloseDialog)
 
-    private fun bindLocationLabel(label: Label) = when (label) {
-        is Label.NewLocation -> mapConfigStore.accept(CheckLocation(label.latLng, label.speed))
-    }
+    private fun bindLocationLabel(label: Label) =
+        when (label) {
+            is Label.NewLocation -> mapConfigStore.accept(CheckLocation(label.latLng, label.speed))
+        }
 }

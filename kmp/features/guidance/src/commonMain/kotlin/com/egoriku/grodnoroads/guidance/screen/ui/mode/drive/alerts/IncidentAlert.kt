@@ -44,27 +44,30 @@ fun IncidentAlert(
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(16.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
                 textAlign = TextAlign.Center,
-                text = buildString {
-                    append(emoji)
-                    append(" ")
-                    append(title)
-                },
+                text =
+                    buildString {
+                        append(emoji)
+                        append(" ")
+                        append(title)
+                    },
                 style = MaterialTheme.typography.bodyLarge
             )
             Text(
-                text = pluralStringResource(
-                    Res.plurals.camera_alerts_plurals_distance,
-                    distance,
-                    distance
-                ),
+                text =
+                    pluralStringResource(
+                        Res.plurals.camera_alerts_plurals_distance,
+                        distance,
+                        distance
+                    ),
                 style = MaterialTheme.typography.bodyLarge
             )
         }
@@ -78,34 +81,37 @@ fun IncidentAlert(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewIncidentAlertPreview() = GrodnoRoadsM3ThemePreview {
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        IncidentAlert(
-            emoji = RoadIncident.emoji,
-            title = stringResource(Res.string.alerts_incident),
-            distance = 200,
-            messages = listOf(
-                MessageItem(
-                    message = "(15:30) Старый мост ДТП в правой полосе по направлению от кольца в центр",
-                    messageSource = App
-                ),
-                MessageItem(
-                    message = "(15:45) Новый мост в левой полосе по направлению",
-                    messageSource = Viber
-                ),
-                MessageItem(message = "(15:50) Новый мост", messageSource = Telegram)
+private fun PreviewIncidentAlertPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            IncidentAlert(
+                emoji = RoadIncident.emoji,
+                title = stringResource(Res.string.alerts_incident),
+                distance = 200,
+                messages =
+                    listOf(
+                        MessageItem(
+                            message = "(15:30) Старый мост ДТП в правой полосе по направлению от кольца в центр",
+                            messageSource = App
+                        ),
+                        MessageItem(
+                            message = "(15:45) Новый мост в левой полосе по направлению",
+                            messageSource = Viber
+                        ),
+                        MessageItem(message = "(15:50) Новый мост", messageSource = Telegram)
+                    )
             )
-        )
-        IncidentAlert(
-            emoji = TrafficPolice.emoji,
-            title = stringResource(Res.string.alerts_traffic_police),
-            distance = 350,
-            messages = listOf(
-                MessageItem(
-                    message = "(15:30) Славинского беларуснефть на скорость",
-                    messageSource = App
-                )
+            IncidentAlert(
+                emoji = TrafficPolice.emoji,
+                title = stringResource(Res.string.alerts_traffic_police),
+                distance = 350,
+                messages =
+                    listOf(
+                        MessageItem(
+                            message = "(15:30) Славинского беларуснефть на скорость",
+                            messageSource = App
+                        )
+                    )
             )
-        )
+        }
     }
-}

@@ -9,17 +9,19 @@ import androidx.compose.ui.Modifier
 
 @Composable
 fun Modifier.unboundClickable(onClick: () -> Unit): Modifier {
-    return this then Modifier.clickable(
-        interactionSource = remember { MutableInteractionSource() },
-        indication = ripple(bounded = false),
-        onClick = onClick
-    )
+    return this then
+        Modifier.clickable(
+            interactionSource = remember { MutableInteractionSource() },
+            indication = ripple(bounded = false),
+            onClick = onClick
+        )
 }
 
 inline fun Modifier.thenIf(
     condition: Boolean,
     modifier: Modifier.() -> Modifier
-): Modifier = when {
-    condition -> then(modifier(Modifier))
-    else -> this
-}
+): Modifier =
+    when {
+        condition -> then(modifier(Modifier))
+        else -> this
+    }

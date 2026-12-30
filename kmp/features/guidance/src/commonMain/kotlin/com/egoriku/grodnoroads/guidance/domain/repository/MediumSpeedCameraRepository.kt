@@ -5,6 +5,5 @@ import com.egoriku.grodnoroads.guidance.domain.model.MapEvent.Camera.MediumSpeed
 import kotlinx.coroutines.flow.Flow
 
 interface MediumSpeedCameraRepository {
-
     fun loadAsFlow(): Flow<ResultOf<List<MediumSpeedCamera>>>
 }

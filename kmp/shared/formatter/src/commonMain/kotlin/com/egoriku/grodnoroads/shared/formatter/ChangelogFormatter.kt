@@ -11,20 +11,21 @@ import kotlinx.datetime.format.char
 import kotlinx.datetime.toLocalDateTime
 
 object ChangelogFormatter {
-
     private val defaultTimeZone = TimeZoneContext.System.get("Europe/Minsk")
-    private val dayMonthYearFormatter = LocalDateTime.Format {
-        day(padding = Padding.NONE)
-        char(' ')
-        monthName(MonthNames.ENGLISH_FULL)
-        char(',')
-        char(' ')
-        year()
-    }
+    private val dayMonthYearFormatter =
+        LocalDateTime.Format {
+            day(padding = Padding.NONE)
+            char(' ')
+            monthName(MonthNames.ENGLISH_FULL)
+            char(',')
+            char(' ')
+            year()
+        }
 
     @OptIn(ExperimentalTime::class)
     fun format(timestamp: Long): String {
-        return Instant.fromEpochMilliseconds(timestamp)
+        return Instant
+            .fromEpochMilliseconds(timestamp)
             .toLocalDateTime(defaultTimeZone)
             .format(dayMonthYearFormatter)
     }

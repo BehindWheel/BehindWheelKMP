@@ -15,12 +15,13 @@ object PolyUtil {
         point: LatLng,
         polygon: List<LatLng>,
         geodesic: Boolean
-    ): Boolean = containsLocation(
-        point.latitude,
-        point.longitude,
-        polygon,
-        geodesic
-    )
+    ): Boolean =
+        containsLocation(
+            point.latitude,
+            point.longitude,
+            polygon,
+            geodesic
+        )
 
     private fun containsLocation(
         latitude: Double,
@@ -101,11 +102,21 @@ object PolyUtil {
         }
     }
 
-    private fun tanLatGC(lat1: Double, lat2: Double, lng2: Double, lng3: Double): Double {
+    private fun tanLatGC(
+        lat1: Double,
+        lat2: Double,
+        lng2: Double,
+        lng3: Double
+    ): Double {
         return (tan(lat1) * sin(lng2 - lng3) + tan(lat2) * sin(lng3)) / sin(lng2)
     }
 
-    private fun mercatorLatRhumb(lat1: Double, lat2: Double, lng2: Double, lng3: Double): Double {
+    private fun mercatorLatRhumb(
+        lat1: Double,
+        lat2: Double,
+        lng2: Double,
+        lng3: Double
+    ): Double {
         return (mercator(lat1) * (lng2 - lng3) + mercator(lat2) * lng3) / lng2
     }
 }

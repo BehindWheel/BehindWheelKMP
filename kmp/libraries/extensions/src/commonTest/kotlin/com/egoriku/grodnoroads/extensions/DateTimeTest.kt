@@ -11,7 +11,6 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 
 class DateTimeTest {
-
     @BeforeTest
     fun init() {
         DateTime.defaultTimeZone = TimeZone.UTC
@@ -29,14 +28,15 @@ class DateTimeTest {
             actual = DateTime.formatToTime((17.hours + 9.minutes).inWholeMilliseconds)
         )
 
-        val date = LocalDateTime(
-            year = 2024,
-            month = 1,
-            day = 17,
-            hour = 17,
-            minute = 9,
-            second = 12
-        ).toInstant(TimeZone.UTC).toEpochMilliseconds()
+        val date =
+            LocalDateTime(
+                year = 2024,
+                month = 1,
+                day = 17,
+                hour = 17,
+                minute = 9,
+                second = 12
+            ).toInstant(TimeZone.UTC).toEpochMilliseconds()
         assertEquals(
             expected = "17:09",
             actual = DateTime.formatToTime(date)

@@ -38,7 +38,8 @@ private class IOSPressNodeFactory(
     private val alpha: Float,
     private val animationSpec: AnimationSpec<Float>
 ) : IndicationNodeFactory {
-    override fun create(interactionSource: InteractionSource): DelegatableNode = IOSPressIndicationNode(interactionSource, scale, alpha, animationSpec)
+    override fun create(interactionSource: InteractionSource): DelegatableNode =
+        IOSPressIndicationNode(interactionSource, scale, alpha, animationSpec)
 
     override fun equals(other: Any?): Boolean {
         if (this === other) return true

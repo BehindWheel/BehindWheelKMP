@@ -22,9 +22,10 @@ fun VersionSection(
     modifier: Modifier = Modifier
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center
     ) {
@@ -37,6 +38,7 @@ fun VersionSection(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewVersionSectionPreview() = GrodnoRoadsM3ThemePreview {
-    VersionSection("1.0.0")
-}
+private fun PreviewVersionSectionPreview() =
+    GrodnoRoadsM3ThemePreview {
+        VersionSection("1.0.0")
+    }

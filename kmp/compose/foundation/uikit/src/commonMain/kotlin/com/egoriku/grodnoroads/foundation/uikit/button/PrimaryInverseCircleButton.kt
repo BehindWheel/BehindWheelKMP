@@ -35,24 +35,27 @@ fun PrimaryInverseCircleButton(
     modifier: Modifier = Modifier,
     content: @Composable RowScope.() -> Unit
 ) {
-    val minSize = when (size) {
-        Size.Small -> 48.dp
-        Size.Large -> 56.dp
-    }
+    val minSize =
+        when (size) {
+            Size.Small -> 48.dp
+            Size.Large -> 56.dp
+        }
     val contentColor = MaterialTheme.colorScheme.primary
-    val shadowColor = when {
-        MaterialTheme.colorScheme.isLight -> MaterialTheme.colorScheme.outline
-        else -> Color.Black
-    }
+    val shadowColor =
+        when {
+            MaterialTheme.colorScheme.isLight -> MaterialTheme.colorScheme.outline
+            else -> Color.Black
+        }
     Surface(
-        modifier = modifier
-            .semantics { role = Role.Button }
-            .shadow(
-                elevation = 6.dp,
-                shape = CircleShape,
-                ambientColor = shadowColor,
-                spotColor = shadowColor
-            ),
+        modifier =
+            modifier
+                .semantics { role = Role.Button }
+                .shadow(
+                    elevation = 6.dp,
+                    shape = CircleShape,
+                    ambientColor = shadowColor,
+                    spotColor = shadowColor
+                ),
         onClick = onClick,
         color = MaterialTheme.colorScheme.inversePrimary,
         contentColor = contentColor,
@@ -74,19 +77,20 @@ fun PrimaryInverseCircleButton(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun PrimaryInverseCircleButtonPreview() = GrodnoRoadsM3ThemePreview {
-    Column(modifier = Modifier.padding(16.dp)) {
-        PrimaryInverseCircleButton(onClick = {}, size = Size.Large) {
-            Icon(
-                imageVector = GrodnoRoads.Outlined.ArrowRight,
-                contentDescription = null
-            )
-        }
-        PrimaryInverseCircleButton(onClick = {}, size = Size.Small) {
-            Icon(
-                imageVector = GrodnoRoads.Outlined.ArrowRight,
-                contentDescription = null
-            )
+private fun PrimaryInverseCircleButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column(modifier = Modifier.padding(16.dp)) {
+            PrimaryInverseCircleButton(onClick = {}, size = Size.Large) {
+                Icon(
+                    imageVector = GrodnoRoads.Outlined.ArrowRight,
+                    contentDescription = null
+                )
+            }
+            PrimaryInverseCircleButton(onClick = {}, size = Size.Small) {
+                Icon(
+                    imageVector = GrodnoRoads.Outlined.ArrowRight,
+                    contentDescription = null
+                )
+            }
         }
     }
-}

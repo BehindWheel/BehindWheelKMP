@@ -39,14 +39,15 @@ fun rememberIconMarker(
     }
 
     DisposableEffect(position, title) {
-        marker = mapUpdater.addMarker(
-            MarkerOptions(
-                position = position,
-                icon = updatedIcon(),
-                zIndex = zIndex,
-                title = title
+        marker =
+            mapUpdater.addMarker(
+                MarkerOptions(
+                    position = position,
+                    icon = updatedIcon(),
+                    zIndex = zIndex,
+                    title = title
+                )
             )
-        )
 
         onDispose {
             marker?.remove()

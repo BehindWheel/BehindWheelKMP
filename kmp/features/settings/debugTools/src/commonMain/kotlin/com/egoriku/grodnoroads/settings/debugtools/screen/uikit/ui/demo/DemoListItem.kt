@@ -42,11 +42,12 @@ internal fun DemoListItem(modifier: Modifier = Modifier) {
             text = "За рулем | Гродно",
             state = triState,
             onToggle = {
-                triState = when (triState) {
-                    ToggleableState.Indeterminate -> ToggleableState.Off
-                    ToggleableState.Off -> ToggleableState.On
-                    ToggleableState.On -> ToggleableState.Indeterminate
-                }
+                triState =
+                    when (triState) {
+                        ToggleableState.Indeterminate -> ToggleableState.Off
+                        ToggleableState.Off -> ToggleableState.On
+                        ToggleableState.On -> ToggleableState.Indeterminate
+                    }
             }
         )
         var state by rememberMutableState { true }
@@ -98,6 +99,7 @@ internal fun DemoListItem(modifier: Modifier = Modifier) {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DemoListItemPreview() = GrodnoRoadsM3ThemePreview {
-    DemoListItem()
-}
+private fun DemoListItemPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DemoListItem()
+    }

@@ -46,13 +46,14 @@ internal fun DataStoreEdit(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun PreviewDataStoreEditPreview() = GrodnoRoadsM3ThemePreview {
-    var showMapDebugOverlay by rememberMutableState { false }
+private fun PreviewDataStoreEditPreview() =
+    GrodnoRoadsM3ThemePreview {
+        var showMapDebugOverlay by rememberMutableState { false }
 
-    DataStoreEdit(
-        showMapDebugOverlay = showMapDebugOverlay,
-        onShowMapDebugOverlayChange = { showMapDebugOverlay = it },
-        resetOnboarding = {},
-        resetReportingLimit = {}
-    )
-}
+        DataStoreEdit(
+            showMapDebugOverlay = showMapDebugOverlay,
+            onShowMapDebugOverlayChange = { showMapDebugOverlay = it },
+            resetOnboarding = {},
+            resetReportingLimit = {}
+        )
+    }

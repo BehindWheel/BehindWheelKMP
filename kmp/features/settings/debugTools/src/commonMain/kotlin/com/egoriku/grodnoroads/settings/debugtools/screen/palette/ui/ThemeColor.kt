@@ -32,31 +32,35 @@ internal fun ThemeColor(
     onClick: (String) -> Unit
 ) {
     val colorHex by rememberMutableState(currentColor) {
-        currentColor.copy(alpha = 0f).toArgb()
+        currentColor
+            .copy(alpha = 0f)
+            .toArgb()
             .toHexString(
-                format = HexFormat {
-                    number.prefix = "#"
-                    number.removeLeadingZeros = true
-                    upperCase = true
-                }
+                format =
+                    HexFormat {
+                        number.prefix = "#"
+                        number.removeLeadingZeros = true
+                        upperCase = true
+                    }
             )
     }
     Column(
-        modifier = modifier
-            .clickable(onClick = { onClick(colorHex) })
-            .padding(8.dp),
+        modifier =
+            modifier
+                .clickable(onClick = { onClick(colorHex) })
+                .padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Box(
-            modifier = Modifier
-                .size(40.dp)
-                .background(color = currentColor, shape = RoundedCornerShape(8.dp))
-                .border(
-                    width = 1.dp,
-                    color = LocalContentColor.current.copy(alpha = 0.3f),
-                    shape = RoundedCornerShape(8.dp)
-                )
-                .clip(shape = RoundedCornerShape(8.dp))
+            modifier =
+                Modifier
+                    .size(40.dp)
+                    .background(color = currentColor, shape = RoundedCornerShape(8.dp))
+                    .border(
+                        width = 1.dp,
+                        color = LocalContentColor.current.copy(alpha = 0.3f),
+                        shape = RoundedCornerShape(8.dp)
+                    ).clip(shape = RoundedCornerShape(8.dp))
         )
         Text(
             style = MaterialTheme.typography.titleSmall,
@@ -71,10 +75,11 @@ internal fun ThemeColor(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun ThemeColorPreview() = GrodnoRoadsM3ThemePreview {
-    ThemeColor(
-        colorName = "onSecondaryContainer",
-        currentColor = MaterialTheme.colorScheme.onPrimary,
-        onClick = {}
-    )
-}
+private fun ThemeColorPreview() =
+    GrodnoRoadsM3ThemePreview {
+        ThemeColor(
+            colorName = "onSecondaryContainer",
+            currentColor = MaterialTheme.colorScheme.onPrimary,
+            onClick = {}
+        )
+    }

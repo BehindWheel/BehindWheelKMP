@@ -4,9 +4,11 @@ import com.egoriku.grodnoroads.maps.compose.updater.MapUpdater
 
 internal interface MapStateUpdater {
     fun attach()
+
     fun detach()
 
     fun setMaxZoomPreference(value: Float)
+
     fun setMinZoomPreference(value: Float)
 }
 

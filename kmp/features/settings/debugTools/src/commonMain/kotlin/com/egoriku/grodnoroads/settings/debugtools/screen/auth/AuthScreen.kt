@@ -58,10 +58,11 @@ fun AuthScreen(
         }
     ) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(it)
-                .padding(16.dp)
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(it)
+                    .padding(16.dp)
         ) {
             AuthCard(
                 isSignedIn = isSignedIn,
@@ -81,12 +82,13 @@ fun AuthScreen(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun AuthScreenPreview() = GrodnoRoadsM3ThemePreview {
-    AuthScreen(
-        authComponent = AuthComponentPreview(),
-        onBack = {}
-    )
-}
+private fun AuthScreenPreview() =
+    GrodnoRoadsM3ThemePreview {
+        AuthScreen(
+            authComponent = AuthComponentPreview(),
+            onBack = {}
+        )
+    }
 
 @Composable
 private fun AuthCard(
@@ -96,29 +98,33 @@ private fun AuthCard(
 ) {
     Card {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = when {
-                    isSignedIn -> "Signed in"
-                    else -> "Signed out"
-                }
+                text =
+                    when {
+                        isSignedIn -> "Signed in"
+                        else -> "Signed out"
+                    }
             )
             TextButton(
-                onClick = when {
-                    isSignedIn -> onSignOut
-                    else -> onSignIn
-                }
+                onClick =
+                    when {
+                        isSignedIn -> onSignOut
+                        else -> onSignIn
+                    }
             ) {
                 Text(
-                    text = when {
-                        isSignedIn -> "Sign out"
-                        else -> "Sign in"
-                    }
+                    text =
+                        when {
+                            isSignedIn -> "Sign out"
+                            else -> "Sign in"
+                        }
                 )
             }
         }
@@ -162,9 +168,10 @@ private fun LoginDialog(
                 if (isLoading) {
                     Spacer(8.dp)
                     CircularProgressIndicator(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .wrapContentWidth(Alignment.CenterHorizontally)
+                        modifier =
+                            Modifier
+                                .fillMaxWidth()
+                                .wrapContentWidth(Alignment.CenterHorizontally)
                     )
                 }
             }
@@ -177,7 +184,9 @@ private fun LoginDialog(
                     errorMessage = null
                     coroutineScope.launch {
                         when (val result = onSignIn(email, passwordState.text.toString())) {
-                            is ResultOf.Success -> onDismiss()
+                            is ResultOf.Success -> {
+                                onDismiss()
+                            }
                             is ResultOf.Failure -> {
                                 isLoading = false
                                 errorMessage = result.throwable.message ?: "Sign in failed"

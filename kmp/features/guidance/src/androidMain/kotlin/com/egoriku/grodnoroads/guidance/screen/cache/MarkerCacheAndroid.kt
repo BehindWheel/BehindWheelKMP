@@ -28,36 +28,41 @@ import com.egoriku.grodnoroads.maps.compose.extension.MarkerImage
 import com.google.android.gms.maps.model.BitmapDescriptor
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
 
-class MarkerCacheAndroid(private val context: Context) : MarkerCache {
-
+class MarkerCacheAndroid(
+    private val context: Context
+) : MarkerCache {
     private val maxSize = (Runtime.getRuntime().maxMemory() / 1024 / 8).toInt()
     private val lruCache = LruCache<String, BitmapDescriptor>(maxSize)
 
     override fun getOrPut(availableMarkers: AvailableMarkers): MarkerImage {
         return when (val cachedBitmap = lruCache.get(availableMarkers.name)) {
             null -> {
-                val id = when (availableMarkers) {
-                    Stationary -> R.drawable.nt_ic_marker_stationary_camera
-                    StationarySmall -> R.drawable.nt_ic_marker_stationary_camera_small
-                    NavigationArrow -> R.drawable.nt_ic_navigation_arrow
-                    MediumSpeed -> R.drawable.nt_ic_marker_medium_speed_camera
-                    MediumSpeedSmall -> R.drawable.nt_ic_marker_medium_speed_camera_small
-                    Mobile -> R.drawable.nt_ic_marker_mobile_camera
-                    MobileSmall -> R.drawable.nt_ic_marker_mobile_camera_small
-                    Police -> R.drawable.nt_ic_marker_police
-                    RoadIncident -> R.drawable.nt_ic_marker_road_incident
-                    CarCrash -> R.drawable.nt_ic_marker_car_crash
-                    TrafficJam -> R.drawable.nt_ic_marker_traffic_jam
-                    WildAnimals -> R.drawable.nt_ic_marker_wild_animals
-                }
+                val id =
+                    when (availableMarkers) {
+                        Stationary -> R.drawable.nt_ic_marker_stationary_camera
+                        StationarySmall -> R.drawable.nt_ic_marker_stationary_camera_small
+                        NavigationArrow -> R.drawable.nt_ic_navigation_arrow
+                        MediumSpeed -> R.drawable.nt_ic_marker_medium_speed_camera
+                        MediumSpeedSmall -> R.drawable.nt_ic_marker_medium_speed_camera_small
+                        Mobile -> R.drawable.nt_ic_marker_mobile_camera
+                        MobileSmall -> R.drawable.nt_ic_marker_mobile_camera_small
+                        Police -> R.drawable.nt_ic_marker_police
+                        RoadIncident -> R.drawable.nt_ic_marker_road_incident
+                        CarCrash -> R.drawable.nt_ic_marker_car_crash
+                        TrafficJam -> R.drawable.nt_ic_marker_traffic_jam
+                        WildAnimals -> R.drawable.nt_ic_marker_wild_animals
+                    }
 
                 val imageBitmap = context.drawableCompat(id).toBitmap()
-                BitmapDescriptorFactory.fromBitmap(imageBitmap)
+                BitmapDescriptorFactory
+                    .fromBitmap(imageBitmap)
                     .also { bitmapDescriptor ->
                         lruCache.put(availableMarkers.name, bitmapDescriptor)
                     }
             }
-            else -> cachedBitmap
+            else -> {
+                cachedBitmap
+            }
         }
     }
 
@@ -67,12 +72,15 @@ class MarkerCacheAndroid(private val context: Context) : MarkerCache {
         return when (val cachedBitmap = lruCache.get(key)) {
             null -> {
                 val bitmap = availableMarkers.circleColor.toArgb().toCircleBitmap(context)
-                BitmapDescriptorFactory.fromBitmap(bitmap)
+                BitmapDescriptorFactory
+                    .fromBitmap(bitmap)
                     .also { bitmapDescriptor ->
                         lruCache.put(key, bitmapDescriptor)
                     }
             }
-            else -> cachedBitmap
+            else -> {
+                cachedBitmap
+            }
         }
     }
 }
@@ -91,15 +99,17 @@ private fun Int.toCircleBitmap(context: Context): Bitmap {
     val canvas = Canvas(bitmap)
     val radius = diameter / 2f
 
-    val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = this@toCircleBitmap
-        style = Paint.Style.FILL
-    }
-    val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = AndroidColor.WHITE
-        style = Paint.Style.STROKE
-        this.strokeWidth = strokeWidth
-    }
+    val fillPaint =
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = this@toCircleBitmap
+            style = Paint.Style.FILL
+        }
+    val strokePaint =
+        Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            color = AndroidColor.WHITE
+            style = Paint.Style.STROKE
+            this.strokeWidth = strokeWidth
+        }
 
     canvas.drawCircle(radius, radius, radius - strokeWidth / 2, fillPaint)
     canvas.drawCircle(radius, radius, radius - strokeWidth / 2, strokePaint)

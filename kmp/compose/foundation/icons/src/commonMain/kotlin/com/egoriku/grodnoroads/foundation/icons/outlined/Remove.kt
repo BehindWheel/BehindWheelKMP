@@ -12,22 +12,24 @@ val GrodnoRoads.Outlined.Remove: ImageVector
         if (_Remove != null) {
             return _Remove!!
         }
-        _Remove = ImageVector.Builder(
-            name = "Outlined.Remove",
-            defaultWidth = 24.dp,
-            defaultHeight = 24.dp,
-            viewportWidth = 24f,
-            viewportHeight = 24f
-        ).apply {
-            path(fill = SolidColor(Color.Black)) {
-                moveTo(19f, 13f)
-                lineTo(5f, 13f)
-                lineTo(5f, 11f)
-                lineTo(19f, 11f)
-                lineTo(19f, 13f)
-                close()
-            }
-        }.build()
+        _Remove =
+            ImageVector
+                .Builder(
+                    name = "Outlined.Remove",
+                    defaultWidth = 24.dp,
+                    defaultHeight = 24.dp,
+                    viewportWidth = 24f,
+                    viewportHeight = 24f
+                ).apply {
+                    path(fill = SolidColor(Color.Black)) {
+                        moveTo(19f, 13f)
+                        lineTo(5f, 13f)
+                        lineTo(5f, 11f)
+                        lineTo(19f, 11f)
+                        lineTo(19f, 13f)
+                        close()
+                    }
+                }.build()
 
         return _Remove!!
     }

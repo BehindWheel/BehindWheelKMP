@@ -71,9 +71,10 @@ fun DefaultOverlay(
     onOpenQuickSettings: () -> Unit
 ) {
     Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(top = 8.dp, start = 16.dp, end = 16.dp)
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(top = 8.dp, start = 16.dp, end = 16.dp)
     ) {
         if (isDriveMode) {
             when {
@@ -97,10 +98,11 @@ fun DefaultOverlay(
         }
         FadeInOutAnimatedVisibility(
             visible = isOverlayVisible,
-            modifier = Modifier
-                .padding(top = 8.dp)
-                .padding(contentPadding)
-                .align(Alignment.TopEnd)
+            modifier =
+                Modifier
+                    .padding(top = 8.dp)
+                    .padding(contentPadding)
+                    .align(Alignment.TopEnd)
         ) {
             PrimaryInverseCircleButton(
                 onClick = onOpenQuickSettings,
@@ -142,18 +144,20 @@ private fun TabletOverlay(
     alerts: List<Alert>
 ) {
     Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(contentPadding)
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .padding(contentPadding)
     ) {
         SpeedRow(
             currentSpeed = currentSpeed,
             speedLimit = speedLimit
         )
         Alerts(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .widthIn(max = 500.dp),
+            modifier =
+                Modifier
+                    .align(Alignment.TopCenter)
+                    .widthIn(max = 500.dp),
             alerts = alerts
         )
     }
@@ -201,11 +205,12 @@ private fun CarSpeed(
 
 @Composable
 private fun SpeedLimit(limit: Int) {
-    val circles = listOf(
-        remember { Animatable(initialValue = 0.4f) },
-        remember { Animatable(initialValue = 0.4f) },
-        remember { Animatable(initialValue = 0.4f) }
-    )
+    val circles =
+        listOf(
+            remember { Animatable(initialValue = 0.4f) },
+            remember { Animatable(initialValue = 0.4f) },
+            remember { Animatable(initialValue = 0.4f) }
+        )
 
     val animationDelay = 1500
 
@@ -215,13 +220,15 @@ private fun SpeedLimit(limit: Int) {
 
             animatable.animateTo(
                 targetValue = 0.8f,
-                animationSpec = infiniteRepeatable(
-                    animation = tween(
-                        durationMillis = animationDelay,
-                        easing = LinearEasing
-                    ),
-                    repeatMode = RepeatMode.Restart
-                )
+                animationSpec =
+                    infiniteRepeatable(
+                        animation =
+                            tween(
+                                durationMillis = animationDelay,
+                                easing = LinearEasing
+                            ),
+                        repeatMode = RepeatMode.Restart
+                    )
             )
         }
     }
@@ -237,11 +244,12 @@ private fun SpeedLimit(limit: Int) {
             }
         }
         Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .clip(CircleShape)
-                .background(Color.White)
-                .border(width = 3.dp, color = Color.Red, shape = CircleShape)
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .clip(CircleShape)
+                    .background(Color.White)
+                    .border(width = 3.dp, color = Color.Red, shape = CircleShape)
         ) {
             Text(
                 modifier = Modifier.align(Alignment.Center),
@@ -256,62 +264,67 @@ private fun SpeedLimit(limit: Int) {
 @Preview(widthDp = 1000, heightDp = 400)
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DefaultOverlayPreview() = GrodnoRoadsM3ThemePreview {
-    var limit by rememberMutableState { -1 }
-    var driveMode by rememberMutableState { true }
+private fun DefaultOverlayPreview() =
+    GrodnoRoadsM3ThemePreview {
+        var limit by rememberMutableState { -1 }
+        var driveMode by rememberMutableState { true }
 
-    Column {
-        DefaultOverlay(
-            modifier = Modifier.weight(1f),
-            contentPadding = PaddingValues(),
-            isOverlayVisible = true,
-            isDriveMode = driveMode,
-            currentSpeed = 120,
-            speedLimit = limit,
-            alerts = listOf(
-                IncidentAlert(
-                    id = Uuid.random(),
-                    mapEventType = MapEventType.TrafficPolice,
-                    distance = 1,
-                    messages = listOf(
-                        MessageItem(
-                            message = "Славинского Беларуснефть на скорость",
-                            messageSource = Viber
+        Column {
+            DefaultOverlay(
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(),
+                isOverlayVisible = true,
+                isDriveMode = driveMode,
+                currentSpeed = 120,
+                speedLimit = limit,
+                alerts =
+                    listOf(
+                        IncidentAlert(
+                            id = Uuid.random(),
+                            mapEventType = MapEventType.TrafficPolice,
+                            distance = 1,
+                            messages =
+                                listOf(
+                                    MessageItem(
+                                        message = "Славинского Беларуснефть на скорость",
+                                        messageSource = Viber
+                                    )
+                                )
+                        ),
+                        IncidentAlert(
+                            id = Uuid.random(),
+                            mapEventType = MapEventType.CarCrash,
+                            distance = 120,
+                            messages =
+                                listOf(
+                                    MessageItem(
+                                        message = "Славинского ДТП",
+                                        messageSource = Viber
+                                    )
+                                )
                         )
-                    )
-                ),
-                IncidentAlert(
-                    id = Uuid.random(),
-                    mapEventType = MapEventType.CarCrash,
-                    distance = 120,
-                    messages = listOf(
-                        MessageItem(
-                            message = "Славинского ДТП",
-                            messageSource = Viber
-                        )
-                    )
-                )
-            ),
-            onOpenQuickSettings = {}
-        )
-        HorizontalDivider()
-        Spacer(8.dp)
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.CenterHorizontally),
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
-        ) {
-            Button(onClick = { limit = 50 }) {
-                Text(text = "Speed limit")
+                    ),
+                onOpenQuickSettings = {}
+            )
+            HorizontalDivider()
+            Spacer(8.dp)
+            Row(
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .align(Alignment.CenterHorizontally),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
+            ) {
+                Button(onClick = { limit = 50 }) {
+                    Text(text = "Speed limit")
+                }
+                Button(onClick = { limit = -1 }) {
+                    Text(text = "Reset")
+                }
+                Button(onClick = { driveMode = !driveMode }) {
+                    Text(text = "Toggle Mode")
+                }
             }
-            Button(onClick = { limit = -1 }) {
-                Text(text = "Reset")
-            }
-            Button(onClick = { driveMode = !driveMode }) {
-                Text(text = "Toggle Mode")
-            }
+            Spacer(8.dp)
         }
-        Spacer(8.dp)
     }
-}

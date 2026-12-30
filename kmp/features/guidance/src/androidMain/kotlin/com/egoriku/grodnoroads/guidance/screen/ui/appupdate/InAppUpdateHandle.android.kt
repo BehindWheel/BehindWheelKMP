@@ -38,26 +38,27 @@ actual fun InAppUpdateHandle(onDownload: (complete: () -> Unit) -> Unit) {
     // Flag to prevent duplicate update flow launches
     var isUpdateInProgress by rememberSaveable { mutableStateOf(false) }
 
-    val updateLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.StartIntentSenderForResult(),
-        onResult = { result ->
-            // Reset flag when user completes or cancels the flow
-            isUpdateInProgress = false
+    val updateLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.StartIntentSenderForResult(),
+            onResult = { result ->
+                // Reset flag when user completes or cancels the flow
+                isUpdateInProgress = false
 
-            when (result.resultCode) {
-                Activity.RESULT_CANCELED -> {
-                    scope.launch {
-                        updatePreferences.incrementRequestCount()
+                when (result.resultCode) {
+                    Activity.RESULT_CANCELED -> {
+                        scope.launch {
+                            updatePreferences.incrementRequestCount()
+                        }
                     }
-                }
-                Activity.RESULT_OK -> {
-                    scope.launch {
-                        updatePreferences.resetUpdateRequestCount()
+                    Activity.RESULT_OK -> {
+                        scope.launch {
+                            updatePreferences.resetUpdateRequestCount()
+                        }
                     }
                 }
             }
-        }
-    )
+        )
 
     LaunchedEffect(appUpdateResult) {
         when (appUpdateResult) {
@@ -90,9 +91,11 @@ actual fun InAppUpdateHandle(onDownload: (complete: () -> Unit) -> Unit) {
                     updatePreferences.incrementRequestCount()
                 }
             }
-            is AppUpdateResult.Downloaded -> updatedDownload {
-                scope.launch {
-                    appUpdateResult.completeUpdate()
+            is AppUpdateResult.Downloaded -> {
+                updatedDownload {
+                    scope.launch {
+                        appUpdateResult.completeUpdate()
+                    }
                 }
             }
             else -> {}
@@ -100,8 +103,9 @@ actual fun InAppUpdateHandle(onDownload: (complete: () -> Unit) -> Unit) {
     }
 }
 
-private class InAppUpdatePreferences(private val preferences: DataStore<Preferences>) {
-
+private class InAppUpdatePreferences(
+    private val preferences: DataStore<Preferences>
+) {
     companion object {
         private const val REPEAT_UPDATE_AFTER = 5
 
@@ -109,6 +113,7 @@ private class InAppUpdatePreferences(private val preferences: DataStore<Preferen
     }
 
     private val updateRequestCount = preferences.data.map { it[updateRequestCountKey] ?: 0 }
+
     private suspend fun setUpdateRequestCount(value: Int) {
         preferences.edit { this[updateRequestCountKey] = value }
     }
@@ -116,6 +121,7 @@ private class InAppUpdatePreferences(private val preferences: DataStore<Preferen
     suspend fun incrementRequestCount() = setUpdateRequestCount(updateRequestCount.first() + 1)
 
     suspend fun resetUpdateRequestCount() = setUpdateRequestCount(0)
+
     suspend fun isShowInAppUpdate(): Boolean {
         val count = updateRequestCount.first()
         return count == 0 || (count % REPEAT_UPDATE_AFTER) == 0

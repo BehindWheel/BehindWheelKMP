@@ -7,10 +7,10 @@ import kotlinx.coroutines.flow.StateFlow
 
 @Stable
 interface CitySelectorComponent {
-
     val state: StateFlow<State>
 
     fun modify(preference: CitySelectorPref)
+
     fun completeIntro()
 
     @Stable

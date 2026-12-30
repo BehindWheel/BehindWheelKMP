@@ -1,6 +1,8 @@
 package com.egoriku.grodnoroads.shared.persistent.appearance
 
-enum class Language(val lang: String) {
+enum class Language(
+    val lang: String
+) {
     System("system"),
     Russian("ru"),
     English("en"),

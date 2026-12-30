@@ -62,10 +62,11 @@ fun VoiceLevelSection(
 
 @PreviewGrodnoRoads
 @Composable
-private fun VoiceLevelSectionPreview() = GrodnoRoadsM3ThemePreview {
-    VoiceLevelSection(
-        alertVolumeLevel = AlertVolumeLevel(),
-        modify = {},
-        playTestSound = {}
-    )
-}
+private fun VoiceLevelSectionPreview() =
+    GrodnoRoadsM3ThemePreview {
+        VoiceLevelSection(
+            alertVolumeLevel = AlertVolumeLevel(),
+            modify = {},
+            playTestSound = {}
+        )
+    }

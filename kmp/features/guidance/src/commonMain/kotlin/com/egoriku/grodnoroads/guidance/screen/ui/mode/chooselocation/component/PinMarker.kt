@@ -87,22 +87,23 @@ fun PinMarker(
     // on the point the caller aligned to (e.g. screen/camera target center).
     Box(modifier = modifier.offset(y = -PinIconSize / 2)) {
         Canvas(
-            modifier = Modifier
-                .width(16.dp)
-                .aspectRatio(2f)
-                .align { size, space, _ ->
-                    IntOffset(
-                        x = ((space.width - size.width) * 0.5f).toInt(),
-                        y = (space.height - size.height * 0.5f).toInt()
-                    )
-                }
-                .onGloballyPositioned {
-                    val position = Offset(
-                        x = it.positionInWindow().x + it.size.width / 2f,
-                        y = it.positionInWindow().y + it.size.height / 2f
-                    )
-                    onPositionUpdate(position)
-                }
+            modifier =
+                Modifier
+                    .width(16.dp)
+                    .aspectRatio(2f)
+                    .align { size, space, _ ->
+                        IntOffset(
+                            x = ((space.width - size.width) * 0.5f).toInt(),
+                            y = (space.height - size.height * 0.5f).toInt()
+                        )
+                    }.onGloballyPositioned {
+                        val position =
+                            Offset(
+                                x = it.positionInWindow().x + it.size.width / 2f,
+                                y = it.positionInWindow().y + it.size.height / 2f
+                            )
+                        onPositionUpdate(position)
+                    }
         ) {
             val canvasWidth = size.width
             val canvasHeight = size.height
@@ -116,12 +117,13 @@ fun PinMarker(
             }
         }
         Icon(
-            modifier = Modifier
-                .size(PinIconSize)
-                .align(Alignment.Center)
-                .graphicsLayer {
-                    translationY = markerTranslation.value
-                },
+            modifier =
+                Modifier
+                    .size(PinIconSize)
+                    .align(Alignment.Center)
+                    .graphicsLayer {
+                        translationY = markerTranslation.value
+                    },
             imageVector = GrodnoRoads.Outlined.PinMarker,
             contentDescription = null
         )
@@ -169,21 +171,22 @@ private fun animateColorAsState(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun PinMarkerPreview() = GrodnoRoadsM3ThemePreview {
-    Box(Modifier.size(300.dp)) {
-        var animate by rememberMutableState { false }
+private fun PinMarkerPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Box(Modifier.size(300.dp)) {
+            var animate by rememberMutableState { false }
 
-        Button(
-            modifier = Modifier.align(Alignment.BottomCenter),
-            onClick = { animate = !animate }
-        ) {
-            Text("enabled: $animate")
+            Button(
+                modifier = Modifier.align(Alignment.BottomCenter),
+                onClick = { animate = !animate }
+            ) {
+                Text("enabled: $animate")
+            }
+
+            PinMarker(
+                modifier = Modifier.align(Alignment.Center),
+                animate = animate,
+                onPositionUpdate = {}
+            )
         }
-
-        PinMarker(
-            modifier = Modifier.align(Alignment.Center),
-            animate = animate,
-            onPositionUpdate = {}
-        )
     }
-}

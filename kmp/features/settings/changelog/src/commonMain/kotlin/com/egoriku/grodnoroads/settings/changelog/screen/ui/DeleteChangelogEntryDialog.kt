@@ -32,10 +32,11 @@ internal fun DeleteChangelogEntryDialog(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DeleteChangelogEntryDialogPreview() = GrodnoRoadsM3ThemePreview {
-    DeleteChangelogEntryDialog(
-        versionName = "1.8.0",
-        onConfirm = {},
-        onDismiss = {}
-    )
-}
+private fun DeleteChangelogEntryDialogPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DeleteChangelogEntryDialog(
+            versionName = "1.8.0",
+            onConfirm = {},
+            onDismiss = {}
+        )
+    }

@@ -35,19 +35,21 @@ fun SnackbarHost(
     val currentSnackbarData = hostState.currentSnackbarData
     LaunchedEffect(currentSnackbarData) {
         if (currentSnackbarData != null) {
-            val duration = currentSnackbarData.message.duration.toMillis(
-                hasAction = currentSnackbarData.message is SnackbarMessage.ActionMessage,
-                accessibilityManager = accessibilityManager
-            )
+            val duration =
+                currentSnackbarData.message.duration.toMillis(
+                    hasAction = currentSnackbarData.message is SnackbarMessage.ActionMessage,
+                    accessibilityManager = accessibilityManager
+                )
             delay(duration)
             currentSnackbarData.dismiss()
         }
     }
 
     AnimatedContent(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(paddingValues),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .padding(paddingValues),
         targetState = currentSnackbarData,
         transitionSpec = {
             if (initialState != targetState) {
@@ -73,11 +75,12 @@ internal fun SnackbarDuration.toMillis(
     hasAction: Boolean,
     accessibilityManager: AccessibilityManager?
 ): Long {
-    val original = when (this) {
-        SnackbarDuration.Indefinite -> Long.MAX_VALUE
-        SnackbarDuration.Long -> 10000L
-        SnackbarDuration.Short -> 4000L
-    }
+    val original =
+        when (this) {
+            SnackbarDuration.Indefinite -> Long.MAX_VALUE
+            SnackbarDuration.Long -> 10000L
+            SnackbarDuration.Short -> 4000L
+        }
     if (accessibilityManager == null) {
         return original
     }

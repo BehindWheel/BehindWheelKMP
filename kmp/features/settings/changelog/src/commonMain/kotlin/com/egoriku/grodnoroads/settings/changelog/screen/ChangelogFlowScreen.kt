@@ -20,21 +20,26 @@ fun ChangelogFlowScreen(
     Children(
         modifier = modifier,
         stack = stack,
-        animation = backAnimation(
-            backHandler = changelogFlowComponent.backHandler,
-            onBack = changelogFlowComponent::onBack
-        )
+        animation =
+            backAnimation(
+                backHandler = changelogFlowComponent.backHandler,
+                onBack = changelogFlowComponent::onBack
+            )
     ) {
         when (val child = it.instance) {
-            is Child.List -> ChangelogScreen(
-                changelogComponent = child.component,
-                onBack = onBack,
-                onAddClick = changelogFlowComponent::onAddClick,
-                onEditClick = changelogFlowComponent::onEditClick
-            )
-            is Child.AddEdit -> ChangelogAddScreen(
-                changelogAddComponent = child.component
-            )
+            is Child.List -> {
+                ChangelogScreen(
+                    changelogComponent = child.component,
+                    onBack = onBack,
+                    onAddClick = changelogFlowComponent::onAddClick,
+                    onEditClick = changelogFlowComponent::onEditClick
+                )
+            }
+            is Child.AddEdit -> {
+                ChangelogAddScreen(
+                    changelogAddComponent = child.component
+                )
+            }
         }
     }
 }

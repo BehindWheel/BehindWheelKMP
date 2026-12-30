@@ -9,7 +9,10 @@ class PlayedAlertTracker(
 ) {
     private val history = mutableMapOf<String, Long>()
 
-    fun shouldPlay(id: String, expiration: Long = FIVE_MINUTES): Boolean {
+    fun shouldPlay(
+        id: String,
+        expiration: Long = FIVE_MINUTES
+    ): Boolean {
         val currentTime = timeProvider()
         val lastPlayed = history[id] ?: return true
         return currentTime - lastPlayed > expiration

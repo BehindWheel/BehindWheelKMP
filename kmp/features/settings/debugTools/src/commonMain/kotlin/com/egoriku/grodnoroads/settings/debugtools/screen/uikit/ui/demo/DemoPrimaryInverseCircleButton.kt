@@ -59,6 +59,7 @@ internal fun DemoPrimaryInverseCircleButton(modifier: Modifier = Modifier) {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DemoPrimaryInverseCircleButtonPreview() = GrodnoRoadsM3ThemePreview {
-    DemoPrimaryInverseCircleButton()
-}
+private fun DemoPrimaryInverseCircleButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DemoPrimaryInverseCircleButton()
+    }

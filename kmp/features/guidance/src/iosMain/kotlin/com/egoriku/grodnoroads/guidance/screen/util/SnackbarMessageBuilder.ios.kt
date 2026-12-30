@@ -21,7 +21,9 @@ private class SnackbarMessageBuilderIos : SnackbarMessageBuilder {
                     }
                 )
             }
-            LocationRequestStatus.PermissionGranted -> null
+            LocationRequestStatus.PermissionGranted -> {
+                null
+            }
         }
     }
 
@@ -35,7 +37,9 @@ private class SnackbarMessageBuilderIos : SnackbarMessageBuilder {
                     }
                 )
             }
-            LocationRequestStatus.PermissionGranted -> null
+            LocationRequestStatus.PermissionGranted -> {
+                null
+            }
         }
     }
 }

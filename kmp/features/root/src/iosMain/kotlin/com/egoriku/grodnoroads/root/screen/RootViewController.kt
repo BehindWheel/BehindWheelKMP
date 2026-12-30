@@ -19,7 +19,6 @@ import com.egoriku.grodnoroads.root.domain.RootComponent
 
 @Suppress("unused")
 object RootViewController {
-
     @OptIn(
         ExperimentalComposeApi::class,
         ExperimentalDecomposeApi::class
@@ -31,11 +30,12 @@ object RootViewController {
         val appTheme by rootComponent.appTheme.collectAsState(null)
 
         appTheme?.let {
-            val isDarkTheme = when (it) {
-                AppTheme.Dark -> true
-                AppTheme.Light -> false
-                AppTheme.System -> isSystemInDarkTheme()
-            }
+            val isDarkTheme =
+                when (it) {
+                    AppTheme.Dark -> true
+                    AppTheme.Light -> false
+                    AppTheme.System -> isSystemInDarkTheme()
+                }
 
             PredictiveBackGestureOverlay(
                 modifier = Modifier.fillMaxSize(),

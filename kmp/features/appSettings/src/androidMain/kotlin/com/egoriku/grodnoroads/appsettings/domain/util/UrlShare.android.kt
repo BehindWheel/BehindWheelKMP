@@ -13,14 +13,16 @@ actual fun rememberUrlShare(): UrlShare {
     return remember { AndroidUrlShare(context) }
 }
 
-private class AndroidUrlShare(private val context: Context) : UrlShare {
-
+private class AndroidUrlShare(
+    private val context: Context
+) : UrlShare {
     override fun share(url: String) {
-        val sendIntent = Intent().apply {
-            action = Intent.ACTION_SEND
-            putExtra(Intent.EXTRA_TEXT, url)
-            type = "text/plain"
-        }
+        val sendIntent =
+            Intent().apply {
+                action = Intent.ACTION_SEND
+                putExtra(Intent.EXTRA_TEXT, url)
+                type = "text/plain"
+            }
         context.startActivity(Intent.createChooser(sendIntent, null))
     }
 }

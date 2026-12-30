@@ -8,8 +8,9 @@ import com.egoriku.grodnoroads.maps.compose.extension.MarkerImage
 import com.google.android.gms.maps.model.BitmapDescriptorFactory
 import com.google.maps.android.ui.IconGenerator
 
-actual class MarkerGenerator(context: Context) {
-
+actual class MarkerGenerator(
+    context: Context
+) {
     private val iconGenerator = IconGenerator(context)
 
     actual fun makeIcon(text: String): MarkerImage {

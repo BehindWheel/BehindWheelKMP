@@ -27,7 +27,6 @@ internal class ReportingRepositoryImpl(
     private val databaseReference: DatabaseReference,
     private val dataStore: DataStore<Preferences>
 ) : ReportingRepository {
-
     override suspend fun reportEvent(reportsDTO: ReportsDTO): ResultOf<Unit> {
         return reportData("reports", reportsDTO)
     }
@@ -36,7 +35,10 @@ internal class ReportingRepositoryImpl(
         return reportData("/v2/mobile_cameras/cameras", mobileCameraDTO)
     }
 
-    private suspend fun <T> reportData(path: String, data: T): ResultOf<Unit> {
+    private suspend fun <T> reportData(
+        path: String,
+        data: T
+    ): ResultOf<Unit> {
         return runCatchingCancellable {
             checkAndUpdateRateLimit()
             databaseReference
@@ -53,15 +55,16 @@ internal class ReportingRepositoryImpl(
         val currentTimestamp = Clock.System.now().toEpochMilliseconds()
         val preferences = dataStore.data.first()
         val lastReportTime = preferences.lastReportTime
-        val reportsInLastHour = when {
-            currentTimestamp - lastReportTime > 1.hours.inWholeMilliseconds -> {
-                dataStore.edit { updateReportsInLastHour(0) }
-                0
+        val reportsInLastHour =
+            when {
+                currentTimestamp - lastReportTime > 1.hours.inWholeMilliseconds -> {
+                    dataStore.edit { updateReportsInLastHour(0) }
+                    0
+                }
+                else -> {
+                    preferences.reportsInLastHour
+                }
             }
-            else -> {
-                preferences.reportsInLastHour
-            }
-        }
 
         if (reportsInLastHour >= MAX_REPORTS_PER_HOUR) {
             throw RateLimitExceededException("User has exceeded the maximum of $MAX_REPORTS_PER_HOUR reports per hour.")
@@ -80,4 +83,6 @@ internal class ReportingRepositoryImpl(
     }
 }
 
-internal class RateLimitExceededException(message: String) : Exception(message)
+internal class RateLimitExceededException(
+    message: String
+) : Exception(message)

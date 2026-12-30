@@ -51,12 +51,14 @@ fun Checkbox(
                 onCheckedChange = onCheckedChange
             )
         }
-        IOS -> CheckBoxIos(
-            modifier = modifier,
-            checked = checked,
-            enabled = enabled,
-            onCheckedChange = onCheckedChange
-        )
+        IOS -> {
+            CheckBoxIos(
+                modifier = modifier,
+                checked = checked,
+                enabled = enabled,
+                onCheckedChange = onCheckedChange
+            )
+        }
     }
 }
 
@@ -71,11 +73,12 @@ private fun CheckBoxIos(
 ) {
     TriStateCheckBoxIos(
         state = ToggleableState(checked),
-        onClick = if (onCheckedChange != null) {
-            { onCheckedChange(!checked) }
-        } else {
-            null
-        },
+        onClick =
+            if (onCheckedChange != null) {
+                { onCheckedChange(!checked) }
+            } else {
+                null
+            },
         modifier = modifier,
         enabled = enabled,
         colors = colors,
@@ -108,19 +111,19 @@ internal fun TriStateCheckBoxIos(
     CheckboxImpl(
         enabled = enabled,
         value = state,
-        modifier = modifier
-            .minimumInteractiveComponentSize()
-            .defaultMinSize(24.dp, 24.dp)
-            .padding(4.dp)
-            .clip(CircleShape)
-            .then(toggleableModifier),
+        modifier =
+            modifier
+                .minimumInteractiveComponentSize()
+                .defaultMinSize(24.dp, 24.dp)
+                .padding(4.dp)
+                .clip(CircleShape)
+                .then(toggleableModifier),
         colors = colors
     )
 }
 
 @Stable
 object CupertinoCheckboxDefaults {
-
     @Composable
     fun colors(
         checkedCheckmarkColor: Color = MaterialTheme.colorScheme.onPrimary,
@@ -135,20 +138,21 @@ object CupertinoCheckboxDefaults {
         disabledBorderColor: Color = checkedBorderColor,
         disabledUncheckedBorderColor: Color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
         disabledIndeterminateBorderColor: Color = disabledBorderColor
-    ): CupertinoCheckboxColors = CupertinoCheckboxColors(
-        checkedCheckmarkColor = checkedCheckmarkColor,
-        uncheckedCheckmarkColor = uncheckedCheckmarkColor,
-        checkedBoxColor = checkedBoxColor,
-        uncheckedBoxColor = uncheckedBoxColor,
-        disabledCheckedBoxColor = disabledCheckedBoxColor,
-        disabledUncheckedBoxColor = disabledUncheckedBoxColor,
-        disabledIndeterminateBoxColor = disabledIndeterminateBoxColor,
-        checkedBorderColor = checkedBorderColor,
-        uncheckedBorderColor = uncheckedBorderColor,
-        disabledBorderColor = disabledBorderColor,
-        disabledUncheckedBorderColor = disabledUncheckedBorderColor,
-        disabledIndeterminateBorderColor = disabledIndeterminateBorderColor
-    )
+    ): CupertinoCheckboxColors =
+        CupertinoCheckboxColors(
+            checkedCheckmarkColor = checkedCheckmarkColor,
+            uncheckedCheckmarkColor = uncheckedCheckmarkColor,
+            checkedBoxColor = checkedBoxColor,
+            uncheckedBoxColor = uncheckedBoxColor,
+            disabledCheckedBoxColor = disabledCheckedBoxColor,
+            disabledUncheckedBoxColor = disabledUncheckedBoxColor,
+            disabledIndeterminateBoxColor = disabledIndeterminateBoxColor,
+            checkedBorderColor = checkedBorderColor,
+            uncheckedBorderColor = uncheckedBorderColor,
+            disabledBorderColor = disabledBorderColor,
+            disabledUncheckedBorderColor = disabledUncheckedBorderColor,
+            disabledIndeterminateBorderColor = disabledIndeterminateBorderColor
+        )
 }
 
 /**
@@ -189,7 +193,6 @@ data class CupertinoCheckboxColors(
     val disabledUncheckedBorderColor: Color,
     val disabledIndeterminateBorderColor: Color
 ) {
-
     /**
      * Represents the color used for the checkmark inside the checkbox, depending on [state].
      *
@@ -197,11 +200,12 @@ data class CupertinoCheckboxColors(
      */
     @Composable
     internal fun checkmarkColor(state: ToggleableState): State<Color> {
-        val target = if (state == ToggleableState.Off) {
-            uncheckedCheckmarkColor
-        } else {
-            checkedCheckmarkColor
-        }
+        val target =
+            if (state == ToggleableState.Off) {
+                uncheckedCheckmarkColor
+            } else {
+                checkedCheckmarkColor
+            }
 
         return rememberUpdatedState(target)
     }
@@ -214,19 +218,23 @@ data class CupertinoCheckboxColors(
      * @param state the [ToggleableState] of the checkbox
      */
     @Composable
-    internal fun boxColor(enabled: Boolean, state: ToggleableState): State<Color> {
-        val target = if (enabled) {
-            when (state) {
-                ToggleableState.On, ToggleableState.Indeterminate -> checkedBoxColor
-                ToggleableState.Off -> uncheckedBoxColor
+    internal fun boxColor(
+        enabled: Boolean,
+        state: ToggleableState
+    ): State<Color> {
+        val target =
+            if (enabled) {
+                when (state) {
+                    ToggleableState.On, ToggleableState.Indeterminate -> checkedBoxColor
+                    ToggleableState.Off -> uncheckedBoxColor
+                }
+            } else {
+                when (state) {
+                    ToggleableState.On -> disabledCheckedBoxColor
+                    ToggleableState.Indeterminate -> disabledIndeterminateBoxColor
+                    ToggleableState.Off -> disabledUncheckedBoxColor
+                }
             }
-        } else {
-            when (state) {
-                ToggleableState.On -> disabledCheckedBoxColor
-                ToggleableState.Indeterminate -> disabledIndeterminateBoxColor
-                ToggleableState.Off -> disabledUncheckedBoxColor
-            }
-        }
 
         return rememberUpdatedState(target)
     }
@@ -238,19 +246,23 @@ data class CupertinoCheckboxColors(
      * @param state the [ToggleableState] of the checkbox
      */
     @Composable
-    internal fun borderColor(enabled: Boolean, state: ToggleableState): State<Color> {
-        val target = if (enabled) {
-            when (state) {
-                ToggleableState.On, ToggleableState.Indeterminate -> checkedBorderColor
-                ToggleableState.Off -> uncheckedBorderColor
+    internal fun borderColor(
+        enabled: Boolean,
+        state: ToggleableState
+    ): State<Color> {
+        val target =
+            if (enabled) {
+                when (state) {
+                    ToggleableState.On, ToggleableState.Indeterminate -> checkedBorderColor
+                    ToggleableState.Off -> uncheckedBorderColor
+                }
+            } else {
+                when (state) {
+                    ToggleableState.Indeterminate -> disabledIndeterminateBorderColor
+                    ToggleableState.On -> disabledBorderColor
+                    ToggleableState.Off -> disabledUncheckedBorderColor
+                }
             }
-        } else {
-            when (state) {
-                ToggleableState.Indeterminate -> disabledIndeterminateBorderColor
-                ToggleableState.On -> disabledBorderColor
-                ToggleableState.Off -> disabledUncheckedBorderColor
-            }
-        }
 
         // If not enabled 'snap' to the disabled state, as there should be no animations between
         // enabled / disabled.
@@ -271,17 +283,19 @@ private fun CheckboxImpl(
 
     val checkCache = remember { CheckDrawingCache() }
 
-    val drawFraction = when (value) {
-        ToggleableState.On -> 1f
-        ToggleableState.Off -> 0f
-        ToggleableState.Indeterminate -> 1f
-    }
+    val drawFraction =
+        when (value) {
+            ToggleableState.On -> 1f
+            ToggleableState.Off -> 0f
+            ToggleableState.Indeterminate -> 1f
+        }
 
-    val checkCenterGravitationShiftFraction = when (value) {
-        ToggleableState.On -> 0f
-        ToggleableState.Off -> 0f
-        ToggleableState.Indeterminate -> 1f
-    }
+    val checkCenterGravitationShiftFraction =
+        when (value) {
+            ToggleableState.On -> 0f
+            ToggleableState.Off -> 0f
+            ToggleableState.Indeterminate -> 1f
+        }
     Canvas(
         modifier
             .wrapContentSize(Alignment.Center)

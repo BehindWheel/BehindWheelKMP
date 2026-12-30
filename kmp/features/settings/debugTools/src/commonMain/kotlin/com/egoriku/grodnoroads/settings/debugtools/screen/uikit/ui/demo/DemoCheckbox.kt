@@ -47,6 +47,7 @@ internal fun DemoCheckbox(modifier: Modifier = Modifier) {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DemoCheckboxPreview() = GrodnoRoadsM3ThemePreview {
-    DemoCheckbox()
-}
+private fun DemoCheckboxPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DemoCheckbox()
+    }

@@ -31,8 +31,10 @@ fun SettingsTopBar(
         modifier = modifier,
         windowInsets = WindowInsets.statusBars,
         scrollBehavior = scrollBehavior,
-        colors = TopAppBarDefaults.topAppBarColors()
-            .copy(scrolledContainerColor = MaterialTheme.colorScheme.surface),
+        colors =
+            TopAppBarDefaults
+                .topAppBarColors()
+                .copy(scrolledContainerColor = MaterialTheme.colorScheme.surface),
         navigationIcon = {
             IconButton(onClick = onBack) {
                 Icon(
@@ -51,9 +53,10 @@ fun SettingsTopBar(
 @OptIn(ExperimentalMaterial3Api::class)
 @PreviewGrodnoRoads
 @Composable
-private fun SettingsTopBarPreview() = GrodnoRoadsM3ThemePreview {
-    SettingsTopBar(
-        title = "Test",
-        onBack = {}
-    )
-}
+private fun SettingsTopBarPreview() =
+    GrodnoRoadsM3ThemePreview {
+        SettingsTopBar(
+            title = "Test",
+            onBack = {}
+        )
+    }

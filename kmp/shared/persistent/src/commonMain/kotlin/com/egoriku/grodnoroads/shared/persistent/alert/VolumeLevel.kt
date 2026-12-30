@@ -12,7 +12,9 @@ enum class VolumeLevel(
     X15(levelName = "1.5x", volumeLevel = 1f, loudness = Loudness.LOUDER)
 }
 
-enum class Loudness(val value: Int) {
+enum class Loudness(
+    val value: Int
+) {
     LOUDER(20),
     NORMAL(10),
     DEFAULT(0)

@@ -46,30 +46,31 @@ internal fun ReportingTypesCarousel(
     onTypeChange: (ReportType) -> Unit
 ) {
     val focusManager = LocalFocusManager.current
-    val items = remember {
-        listOf(
-            Repo(
-                reportType = ReportType.RoadIncidents,
-                imageVector = GrodnoRoads.Colored.RoadProblemBold,
-                stringResource = Res.string.reporting_category_road_incidents
-            ),
-            Repo(
-                reportType = ReportType.TrafficPolice,
-                imageVector = GrodnoRoads.Colored.TrafficPoliceBold,
-                stringResource = Res.string.reporting_category_traffic_police
-            ),
-            Repo(
-                reportType = ReportType.Other,
-                imageVector = GrodnoRoads.Colored.RoadIncidentBold,
-                stringResource = Res.string.reporting_category_other
-            ),
-            Repo(
-                reportType = ReportType.MobileCamera,
-                imageVector = GrodnoRoads.Colored.MobileCameraBold,
-                stringResource = Res.string.reporting_category_mobile_camera
+    val items =
+        remember {
+            listOf(
+                Repo(
+                    reportType = ReportType.RoadIncidents,
+                    imageVector = GrodnoRoads.Colored.RoadProblemBold,
+                    stringResource = Res.string.reporting_category_road_incidents
+                ),
+                Repo(
+                    reportType = ReportType.TrafficPolice,
+                    imageVector = GrodnoRoads.Colored.TrafficPoliceBold,
+                    stringResource = Res.string.reporting_category_traffic_police
+                ),
+                Repo(
+                    reportType = ReportType.Other,
+                    imageVector = GrodnoRoads.Colored.RoadIncidentBold,
+                    stringResource = Res.string.reporting_category_other
+                ),
+                Repo(
+                    reportType = ReportType.MobileCamera,
+                    imageVector = GrodnoRoads.Colored.MobileCameraBold,
+                    stringResource = Res.string.reporting_category_mobile_camera
+                )
             )
-        )
-    }
+        }
 
     val indexToScroll by remember(currentType) {
         derivedStateOf { items.indexOfFirst { it.reportType == currentType } }
@@ -102,22 +103,24 @@ private fun CategoryCell(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    val selectedModifier = if (selected) {
-        Modifier.border(
-            width = 2.dp,
-            color = MaterialTheme.colorScheme.primary,
-            shape = RoundedCornerShape(10.dp)
-        )
-    } else {
-        Modifier
-    }
+    val selectedModifier =
+        if (selected) {
+            Modifier.border(
+                width = 2.dp,
+                color = MaterialTheme.colorScheme.primary,
+                shape = RoundedCornerShape(10.dp)
+            )
+        } else {
+            Modifier
+        }
     Column(
-        modifier = modifier
-            .heightIn(min = 132.dp)
-            .then(selectedModifier)
-            .clip(RoundedCornerShape(10.dp))
-            .clickable(onClick = onClick)
-            .padding(8.dp),
+        modifier =
+            modifier
+                .heightIn(min = 132.dp)
+                .then(selectedModifier)
+                .clip(RoundedCornerShape(10.dp))
+                .clickable(onClick = onClick)
+                .padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {

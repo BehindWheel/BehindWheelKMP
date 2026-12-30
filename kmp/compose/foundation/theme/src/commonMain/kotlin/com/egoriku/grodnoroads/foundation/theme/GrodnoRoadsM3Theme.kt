@@ -19,9 +19,10 @@ fun GrodnoRoadsM3Theme(
 ) {
     MaterialTheme(
         colorScheme = if (darkTheme) darkColorScheme else lightColorScheme,
-        shapes = Shapes(
-            medium = RoundedCornerShape(18.dp)
-        ),
+        shapes =
+            Shapes(
+                medium = RoundedCornerShape(18.dp)
+            ),
         typography = typography
     ) {
         CompositionLocalProvider(

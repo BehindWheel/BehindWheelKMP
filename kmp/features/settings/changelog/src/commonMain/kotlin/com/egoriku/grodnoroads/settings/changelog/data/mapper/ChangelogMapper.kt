@@ -8,17 +8,22 @@ import dev.gitlive.firebase.firestore.Timestamp
 import dev.gitlive.firebase.firestore.fromMilliseconds
 import dev.gitlive.firebase.firestore.toMilliseconds
 
-internal fun ChangelogDTO.toEntry(id: String, platform: ChangelogPlatform): ChangelogEntry = ChangelogEntry(
-    id = id,
-    platform = platform,
-    versionName = name,
-    notes = notes,
-    releaseDateMillis = releaseDate.toMilliseconds().toLong()
-)
+internal fun ChangelogDTO.toEntry(
+    id: String,
+    platform: ChangelogPlatform
+): ChangelogEntry =
+    ChangelogEntry(
+        id = id,
+        platform = platform,
+        versionName = name,
+        notes = notes,
+        releaseDateMillis = releaseDate.toMilliseconds().toLong()
+    )
 
-internal fun NewChangelogEntry.toDTO(platform: ChangelogPlatform): ChangelogDTO = ChangelogDTO(
-    name = versionName,
-    notes = notes,
-    releaseDate = Timestamp.fromMilliseconds(releaseDateMillis.toDouble()),
-    platform = platform.query
-)
+internal fun NewChangelogEntry.toDTO(platform: ChangelogPlatform): ChangelogDTO =
+    ChangelogDTO(
+        name = versionName,
+        notes = notes,
+        releaseDate = Timestamp.fromMilliseconds(releaseDateMillis.toDouble()),
+        platform = platform.query
+    )

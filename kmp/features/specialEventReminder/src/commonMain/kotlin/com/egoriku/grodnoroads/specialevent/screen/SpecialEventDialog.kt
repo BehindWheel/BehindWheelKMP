@@ -43,10 +43,11 @@ fun SpecialEventDialog(
 ) {
     BasicAlertDialog(
         modifier = modifier,
-        properties = DialogProperties(
-            usePlatformDefaultWidth = true,
-            dismissOnClickOutside = false
-        ),
+        properties =
+            DialogProperties(
+                usePlatformDefaultWidth = true,
+                dismissOnClickOutside = false
+            ),
         onDismissRequest = { onClose(false) }
     ) {
         SpecialEventDialogContent(
@@ -63,15 +64,17 @@ private fun SpecialEventDialogContent(
 ) {
     var dismissToday by rememberMutableState { false }
 
-    val emoji = when (eventType) {
-        Spring -> "🌸🎒"
-        Autumn -> "🍁🎒"
-    }
+    val emoji =
+        when (eventType) {
+            Spring -> "🌸🎒"
+            Autumn -> "🍁🎒"
+        }
 
-    val dialogContent = when (eventType) {
-        Spring -> stringResource(Res.string.event_reminder_spring_body)
-        Autumn -> stringResource(Res.string.event_reminder_autumn_body)
-    }
+    val dialogContent =
+        when (eventType) {
+            Spring -> stringResource(Res.string.event_reminder_spring_body)
+            Autumn -> stringResource(Res.string.event_reminder_autumn_body)
+        }
 
     DialogContent {
         Spacer(16.dp)
@@ -107,12 +110,14 @@ private fun SpecialEventDialogContent(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun SpecialEventDialogSpringPreview() = GrodnoRoadsM3ThemePreview {
-    SpecialEventDialogContent(eventType = Spring, onClose = {})
-}
+private fun SpecialEventDialogSpringPreview() =
+    GrodnoRoadsM3ThemePreview {
+        SpecialEventDialogContent(eventType = Spring, onClose = {})
+    }
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun SpecialEventDialogAutumnPreview() = GrodnoRoadsM3ThemePreview {
-    SpecialEventDialogContent(eventType = Autumn, onClose = {})
-}
+private fun SpecialEventDialogAutumnPreview() =
+    GrodnoRoadsM3ThemePreview {
+        SpecialEventDialogContent(eventType = Autumn, onClose = {})
+    }

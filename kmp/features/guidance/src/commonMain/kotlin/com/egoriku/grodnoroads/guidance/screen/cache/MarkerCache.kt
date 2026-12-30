@@ -3,7 +3,6 @@ package com.egoriku.grodnoroads.guidance.screen.cache
 import com.egoriku.grodnoroads.maps.compose.extension.MarkerImage
 
 interface MarkerCache {
-
     fun getOrPut(availableMarkers: AvailableMarkers): MarkerImage
 
     fun getOrPutCircle(availableMarkers: AvailableMarkers): MarkerImage

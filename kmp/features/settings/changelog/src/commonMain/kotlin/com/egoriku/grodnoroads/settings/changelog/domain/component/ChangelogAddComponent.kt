@@ -6,14 +6,18 @@ import kotlinx.coroutines.flow.StateFlow
 
 @Stable
 interface ChangelogAddComponent {
-
     val state: StateFlow<State>
 
     fun setPlatform(platform: ChangelogPlatform)
+
     fun setVersionName(versionName: String)
+
     fun setNotes(notes: String)
+
     fun setReleaseDateMillis(millis: Long)
+
     fun save()
+
     fun onBack()
 
     data class State(

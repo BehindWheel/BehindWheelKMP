@@ -8,7 +8,8 @@ import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
-actual val guidancePlatformModule = module {
-    singleOf(::AndroidSoundController) { bind<SoundController>() }
-    singleOf(::MarkerCacheAndroid) { bind<MarkerCache>() }
-}
+actual val guidancePlatformModule =
+    module {
+        singleOf(::AndroidSoundController) { bind<SoundController>() }
+        singleOf(::MarkerCacheAndroid) { bind<MarkerCache>() }
+    }

@@ -50,6 +50,7 @@ internal fun MarkersFilteringSection(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewMarkersFilteringSectionPreview() = GrodnoRoadsM3ThemePreview {
-    MarkersFilteringSection(markersFiltering = MarkerFiltering(), modify = {})
-}
+private fun PreviewMarkersFilteringSectionPreview() =
+    GrodnoRoadsM3ThemePreview {
+        MarkersFilteringSection(markersFiltering = MarkerFiltering(), modify = {})
+    }

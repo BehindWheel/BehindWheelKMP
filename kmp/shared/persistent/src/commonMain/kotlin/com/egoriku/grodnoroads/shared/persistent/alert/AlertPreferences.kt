@@ -32,9 +32,10 @@ val Preferences.alertsVoiceAlertEnabled: Boolean
     get() = this[ALERTS_VOICE_ALERT_AVAILABILITY] ?: true
 
 val Preferences.alertsVolumeLevel: VolumeLevel
-    get() = VolumeLevel.entries
-        .firstOrNull { it.levelName == this[ALERTS_VOLUME_LEVEL] }
-        ?: VolumeLevel.Default
+    get() =
+        VolumeLevel.entries
+            .firstOrNull { it.levelName == this[ALERTS_VOLUME_LEVEL] }
+            ?: VolumeLevel.Default
 
 val Preferences.alertsDistanceInCity: Int
     get() = this[ALERTS_DISTANCE_IN_CITY] ?: DEFAULT_ALERT_DISTANCE_IN_CITY

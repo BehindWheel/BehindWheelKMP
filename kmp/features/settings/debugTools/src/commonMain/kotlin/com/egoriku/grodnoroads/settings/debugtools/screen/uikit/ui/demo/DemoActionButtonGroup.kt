@@ -28,6 +28,7 @@ internal fun DemoActionButtonGroup(modifier: Modifier = Modifier) {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DemoPrimaryButtonPreview() = GrodnoRoadsM3ThemePreview {
-    DemoActionButtonGroup()
-}
+private fun DemoPrimaryButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DemoActionButtonGroup()
+    }

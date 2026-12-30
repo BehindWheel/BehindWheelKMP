@@ -31,6 +31,7 @@ internal fun DemoTextButton(modifier: Modifier = Modifier) {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DemoTextButtonPreview() = GrodnoRoadsM3ThemePreview {
-    DemoTextButton()
-}
+private fun DemoTextButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DemoTextButton()
+    }

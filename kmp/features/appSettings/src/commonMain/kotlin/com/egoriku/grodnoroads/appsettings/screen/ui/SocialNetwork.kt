@@ -40,16 +40,18 @@ fun SocialNetwork(
 
 @PreviewGrodnoRoads
 @Composable
-private fun SocialNetworkPreview() = GrodnoRoadsM3ThemePreview {
-    Box(modifier = Modifier.padding(32.dp)) {
-        SocialNetwork(title = "Channel", onClick = {}) {
-            Icon(
-                modifier = Modifier
-                    .size(32.dp)
-                    .padding(end = 2.dp),
-                imageVector = GrodnoRoads.Outlined.Telegram,
-                contentDescription = null
-            )
+private fun SocialNetworkPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Box(modifier = Modifier.padding(32.dp)) {
+            SocialNetwork(title = "Channel", onClick = {}) {
+                Icon(
+                    modifier =
+                        Modifier
+                            .size(32.dp)
+                            .padding(end = 2.dp),
+                    imageVector = GrodnoRoads.Outlined.Telegram,
+                    contentDescription = null
+                )
+            }
         }
     }
-}

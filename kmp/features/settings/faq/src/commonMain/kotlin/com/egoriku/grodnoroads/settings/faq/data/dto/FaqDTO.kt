@@ -7,7 +7,6 @@ import kotlinx.serialization.Serializable
 internal class FaqDTO(
     @SerialName("q")
     val question: String,
-
     @SerialName("a")
     val answer: String
 )

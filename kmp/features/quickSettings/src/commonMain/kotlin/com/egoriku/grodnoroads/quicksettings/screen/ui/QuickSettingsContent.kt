@@ -221,14 +221,14 @@ private fun SwitchSetting(
     onCheckedChange: (Boolean) -> Unit
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .toggleable(
-                value = checked,
-                role = Role.Switch,
-                onValueChange = onCheckedChange
-            )
-            .padding(paddingValues),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .toggleable(
+                    value = checked,
+                    role = Role.Switch,
+                    onValueChange = onCheckedChange
+                ).padding(paddingValues),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -249,19 +249,21 @@ private fun SwitchSetting(
 
 @PreviewGrodnoRoads
 @Composable
-private fun QuickSettingsContentPreview() = GrodnoRoadsM3ThemePreview {
-    var state by rememberMutableState { QuickSettingsState() }
+private fun QuickSettingsContentPreview() =
+    GrodnoRoadsM3ThemePreview {
+        var state by rememberMutableState { QuickSettingsState() }
 
-    QuickSettingsContent(
-        quickSettingsState = state,
-        onChange = {
-            state = when (it) {
-                is AppTheme -> state.copy(appTheme = it)
-                is MarkerFiltering -> state.copy(markerFiltering = it)
-                is MapTypeAppearance -> state.copy(mapTypeAppearance = it)
-                is TrafficJamOnMap -> state.copy(trafficJamOnMap = it)
-                is VoiceAlerts -> state.copy(voiceAlerts = it)
+        QuickSettingsContent(
+            quickSettingsState = state,
+            onChange = {
+                state =
+                    when (it) {
+                        is AppTheme -> state.copy(appTheme = it)
+                        is MarkerFiltering -> state.copy(markerFiltering = it)
+                        is MapTypeAppearance -> state.copy(mapTypeAppearance = it)
+                        is TrafficJamOnMap -> state.copy(trafficJamOnMap = it)
+                        is VoiceAlerts -> state.copy(voiceAlerts = it)
+                    }
             }
-        }
-    )
-}
+        )
+    }

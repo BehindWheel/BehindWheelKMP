@@ -13,17 +13,19 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 interface Auth {
-
     val isSignedIn: StateFlow<Boolean>
 
-    suspend fun signIn(email: String, password: String): ResultOf<Unit>
+    suspend fun signIn(
+        email: String,
+        password: String
+    ): ResultOf<Unit>
+
     suspend fun signOut()
 }
 
 internal class AuthImpl(
     private val firebaseAuth: FirebaseAuth
 ) : Auth {
-
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     override val isSignedIn: StateFlow<Boolean>
@@ -37,15 +39,19 @@ internal class AuthImpl(
         }
     }
 
-    override suspend fun signIn(email: String, password: String): ResultOf<Unit> = withContext(Dispatchers.IO) {
-        runCatchingCancellable {
-            firebaseAuth.signInWithEmailAndPassword(email, password)
-            isSignedIn.value = true
-            ResultOf.Success(Unit)
-        }.getOrElse {
-            ResultOf.Failure(it)
+    override suspend fun signIn(
+        email: String,
+        password: String
+    ): ResultOf<Unit> =
+        withContext(Dispatchers.IO) {
+            runCatchingCancellable {
+                firebaseAuth.signInWithEmailAndPassword(email, password)
+                isSignedIn.value = true
+                ResultOf.Success(Unit)
+            }.getOrElse {
+                ResultOf.Failure(it)
+            }
         }
-    }
 
     override suspend fun signOut() {
         withContext(Dispatchers.IO) {

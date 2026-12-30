@@ -55,22 +55,25 @@ fun Alerts(
         items(items = alerts, key = { it.id }) { alert ->
             when (alert) {
                 is IncidentAlert -> {
-                    val title = when (alert.mapEventType) {
-                        RoadIncident -> stringResource(Res.string.alerts_incident)
-                        TrafficPolice -> stringResource(Res.string.alerts_traffic_police)
-                        CarCrash -> stringResource(Res.string.alerts_car_crash)
-                        TrafficJam -> stringResource(Res.string.alerts_traffic_jam)
-                        WildAnimals -> stringResource(Res.string.alerts_wild_animals)
-                        else -> stringResource(Res.string.alerts_unsupported_message)
-                    }
+                    val title =
+                        when (alert.mapEventType) {
+                            RoadIncident -> stringResource(Res.string.alerts_incident)
+                            TrafficPolice -> stringResource(Res.string.alerts_traffic_police)
+                            CarCrash -> stringResource(Res.string.alerts_car_crash)
+                            TrafficJam -> stringResource(Res.string.alerts_traffic_jam)
+                            WildAnimals -> stringResource(Res.string.alerts_wild_animals)
+                            else -> stringResource(Res.string.alerts_unsupported_message)
+                        }
 
                     IncidentAlert(
-                        modifier = Modifier.animateItem(
-                            placementSpec = tween(
-                                durationMillis = 500,
-                                easing = LinearOutSlowInEasing
-                            )
-                        ),
+                        modifier =
+                            Modifier.animateItem(
+                                placementSpec =
+                                    tween(
+                                        durationMillis = 500,
+                                        easing = LinearOutSlowInEasing
+                                    )
+                            ),
                         emoji = alert.mapEventType.emoji,
                         title = title,
                         distance = alert.distance,
@@ -78,23 +81,27 @@ fun Alerts(
                     )
                 }
                 is CameraAlert -> {
-                    val title = when (alert.cameraType) {
-                        StationaryCamera -> stringResource(Res.string.alerts_stationary_camera)
-                        MobileCamera -> stringResource(Res.string.alerts_mobile_camera)
-                        MediumSpeedCamera -> stringResource(Res.string.alerts_medium_speed_camera)
-                    }
-                    val icon = when (alert.cameraType) {
-                        StationaryCamera -> GrodnoRoads.Colored.StationaryCamera
-                        MobileCamera -> GrodnoRoads.Colored.MobileCamera
-                        MediumSpeedCamera -> GrodnoRoads.Colored.MediumSpeedCamera
-                    }
+                    val title =
+                        when (alert.cameraType) {
+                            StationaryCamera -> stringResource(Res.string.alerts_stationary_camera)
+                            MobileCamera -> stringResource(Res.string.alerts_mobile_camera)
+                            MediumSpeedCamera -> stringResource(Res.string.alerts_medium_speed_camera)
+                        }
+                    val icon =
+                        when (alert.cameraType) {
+                            StationaryCamera -> GrodnoRoads.Colored.StationaryCamera
+                            MobileCamera -> GrodnoRoads.Colored.MobileCamera
+                            MediumSpeedCamera -> GrodnoRoads.Colored.MediumSpeedCamera
+                        }
                     CameraAlert(
-                        modifier = Modifier.animateItem(
-                            placementSpec = tween(
-                                durationMillis = 500,
-                                easing = LinearOutSlowInEasing
-                            )
-                        ),
+                        modifier =
+                            Modifier.animateItem(
+                                placementSpec =
+                                    tween(
+                                        durationMillis = 500,
+                                        easing = LinearOutSlowInEasing
+                                    )
+                            ),
                         distance = alert.distance,
                         speedLimit = alert.speedLimit,
                         imageVector = icon,
@@ -108,53 +115,57 @@ fun Alerts(
 
 @PreviewGrodnoRoads
 @Composable
-private fun AlertsPreview() = GrodnoRoadsM3ThemePreview {
-    Alerts(
-        alerts = listOf(
-            IncidentAlert(
-                mapEventType = TrafficPolice,
-                distance = 1,
-                id = Uuid.random(),
-                messages = listOf(
-                    MessageItem(
-                        message = "Славинского беларуснефть на скорость",
-                        messageSource = Viber
+private fun AlertsPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Alerts(
+            alerts =
+                listOf(
+                    IncidentAlert(
+                        mapEventType = TrafficPolice,
+                        distance = 1,
+                        id = Uuid.random(),
+                        messages =
+                            listOf(
+                                MessageItem(
+                                    message = "Славинского беларуснефть на скорость",
+                                    messageSource = Viber
+                                )
+                            )
+                    ),
+                    CameraAlert(
+                        id = Uuid.random(),
+                        distance = 2,
+                        speedLimit = 60,
+                        cameraType = StationaryCamera
+                    ),
+                    IncidentAlert(
+                        id = Uuid.random(),
+                        distance = 5,
+                        messages =
+                            listOf(
+                                MessageItem(
+                                    message = "(15:30) Старый мост ДТП в правой полосе по направлению от кольца в центр",
+                                    messageSource = Viber
+                                ),
+                                MessageItem(
+                                    message = "(15:45) Новый мост в левой полосе по направлению",
+                                    messageSource = Viber
+                                )
+                            ),
+                        mapEventType = RoadIncident
+                    ),
+                    CameraAlert(
+                        id = Uuid.random(),
+                        distance = 220,
+                        speedLimit = -1,
+                        cameraType = MobileCamera
+                    ),
+                    CameraAlert(
+                        id = Uuid.random(),
+                        distance = 220,
+                        speedLimit = 60,
+                        cameraType = MobileCamera
                     )
                 )
-            ),
-            CameraAlert(
-                id = Uuid.random(),
-                distance = 2,
-                speedLimit = 60,
-                cameraType = StationaryCamera
-            ),
-            IncidentAlert(
-                id = Uuid.random(),
-                distance = 5,
-                messages = listOf(
-                    MessageItem(
-                        message = "(15:30) Старый мост ДТП в правой полосе по направлению от кольца в центр",
-                        messageSource = Viber
-                    ),
-                    MessageItem(
-                        message = "(15:45) Новый мост в левой полосе по направлению",
-                        messageSource = Viber
-                    )
-                ),
-                mapEventType = RoadIncident
-            ),
-            CameraAlert(
-                id = Uuid.random(),
-                distance = 220,
-                speedLimit = -1,
-                cameraType = MobileCamera
-            ),
-            CameraAlert(
-                id = Uuid.random(),
-                distance = 220,
-                speedLimit = 60,
-                cameraType = MobileCamera
-            )
         )
-    )
-}
+    }

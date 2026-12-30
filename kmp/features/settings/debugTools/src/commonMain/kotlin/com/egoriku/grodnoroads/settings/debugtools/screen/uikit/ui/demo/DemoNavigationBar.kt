@@ -29,19 +29,21 @@ internal fun DemoNavigationBar(modifier: Modifier = Modifier) {
                     onClick = { selected = it },
                     icon = {
                         Icon(
-                            imageVector = when (it) {
-                                NavElement.Map -> GrodnoRoads.Outlined.Map
-                                NavElement.Settings -> GrodnoRoads.Outlined.Settings
-                            },
+                            imageVector =
+                                when (it) {
+                                    NavElement.Map -> GrodnoRoads.Outlined.Map
+                                    NavElement.Settings -> GrodnoRoads.Outlined.Settings
+                                },
                             contentDescription = null
                         )
                     },
                     label = {
                         Text(
-                            text = when (it) {
-                                NavElement.Map -> "Map"
-                                NavElement.Settings -> "Settings"
-                            }
+                            text =
+                                when (it) {
+                                    NavElement.Map -> "Map"
+                                    NavElement.Settings -> "Settings"
+                                }
                         )
                     }
                 )
@@ -57,6 +59,7 @@ private enum class NavElement {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DemoNavigationBarPreview() = GrodnoRoadsM3ThemePreview {
-    DemoNavigationBar()
-}
+private fun DemoNavigationBarPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DemoNavigationBar()
+    }

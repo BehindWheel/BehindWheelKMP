@@ -8,6 +8,9 @@ infix fun LatLng.roundDistanceTo(latLng: LatLng): Int = computeDistance(this, la
 
 infix fun LatLng.distanceTo(latLng: LatLng): Double = computeDistance(this, latLng)
 
-private fun computeDistance(from: LatLng, to: LatLng): Double {
+private fun computeDistance(
+    from: LatLng,
+    to: LatLng
+): Double {
     return SphericalUtil.computeDistanceBetween(from, to)
 }

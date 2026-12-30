@@ -41,9 +41,7 @@ inline fun <T> rememberMutableState(
 ) = remember(key1, key2, key3, key4) { mutableStateOf(calculation(), policy) }
 
 @Composable
-inline fun rememberMutableIntState(
-    crossinline value: @DisallowComposableCalls () -> Int
-) = remember { mutableIntStateOf(value()) }
+inline fun rememberMutableIntState(crossinline value: @DisallowComposableCalls () -> Int) = remember { mutableIntStateOf(value()) }
 
 @Composable
 inline fun rememberMutableIntState(
@@ -59,6 +57,4 @@ inline fun rememberMutableIntState(
 ) = remember(key1, key2) { mutableIntStateOf(calculation()) }
 
 @Composable
-inline fun rememberMutableFloatState(
-    crossinline value: @DisallowComposableCalls () -> Float
-) = remember { mutableFloatStateOf(value()) }
+inline fun rememberMutableFloatState(crossinline value: @DisallowComposableCalls () -> Float) = remember { mutableFloatStateOf(value()) }

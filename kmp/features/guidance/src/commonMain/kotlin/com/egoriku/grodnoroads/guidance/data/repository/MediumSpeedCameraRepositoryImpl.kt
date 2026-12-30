@@ -18,7 +18,6 @@ import kotlinx.coroutines.flow.map
 internal class MediumSpeedCameraRepositoryImpl(
     private val databaseReference: DatabaseReference
 ) : MediumSpeedCameraRepository {
-
     override fun loadAsFlow(): Flow<ResultOf<List<MediumSpeedCamera>>> {
         return databaseReference
             .child("v2/medium_speed_cameras")
@@ -40,8 +39,7 @@ internal class MediumSpeedCameraRepositoryImpl(
                             )
                         }
                 )
-            }
-            .catch { ResultOf.Failure(it) }
+            }.catch { ResultOf.Failure(it) }
             .flowOn(Dispatchers.IO)
     }
 }

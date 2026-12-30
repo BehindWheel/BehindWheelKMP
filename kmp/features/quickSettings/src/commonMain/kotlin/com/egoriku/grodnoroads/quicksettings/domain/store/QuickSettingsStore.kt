@@ -6,10 +6,14 @@ import com.egoriku.grodnoroads.quicksettings.domain.store.QuickSettingsStore.Int
 
 internal interface QuickSettingsStore : Store<Intent, QuickSettingsState, Nothing> {
     sealed interface Intent {
-        data class Update(val preference: QuickSettingsPref) : Intent
+        data class Update(
+            val preference: QuickSettingsPref
+        ) : Intent
     }
 
     sealed interface Message {
-        data class NewSettings(val appearanceState: QuickSettingsState) : Message
+        data class NewSettings(
+            val appearanceState: QuickSettingsState
+        ) : Message
     }
 }

@@ -9,16 +9,13 @@ import com.egoriku.grodnoroads.quicksettings.domain.store.QuickSettingsStore.Int
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 
-fun buildQuickSettingsComponent(
-    componentContext: ComponentContext
-): QuickSettingsComponent = QuickSettingsComponentImpl(componentContext)
+fun buildQuickSettingsComponent(componentContext: ComponentContext): QuickSettingsComponent = QuickSettingsComponentImpl(componentContext)
 
 internal class QuickSettingsComponentImpl(
     componentContext: ComponentContext
 ) : QuickSettingsComponent,
     ComponentContext by componentContext,
     KoinComponent {
-
     private val quickSettingsStore: QuickSettingsStore = instanceKeeper.getStore(::get)
 
     override val quickSettingsState = quickSettingsStore.stateFlow(lifecycle)

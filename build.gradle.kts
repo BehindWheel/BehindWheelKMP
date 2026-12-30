@@ -1,4 +1,4 @@
-import com.diffplug.gradle.spotless.SpotlessExtension
+import org.jlleitschuh.gradle.ktlint.KtlintExtension
 
 plugins {
     alias(libs.plugins.android.application) apply false
@@ -10,44 +10,38 @@ plugins {
     alias(libs.plugins.jetbrains.compose) apply false
     alias(libs.plugins.kotlin.multiplatform) apply false
     alias(libs.plugins.kotlin.serialization) apply false
+    alias(libs.plugins.ktlint) apply false
     alias(libs.plugins.secrets) apply false
-    alias(libs.plugins.spotless) apply false
 }
 
-allprojects {
-    plugins.apply(
-        rootProject.libs.plugins.spotless
-            .get()
-            .pluginId
-    )
+val ktlintPluginId =
+    libs.plugins.ktlint
+        .get()
+        .pluginId
+val ktlintVersion =
+    libs.ktlint.cli
+        .get()
+        .version
+val composeRules =
+    libs.compose.rules
+        .get()
+        .toString()
 
-    extensions.configure<SpotlessExtension> {
-        kotlin {
-            target("src/**/*.kt")
-            targetExclude("src/test/resources/**")
-            ktlint(libs.ktlint.get().version)
-                .editorConfigOverride(
-                    mapOf(
-                        "ktlint_compose_lambda-param-event-trailing" to "disabled",
-                        "ktlint_standard_function-expression-body" to "disabled",
-                        "ktlint_function_naming_ignore_when_annotated_with" to "Composable",
-                        "ktlint_compose_compositionlocal-allowlist" to "disabled",
-                        "ktlint_standard_backing-property-naming" to "disabled",
-                        "compose_treat_as_lambda" to false,
-                        "compose_disallow_material2" to true,
-                        "compose_preview_naming_enabled" to true,
-                        "compose_preview_naming_strategy" to "suffix"
-                    )
-                ).customRuleSets(
-                    listOf(
-                        libs.compose.rules
-                            .get()
-                            .toString()
-                    )
-                )
+allprojects {
+    plugins.apply(ktlintPluginId)
+
+    extensions.configure<KtlintExtension> {
+        version.set(ktlintVersion)
+        filter {
+            exclude {
+                it.file.path
+                    .split('/')
+                    .contains("build")
+            }
         }
-        kotlinGradle {
-            ktlint(libs.ktlint.get().version)
-        }
+    }
+
+    dependencies {
+        add("ktlintRuleset", composeRules)
     }
 }

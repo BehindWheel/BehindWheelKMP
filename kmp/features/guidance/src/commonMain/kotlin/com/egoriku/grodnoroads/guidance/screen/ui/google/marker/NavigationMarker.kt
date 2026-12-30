@@ -28,16 +28,17 @@ fun MapUpdater.NavigationMarker(
     position: LatLng,
     icon: () -> MarkerImage
 ) {
-    val marker = rememberSimpleMarker(
-        mapUpdater = this,
-        markerOptions = {
-            MarkerOptions(
-                position = position,
-                icon = icon(),
-                anchor = Anchor(0.5f, 0.5f)
-            )
-        }
-    )
+    val marker =
+        rememberSimpleMarker(
+            mapUpdater = this,
+            markerOptions = {
+                MarkerOptions(
+                    position = position,
+                    icon = icon(),
+                    anchor = Anchor(0.5f, 0.5f)
+                )
+            }
+        )
 
     val progress = remember { Animatable(1f) }
     var animStart by rememberMutableState { position }
@@ -57,10 +58,11 @@ fun MapUpdater.NavigationMarker(
             progress.snapTo(0f)
             progress.animateTo(
                 targetValue = 1f,
-                animationSpec = tween(
-                    durationMillis = 1400,
-                    easing = LinearEasing
-                )
+                animationSpec =
+                    tween(
+                        durationMillis = 1400,
+                        easing = LinearEasing
+                    )
             )
         }
     }

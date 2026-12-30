@@ -27,14 +27,16 @@ fun DriveMode(
     openChooseLocation: () -> Unit
 ) {
     Box(
-        modifier = modifier
-            .fillMaxSize()
-            .keepScreenOn()
+        modifier =
+            modifier
+                .fillMaxSize()
+                .keepScreenOn()
     ) {
         Column(
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(start = 16.dp, bottom = 32.dp),
+            modifier =
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = 16.dp, bottom = 32.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             PrimaryInverseCircleButton(size = Large, onClick = openChooseLocation) {
@@ -55,9 +57,10 @@ fun DriveMode(
 
 @PreviewGrodnoRoads
 @Composable
-private fun DriveModePReviewPreview() = GrodnoRoadsM3ThemePreview {
-    DriveMode(
-        back = {},
-        openChooseLocation = {}
-    )
-}
+private fun DriveModePReviewPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DriveMode(
+            back = {},
+            openChooseLocation = {}
+        )
+    }

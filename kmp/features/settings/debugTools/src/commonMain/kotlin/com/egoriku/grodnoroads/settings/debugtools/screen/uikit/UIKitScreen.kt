@@ -68,11 +68,12 @@ fun UIKitScreen(
 
             CompositionLocalProvider(LocalPlatform provides platform) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(paddingValues)
-                        .padding(horizontal = 16.dp)
-                        .verticalScroll(rememberScrollState())
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .padding(paddingValues)
+                            .padding(horizontal = 16.dp)
+                            .verticalScroll(rememberScrollState())
                 ) {
                     Spacer(8.dp)
                     PlatformSegmentedRow(
@@ -120,6 +121,7 @@ private fun PlatformSegmentedRow(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun UIKitScreenPreview() = GrodnoRoadsM3ThemePreview {
-    UIKitScreen(onBack = {})
-}
+private fun UIKitScreenPreview() =
+    GrodnoRoadsM3ThemePreview {
+        UIKitScreen(onBack = {})
+    }

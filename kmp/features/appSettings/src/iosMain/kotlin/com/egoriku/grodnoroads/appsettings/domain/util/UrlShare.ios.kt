@@ -15,13 +15,15 @@ actual fun rememberUrlShare(): UrlShare {
     return remember { IosUrlShare(uiViewController) }
 }
 
-private class IosUrlShare(private val uiViewController: UIViewController) : UrlShare {
-
+private class IosUrlShare(
+    private val uiViewController: UIViewController
+) : UrlShare {
     override fun share(url: String) {
-        val activityController = UIActivityViewController(
-            activityItems = listOf(url),
-            applicationActivities = null
-        )
+        val activityController =
+            UIActivityViewController(
+                activityItems = listOf(url),
+                applicationActivities = null
+            )
 
         activityController.popoverPresentationController?.apply {
             sourceView = uiViewController.view

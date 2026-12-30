@@ -23,28 +23,32 @@ fun MapUpdater.ReportsMarker(
     zIndex: Float,
     onClick: () -> Unit
 ) {
-    val icon = remember(message, markerSize) {
-        {
-            when (markerSize) {
-                MarkerSize.Large -> markerGenerator().makeIcon(message)
-                MarkerSize.Small -> {
-                    iconProvider() ?: markerGenerator().makeIcon(message)
-                }
-                MarkerSize.Circle -> {
-                    circleIconProvider() ?: iconProvider() ?: markerGenerator().makeIcon(message)
+    val icon =
+        remember(message, markerSize) {
+            {
+                when (markerSize) {
+                    MarkerSize.Large -> {
+                        markerGenerator().makeIcon(message)
+                    }
+                    MarkerSize.Small -> {
+                        iconProvider() ?: markerGenerator().makeIcon(message)
+                    }
+                    MarkerSize.Circle -> {
+                        circleIconProvider() ?: iconProvider() ?: markerGenerator().makeIcon(message)
+                    }
                 }
             }
         }
-    }
 
-    val marker = rememberIconMarker(
-        mapUpdater = this,
-        position = position,
-        icon = icon,
-        zIndex = zIndex,
-        title = message,
-        onMarkerClick = onClick
-    )
+    val marker =
+        rememberIconMarker(
+            mapUpdater = this,
+            position = position,
+            icon = icon,
+            zIndex = zIndex,
+            title = message,
+            onMarkerClick = onClick
+        )
 
     LaunchedEffect(markerSize) {
         marker.inScope {

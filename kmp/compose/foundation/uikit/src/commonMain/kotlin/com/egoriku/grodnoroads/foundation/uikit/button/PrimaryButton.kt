@@ -29,10 +29,11 @@ fun PrimaryButton(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun PrimaryButtonPreview() = GrodnoRoadsM3ThemePreview {
-    PrimaryButton(
-        modifier = Modifier.padding(16.dp),
-        onClick = {},
-        text = "Primary Button"
-    )
-}
+private fun PrimaryButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        PrimaryButton(
+            modifier = Modifier.padding(16.dp),
+            onClick = {},
+            text = "Primary Button"
+        )
+    }

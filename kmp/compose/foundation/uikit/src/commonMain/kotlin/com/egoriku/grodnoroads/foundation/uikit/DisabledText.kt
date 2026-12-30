@@ -30,8 +30,9 @@ fun DisabledText(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DisabledTextPreview() = GrodnoRoadsM3ThemePreview {
-    Box(modifier = Modifier.padding(32.dp)) {
-        DisabledText(text = "Sample text")
+private fun DisabledTextPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Box(modifier = Modifier.padding(32.dp)) {
+            DisabledText(text = "Sample text")
+        }
     }
-}

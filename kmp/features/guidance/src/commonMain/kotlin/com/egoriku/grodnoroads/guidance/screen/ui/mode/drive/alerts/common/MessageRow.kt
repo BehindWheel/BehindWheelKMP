@@ -28,9 +28,10 @@ fun MessageRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         SourceImage(
-            modifier = Modifier
-                .padding(end = 6.dp)
-                .align(Alignment.Top),
+            modifier =
+                Modifier
+                    .padding(end = 6.dp)
+                    .align(Alignment.Top),
             messageSource = messageItem.messageSource
         )
         Text(
@@ -42,15 +43,17 @@ fun MessageRow(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewMessageRowPreview() = GrodnoRoadsM3ThemePreview {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        MessageRow(
-            messageItem = MessageItem(
-                message = "Test message\nTest message",
-                messageSource = App
+private fun PreviewMessageRowPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            MessageRow(
+                messageItem =
+                    MessageItem(
+                        message = "Test message\nTest message",
+                        messageSource = App
+                    )
             )
-        )
-        MessageRow(messageItem = MessageItem(message = "Test message", messageSource = Viber))
-        MessageRow(messageItem = MessageItem(message = "Test message", messageSource = Telegram))
+            MessageRow(messageItem = MessageItem(message = "Test message", messageSource = Viber))
+            MessageRow(messageItem = MessageItem(message = "Test message", messageSource = Telegram))
+        }
     }
-}

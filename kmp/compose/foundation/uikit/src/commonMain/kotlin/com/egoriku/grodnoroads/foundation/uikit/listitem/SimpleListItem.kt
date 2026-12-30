@@ -19,9 +19,10 @@ fun SimpleListItem(
     onClick: () -> Unit
 ) {
     BasicListItem(
-        touchModifier = modifier
-            .heightIn(min = 48.dp)
-            .clickable(onClick = onClick),
+        touchModifier =
+            modifier
+                .heightIn(min = 48.dp)
+                .clickable(onClick = onClick),
         imageVector = imageVector,
         text = text,
         textStyle = MaterialTheme.typography.bodyMedium
@@ -29,10 +30,11 @@ fun SimpleListItem(
 }
 
 @Composable
-private fun SimpleListItemPreview() = GrodnoRoadsM3ThemePreview {
-    SimpleListItem(
-        imageVector = GrodnoRoads.Outlined.Play,
-        text = "Test test test",
-        onClick = {}
-    )
-}
+private fun SimpleListItemPreview() =
+    GrodnoRoadsM3ThemePreview {
+        SimpleListItem(
+            imageVector = GrodnoRoads.Outlined.Play,
+            text = "Test test test",
+            onClick = {}
+        )
+    }

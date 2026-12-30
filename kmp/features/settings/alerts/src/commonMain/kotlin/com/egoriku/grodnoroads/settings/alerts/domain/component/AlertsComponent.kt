@@ -21,10 +21,10 @@ import kotlinx.coroutines.flow.Flow
 
 @Stable
 interface AlertsComponent {
-
     val state: Flow<AlertState>
 
     fun modify(pref: AlertsPref)
+
     fun reset(pref: AlertsPref)
 
     @Stable
@@ -59,15 +59,41 @@ interface AlertsComponent {
             val stepSize: Int = 100
         ) : AlertsPref
 
-        data class StationaryCameras(val isNotify: Boolean = true) : AlertsPref
-        data class MediumSpeedCameras(val isNotify: Boolean = true) : AlertsPref
-        data class MobileCameras(val isNotify: Boolean = true) : AlertsPref
-        data class TrafficPolice(val isNotify: Boolean = true) : AlertsPref
-        data class RoadIncident(val isNotify: Boolean = true) : AlertsPref
-        data class TrafficJam(val isNotify: Boolean = true) : AlertsPref
-        data class WildAnimals(val isNotify: Boolean = true) : AlertsPref
-        data class CarCrash(val isNotify: Boolean = true) : AlertsPref
-        data class SelectAll(val selectAll: Boolean = true) : AlertsPref
+        data class StationaryCameras(
+            val isNotify: Boolean = true
+        ) : AlertsPref
+
+        data class MediumSpeedCameras(
+            val isNotify: Boolean = true
+        ) : AlertsPref
+
+        data class MobileCameras(
+            val isNotify: Boolean = true
+        ) : AlertsPref
+
+        data class TrafficPolice(
+            val isNotify: Boolean = true
+        ) : AlertsPref
+
+        data class RoadIncident(
+            val isNotify: Boolean = true
+        ) : AlertsPref
+
+        data class TrafficJam(
+            val isNotify: Boolean = true
+        ) : AlertsPref
+
+        data class WildAnimals(
+            val isNotify: Boolean = true
+        ) : AlertsPref
+
+        data class CarCrash(
+            val isNotify: Boolean = true
+        ) : AlertsPref
+
+        data class SelectAll(
+            val selectAll: Boolean = true
+        ) : AlertsPref
     }
 
     @Stable
@@ -78,7 +104,9 @@ interface AlertsComponent {
         val alertEvents: AlertEvents = AlertEvents()
     ) {
         @Stable
-        data class VolumeInfo(val alertVolumeLevel: AlertVolumeLevel = AlertVolumeLevel())
+        data class VolumeInfo(
+            val alertVolumeLevel: AlertVolumeLevel = AlertVolumeLevel()
+        )
 
         @Stable
         data class AlertRadius(

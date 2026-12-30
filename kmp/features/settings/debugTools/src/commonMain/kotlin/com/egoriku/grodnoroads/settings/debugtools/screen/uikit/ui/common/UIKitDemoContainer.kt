@@ -23,9 +23,10 @@ fun UIKitDemoContainer(
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .border(Dp.Hairline, Color.Gray.copy(alpha = 0.5f))
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .border(Dp.Hairline, Color.Gray.copy(alpha = 0.5f))
     ) {
         Text(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),

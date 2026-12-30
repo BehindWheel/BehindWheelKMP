@@ -7,11 +7,12 @@ internal fun buildDialogComponent(
     componentContext: ComponentContext,
     eventType: EventType,
     onDismissed: (dismissToday: Boolean) -> Unit
-): DialogComponent = DialogComponentImpl(
-    componentContext = componentContext,
-    eventType = eventType,
-    onDismissed = onDismissed
-)
+): DialogComponent =
+    DialogComponentImpl(
+        componentContext = componentContext,
+        eventType = eventType,
+        onDismissed = onDismissed
+    )
 
 internal class DialogComponentImpl(
     componentContext: ComponentContext,
@@ -19,6 +20,5 @@ internal class DialogComponentImpl(
     private val onDismissed: (dismissToday: Boolean) -> Unit
 ) : DialogComponent,
     ComponentContext by componentContext {
-
     override fun dismiss(dismissToday: Boolean) = onDismissed(dismissToday)
 }

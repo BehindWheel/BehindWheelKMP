@@ -20,15 +20,16 @@ actual fun LanguageSection(
     state: AppearanceStore.State,
     onModify: (AppearanceComponent.AppearancePref.AppLanguage) -> Unit
 ) {
-    val language = remember {
-        val code = NSBundle.mainBundle.preferredLocalizations.firstOrNull()
-        when (code) {
-            "ru" -> Language.Russian
-            "be" -> Language.Belarusian
-            "en" -> Language.English
-            else -> Language.System
+    val language =
+        remember {
+            val code = NSBundle.mainBundle.preferredLocalizations.firstOrNull()
+            when (code) {
+                "ru" -> Language.Russian
+                "be" -> Language.Belarusian
+                "en" -> Language.English
+                else -> Language.System
+            }
         }
-    }
 
     MoreActionListItem(
         imageVector = GrodnoRoads.Outlined.Language,

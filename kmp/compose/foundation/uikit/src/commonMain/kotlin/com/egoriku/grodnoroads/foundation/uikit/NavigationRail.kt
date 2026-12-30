@@ -36,14 +36,17 @@ fun NavigationRailItem(
 ) {
     NavigationRailItem(
         modifier = modifier,
-        colors = NavigationRailItemDefaults.colors(
-            unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(
-                alpha = 0.45f
+        colors =
+            NavigationRailItemDefaults.colors(
+                unselectedIconColor =
+                    MaterialTheme.colorScheme.onSurfaceVariant.copy(
+                        alpha = 0.45f
+                    ),
+                unselectedTextColor =
+                    MaterialTheme.colorScheme.onSurfaceVariant.copy(
+                        alpha = 0.45f
+                    )
             ),
-            unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant.copy(
-                alpha = 0.45f
-            )
-        ),
         selected = selected,
         onClick = onClick,
         icon = icon,
@@ -53,27 +56,28 @@ fun NavigationRailItem(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun RadioButtonPreview() = GrodnoRoadsM3ThemePreview {
-    NavigationRail(modifier = Modifier.height(200.dp)) {
-        NavigationRailItem(
-            selected = true,
-            onClick = {},
-            icon = {
-                Icon(
-                    imageVector = GrodnoRoads.Outlined.Map,
-                    contentDescription = null
-                )
-            }
-        )
-        NavigationRailItem(
-            selected = false,
-            onClick = {},
-            icon = {
-                Icon(
-                    imageVector = GrodnoRoads.Outlined.Settings,
-                    contentDescription = null
-                )
-            }
-        )
+private fun RadioButtonPreview() =
+    GrodnoRoadsM3ThemePreview {
+        NavigationRail(modifier = Modifier.height(200.dp)) {
+            NavigationRailItem(
+                selected = true,
+                onClick = {},
+                icon = {
+                    Icon(
+                        imageVector = GrodnoRoads.Outlined.Map,
+                        contentDescription = null
+                    )
+                }
+            )
+            NavigationRailItem(
+                selected = false,
+                onClick = {},
+                icon = {
+                    Icon(
+                        imageVector = GrodnoRoads.Outlined.Settings,
+                        contentDescription = null
+                    )
+                }
+            )
+        }
     }
-}

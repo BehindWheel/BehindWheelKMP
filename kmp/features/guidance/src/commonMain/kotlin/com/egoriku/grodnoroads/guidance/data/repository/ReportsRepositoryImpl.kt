@@ -16,18 +16,17 @@ import kotlinx.coroutines.flow.map
 internal class ReportsRepositoryImpl(
     private val databaseReference: DatabaseReference
 ) : ReportsRepository {
-
     private val oneHourAgo = DateTime.currentTimeMillis() - 1.hours.inWholeMilliseconds
 
-    override fun loadAsFlow() = databaseReference
-        .child("reports")
-        .orderByChild("timestamp")
-        .startAt(oneHourAgo.toDouble())
-        .valueEvents
-        .map { snapshot ->
-            val dtoList = snapshot.children.map { it.value<ReportsDTO>() }
-            ResultOf.Success(ReportsMapper(dtoList))
-        }
-        .catch { ResultOf.Failure(it) }
-        .flowOn(Dispatchers.IO)
+    override fun loadAsFlow() =
+        databaseReference
+            .child("reports")
+            .orderByChild("timestamp")
+            .startAt(oneHourAgo.toDouble())
+            .valueEvents
+            .map { snapshot ->
+                val dtoList = snapshot.children.map { it.value<ReportsDTO>() }
+                ResultOf.Success(ReportsMapper(dtoList))
+            }.catch { ResultOf.Failure(it) }
+            .flowOn(Dispatchers.IO)
 }

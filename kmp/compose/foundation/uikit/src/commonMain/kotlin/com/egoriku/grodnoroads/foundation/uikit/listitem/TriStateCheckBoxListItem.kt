@@ -26,10 +26,11 @@ fun TriStateCheckBoxListItem(
     onToggle: () -> Unit
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .triStateToggleable(state = state, onClick = onToggle)
-            .padding(start = 6.dp, end = 20.dp),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .triStateToggleable(state = state, onClick = onToggle)
+                .padding(start = 6.dp, end = 20.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         TriStateCheckbox(
@@ -37,9 +38,10 @@ fun TriStateCheckBoxListItem(
             onClick = onToggle
         )
         Text(
-            modifier = Modifier
-                .padding(vertical = 8.dp)
-                .weight(1f),
+            modifier =
+                Modifier
+                    .padding(vertical = 8.dp)
+                    .weight(1f),
             text = text,
             style = MaterialTheme.typography.bodyMedium
         )
@@ -48,18 +50,20 @@ fun TriStateCheckBoxListItem(
 
 @PreviewGrodnoRoads
 @Composable
-private fun TriStateCheckBoxListItemPreview() = GrodnoRoadsM3ThemePreview {
-    var state by rememberMutableState { ToggleableState.Off }
+private fun TriStateCheckBoxListItemPreview() =
+    GrodnoRoadsM3ThemePreview {
+        var state by rememberMutableState { ToggleableState.Off }
 
-    TriStateCheckBoxListItem(
-        text = "За рулем | Гродно",
-        state = state,
-        onToggle = {
-            state = when (state) {
-                ToggleableState.Indeterminate -> ToggleableState.Off
-                ToggleableState.Off -> ToggleableState.On
-                ToggleableState.On -> ToggleableState.Indeterminate
+        TriStateCheckBoxListItem(
+            text = "За рулем | Гродно",
+            state = state,
+            onToggle = {
+                state =
+                    when (state) {
+                        ToggleableState.Indeterminate -> ToggleableState.Off
+                        ToggleableState.Off -> ToggleableState.On
+                        ToggleableState.On -> ToggleableState.Indeterminate
+                    }
             }
-        }
-    )
-}
+        )
+    }

@@ -35,27 +35,30 @@ fun MoreActionListItem(
     onClick: () -> Unit
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .heightIn(min = 48.dp)
-            .padding(start = 20.dp, end = 12.dp),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .heightIn(min = 48.dp)
+                .padding(start = 20.dp, end = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Icon(
-            modifier = Modifier
-                .align(Alignment.Top)
-                .padding(top = 12.dp),
+            modifier =
+                Modifier
+                    .align(Alignment.Top)
+                    .padding(top = 12.dp),
             imageVector = imageVector,
             tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
             contentDescription = null
         )
         Column(
-            modifier = Modifier
-                .padding(vertical = 12.dp)
-                .padding(end = 8.dp)
-                .weight(1f)
+            modifier =
+                Modifier
+                    .padding(vertical = 12.dp)
+                    .padding(end = 8.dp)
+                    .weight(1f)
         ) {
             Text(
                 text = text,
@@ -64,17 +67,19 @@ fun MoreActionListItem(
             if (description != null) {
                 Text(
                     text = description,
-                    style = MaterialTheme.typography.bodyMedium.copy(
-                        lineBreak = LineBreak.Heading
-                    ),
+                    style =
+                        MaterialTheme.typography.bodyMedium.copy(
+                            lineBreak = LineBreak.Heading
+                        ),
                     color = LocalContentColor.current.copy(alpha = 0.64f)
                 )
             }
         }
         Row(
-            modifier = Modifier
-                .align(Alignment.Top)
-                .minimumInteractiveComponentSize(),
+            modifier =
+                Modifier
+                    .align(Alignment.Top)
+                    .minimumInteractiveComponentSize(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
@@ -94,11 +99,12 @@ fun MoreActionListItem(
 
 @PreviewGrodnoRoads
 @Composable
-private fun MoreActionListItemPreview() = GrodnoRoadsM3ThemePreview {
-    MoreActionListItem(
-        imageVector = GrodnoRoads.Outlined.MyCity,
-        text = "My city",
-        value = "Grodno",
-        onClick = {}
-    )
-}
+private fun MoreActionListItemPreview() =
+    GrodnoRoadsM3ThemePreview {
+        MoreActionListItem(
+            imageVector = GrodnoRoads.Outlined.MyCity,
+            text = "My city",
+            value = "Grodno",
+            onClick = {}
+        )
+    }

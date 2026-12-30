@@ -9,11 +9,19 @@ import com.egoriku.grodnoroads.settings.map.domain.store.MapSettingsStore.Intent
 import com.egoriku.grodnoroads.settings.map.domain.store.MapSettingsStore.StoreState
 
 internal interface MapSettingsStore : Store<Intent, StoreState, Nothing> {
-
     sealed interface Intent {
-        data class Modify(val preference: MapPref) : Intent
-        data class Reset(val preference: MapPref) : Intent
-        data class OpenDialog(val preference: MapPref) : Intent
+        data class Modify(
+            val preference: MapPref
+        ) : Intent
+
+        data class Reset(
+            val preference: MapPref
+        ) : Intent
+
+        data class OpenDialog(
+            val preference: MapPref
+        ) : Intent
+
         data object CloseDialog : Intent
     }
 
@@ -24,8 +32,16 @@ internal interface MapSettingsStore : Store<Intent, StoreState, Nothing> {
     )
 
     sealed interface Message {
-        data class NewSettings(val mapSettings: MapSettings) : Message
-        data class Loading(val isLoading: Boolean) : Message
-        data class NewDialogState(val mapDialogState: MapDialogState) : Message
+        data class NewSettings(
+            val mapSettings: MapSettings
+        ) : Message
+
+        data class Loading(
+            val isLoading: Boolean
+        ) : Message
+
+        data class NewDialogState(
+            val mapDialogState: MapDialogState
+        ) : Message
     }
 }

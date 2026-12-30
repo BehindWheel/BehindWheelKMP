@@ -21,54 +21,77 @@ import com.egoriku.grodnoroads.compose.snackbar.model.SnackbarMessage
 import com.egoriku.grodnoroads.extensions.openAppSettings
 import com.egoriku.grodnoroads.location.requester.LocationRequestStatus
 
-private class SnackbarMessageBuilderAndroid(private val context: Context) : SnackbarMessageBuilder {
-
+private class SnackbarMessageBuilderAndroid(
+    private val context: Context
+) : SnackbarMessageBuilder {
     override fun handleDriveModeRequest(locationRequestStatus: LocationRequestStatus): SnackbarMessage? {
         return when (locationRequestStatus) {
-            LocationRequestStatus.ShowRationale -> SnackbarMessage.SimpleMessage(
-                title = MessageData.StringRes(Res.string.snackbar_drive_mode_rationale_title),
-                description = MessageData.StringRes(Res.string.snackbar_drive_mode_rationale_description)
-            )
-            LocationRequestStatus.FineLocationDenied -> SnackbarMessage.SimpleMessage(
-                title = MessageData.StringRes(Res.string.snackbar_drive_mode_fine_location_denied)
-            )
-            LocationRequestStatus.PermissionDenied -> SnackbarMessage.ActionMessage(
-                title = MessageData.StringRes(Res.string.snackbar_drive_mode_permission_denied),
-                onAction = {
-                    context.openAppSettings()
-                }
-            )
-            LocationRequestStatus.GmsLocationDisabled -> SnackbarMessage.SimpleMessage(
-                title = MessageData.StringRes(Res.string.snackbar_drive_mode_gms_disabled_title),
-                description = MessageData.StringRes(Res.string.snackbar_drive_mode_gms_disabled_description)
-            )
-            LocationRequestStatus.GmsLocationEnabled -> null
+            LocationRequestStatus.ShowRationale -> {
+                SnackbarMessage.SimpleMessage(
+                    title = MessageData.StringRes(Res.string.snackbar_drive_mode_rationale_title),
+                    description = MessageData.StringRes(Res.string.snackbar_drive_mode_rationale_description)
+                )
+            }
+            LocationRequestStatus.FineLocationDenied -> {
+                SnackbarMessage.SimpleMessage(
+                    title = MessageData.StringRes(Res.string.snackbar_drive_mode_fine_location_denied)
+                )
+            }
+            LocationRequestStatus.PermissionDenied -> {
+                SnackbarMessage.ActionMessage(
+                    title = MessageData.StringRes(Res.string.snackbar_drive_mode_permission_denied),
+                    onAction = {
+                        context.openAppSettings()
+                    }
+                )
+            }
+            LocationRequestStatus.GmsLocationDisabled -> {
+                SnackbarMessage.SimpleMessage(
+                    title = MessageData.StringRes(Res.string.snackbar_drive_mode_gms_disabled_title),
+                    description = MessageData.StringRes(Res.string.snackbar_drive_mode_gms_disabled_description)
+                )
+            }
+            LocationRequestStatus.GmsLocationEnabled -> {
+                null
+            }
         }
     }
 
     override fun handleCurrentLocationRequest(locationRequestStatus: LocationRequestStatus): SnackbarMessage? {
         return when (locationRequestStatus) {
-            LocationRequestStatus.ShowRationale -> SnackbarMessage.SimpleMessage(
-                title = MessageData.StringRes(
-                    Res.string.snackbar_current_location_rationale_title
+            LocationRequestStatus.ShowRationale -> {
+                SnackbarMessage.SimpleMessage(
+                    title =
+                        MessageData.StringRes(
+                            Res.string.snackbar_current_location_rationale_title
+                        )
                 )
-            )
-            LocationRequestStatus.FineLocationDenied -> SnackbarMessage.SimpleMessage(
-                title = MessageData.StringRes(
-                    Res.string.snackbar_current_location_fine_location_denied
+            }
+            LocationRequestStatus.FineLocationDenied -> {
+                SnackbarMessage.SimpleMessage(
+                    title =
+                        MessageData.StringRes(
+                            Res.string.snackbar_current_location_fine_location_denied
+                        )
                 )
-            )
-            LocationRequestStatus.PermissionDenied -> SnackbarMessage.ActionMessage(
-                title = MessageData.StringRes(Res.string.snackbar_current_location_permission_denied),
-                onAction = {
-                    context.openAppSettings()
-                }
-            )
-            LocationRequestStatus.GmsLocationDisabled -> SnackbarMessage.SimpleMessage(
-                title = MessageData.StringRes(Res.string.snackbar_current_location_gms_disabled_title),
-                description = MessageData.StringRes(Res.string.snackbar_current_location_gms_disabled_description)
-            )
-            LocationRequestStatus.GmsLocationEnabled -> null
+            }
+            LocationRequestStatus.PermissionDenied -> {
+                SnackbarMessage.ActionMessage(
+                    title = MessageData.StringRes(Res.string.snackbar_current_location_permission_denied),
+                    onAction = {
+                        context.openAppSettings()
+                    }
+                )
+            }
+            LocationRequestStatus.GmsLocationDisabled -> {
+                SnackbarMessage.SimpleMessage(
+                    title = MessageData.StringRes(Res.string.snackbar_current_location_gms_disabled_title),
+                    description = MessageData.StringRes(Res.string.snackbar_current_location_gms_disabled_description)
+                )
+            }
+            LocationRequestStatus.GmsLocationEnabled -> {
+                null
+            }
         }
     }
 }

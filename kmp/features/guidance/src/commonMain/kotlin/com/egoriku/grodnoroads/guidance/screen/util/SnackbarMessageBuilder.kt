@@ -6,6 +6,7 @@ import com.egoriku.grodnoroads.location.requester.LocationRequestStatus
 
 interface SnackbarMessageBuilder {
     fun handleDriveModeRequest(locationRequestStatus: LocationRequestStatus): SnackbarMessage?
+
     fun handleCurrentLocationRequest(locationRequestStatus: LocationRequestStatus): SnackbarMessage?
 }
 

@@ -72,16 +72,18 @@ private fun SettingsUi(
 ) {
     Surface(color = MaterialTheme.colorScheme.background) {
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(contentPadding),
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(contentPadding),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(64.dp),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .height(64.dp),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -93,9 +95,10 @@ private fun SettingsUi(
             }
             Card(modifier = Modifier.padding(horizontal = 16.dp)) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp)
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp)
                 ) {
                     Text(
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
@@ -125,9 +128,10 @@ private fun SettingsUi(
             }
             Card(modifier = Modifier.padding(horizontal = 16.dp)) {
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp)
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp)
                 ) {
                     Text(
                         modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
@@ -173,11 +177,12 @@ private fun SettingsListItem(
     onClick: () -> Unit
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 44.dp)
-            .clickable(onClick = onClick)
-            .padding(paddingValues),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = 44.dp)
+                .clickable(onClick = onClick)
+                .padding(paddingValues),
         horizontalArrangement = Arrangement.spacedBy(16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -192,9 +197,10 @@ private fun SettingsListItem(
 
 @PreviewGrodnoRoads
 @Composable
-private fun AppSettingsScreenPreview() = GrodnoRoadsM3ThemePreview {
-    AppSettingsScreen(
-        settingsComponent = AppSettingsComponentPreview(),
-        contentPadding = PaddingValues()
-    )
-}
+private fun AppSettingsScreenPreview() =
+    GrodnoRoadsM3ThemePreview {
+        AppSettingsScreen(
+            settingsComponent = AppSettingsComponentPreview(),
+            contentPadding = PaddingValues()
+        )
+    }

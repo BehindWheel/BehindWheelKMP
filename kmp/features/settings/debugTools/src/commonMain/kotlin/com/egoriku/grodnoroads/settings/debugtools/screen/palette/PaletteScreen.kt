@@ -31,15 +31,17 @@ fun PaletteScreen(
         contentWindowInsets = WindowInsets()
     ) {
         Material3Palette(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(it)
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(it)
         )
     }
 }
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun PaletteScreenPreview() = GrodnoRoadsM3ThemePreview {
-    PaletteScreen(onBack = {})
-}
+private fun PaletteScreenPreview() =
+    GrodnoRoadsM3ThemePreview {
+        PaletteScreen(onBack = {})
+    }

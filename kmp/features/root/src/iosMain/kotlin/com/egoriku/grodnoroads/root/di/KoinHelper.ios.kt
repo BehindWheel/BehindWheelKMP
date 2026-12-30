@@ -7,7 +7,8 @@ import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
-internal actual val platformDataStoreModule = module {
-    single { dataStore() }
-    singleOf(::IosLocationService) { bind<LocationService>() }
-}
+internal actual val platformDataStoreModule =
+    module {
+        single { dataStore() }
+        singleOf(::IosLocationService) { bind<LocationService>() }
+    }

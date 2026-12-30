@@ -14,11 +14,12 @@ import kotlinx.coroutines.flow.StateFlow
 
 @Stable
 interface AppearanceComponent {
-
     val state: StateFlow<State>
 
     fun modify(preference: AppearancePref)
+
     fun update(preference: AppearancePref)
+
     fun closeDialog()
 
     @Stable
@@ -38,15 +39,16 @@ interface AppearanceComponent {
 
         data class AppLanguage(
             val current: Language = Language.Russian,
-            val values: List<Language> = buildList {
-                add(Language.System)
-                add(Language.Russian)
+            val values: List<Language> =
+                buildList {
+                    add(Language.System)
+                    add(Language.Russian)
 
-                if (isBYLocaleSupported()) {
-                    add(Language.Belarusian)
+                    if (isBYLocaleSupported()) {
+                        add(Language.Belarusian)
+                    }
+                    add(Language.English)
                 }
-                add(Language.English)
-            }
         ) : AppearancePref
 
         data class MapTypeAppearance(
@@ -54,13 +56,20 @@ interface AppearanceComponent {
             val values: List<MapType> = MapType.entries
         ) : AppearancePref
 
-        data class KeepScreenOn(val enabled: Boolean = false) : AppearancePref
+        data class KeepScreenOn(
+            val enabled: Boolean = false
+        ) : AppearancePref
     }
 
     @Stable
     sealed interface AppearanceDialogState {
-        data class ThemeDialogState(val themes: AppTheme) : AppearanceDialogState
-        data class LanguageDialogState(val languages: AppLanguage) : AppearanceDialogState
+        data class ThemeDialogState(
+            val themes: AppTheme
+        ) : AppearanceDialogState
+
+        data class LanguageDialogState(
+            val languages: AppLanguage
+        ) : AppearanceDialogState
 
         data object None : AppearanceDialogState
     }

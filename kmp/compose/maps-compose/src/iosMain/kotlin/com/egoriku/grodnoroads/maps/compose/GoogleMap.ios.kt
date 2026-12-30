@@ -80,14 +80,15 @@ actual fun GoogleMap(
 
     var isInitialLoading by rememberMutableState { false }
 
-    val googleMap = remember {
-        GMSMapView(
-            frame = CGRectZero.readValue(),
-            camera = updatedCameraPositionProvider().platformCameraPosition
-        ).apply {
-            this.backgroundColor = backgroundColor.toUIColor()
+    val googleMap =
+        remember {
+            GMSMapView(
+                frame = CGRectZero.readValue(),
+                camera = updatedCameraPositionProvider().platformCameraPosition
+            ).apply {
+                this.backgroundColor = backgroundColor.toUIColor()
+            }
         }
-    }
 
     var mapUpdater by remember(googleMap) {
         mutableStateOf<MapUpdaterIos?>(
@@ -100,50 +101,55 @@ actual fun GoogleMap(
         )
     }
 
-    val delegate = remember {
-        object : NSObject(), GMSMapViewDelegateProtocol {
-            override fun mapViewDidFinishTileRendering(mapView: GMSMapView) {
-                if (!isInitialLoading) {
-                    updatedOnMapLoad(googleMap)
-                    isInitialLoading = true
+    val delegate =
+        remember {
+            object : NSObject(), GMSMapViewDelegateProtocol {
+                override fun mapViewDidFinishTileRendering(mapView: GMSMapView) {
+                    if (!isInitialLoading) {
+                        updatedOnMapLoad(googleMap)
+                        isInitialLoading = true
+                    }
                 }
-            }
 
-            override fun mapView(mapView: GMSMapView, willMove: Boolean) {
-                val state = when {
-                    willMove -> CameraMoveState.UserGesture
-                    else -> CameraMoveState.Animating
+                override fun mapView(
+                    mapView: GMSMapView,
+                    willMove: Boolean
+                ) {
+                    val state =
+                        when {
+                            willMove -> CameraMoveState.UserGesture
+                            else -> CameraMoveState.Animating
+                        }
+                    updatedCameraMoveState(state)
                 }
-                updatedCameraMoveState(state)
-            }
 
-            override fun mapView(
-                mapView: GMSMapView,
-                idleAtCameraPosition: GMSCameraPosition
-            ) {
-                updatedCameraMoveState(CameraMoveState.Idle)
-                updatedOnProjectionChange(googleMap.projection)
-                updatedOnZoomChange(ZoomLevelState.Idle(zoom = googleMap.zoom))
-                updatedOnBearingChange(idleAtCameraPosition.bearing.toFloat())
-            }
+                override fun mapView(
+                    mapView: GMSMapView,
+                    idleAtCameraPosition: GMSCameraPosition
+                ) {
+                    updatedCameraMoveState(CameraMoveState.Idle)
+                    updatedOnProjectionChange(googleMap.projection)
+                    updatedOnZoomChange(ZoomLevelState.Idle(zoom = googleMap.zoom))
+                    updatedOnBearingChange(idleAtCameraPosition.bearing.toFloat())
+                }
 
-            override fun mapView(
-                mapView: GMSMapView,
-                didTapMarker: GMSMarker
-            ): Boolean {
-                mapUpdater?.clickMarker(didTapMarker)
+                override fun mapView(
+                    mapView: GMSMapView,
+                    didTapMarker: GMSMarker
+                ): Boolean {
+                    mapUpdater?.clickMarker(didTapMarker)
 
-                return true
-            }
+                    return true
+                }
 
-            override fun mapView(
-                mapView: GMSMapView,
-                didLongPressAtCoordinate: CValue<CLLocationCoordinate2D>
-            ) {
-                mapUpdater?.mapLongPressEvent(didLongPressAtCoordinate.toLatLng())
+                override fun mapView(
+                    mapView: GMSMapView,
+                    didLongPressAtCoordinate: CValue<CLLocationCoordinate2D>
+                ) {
+                    mapUpdater?.mapLongPressEvent(didLongPressAtCoordinate.toLatLng())
+                }
             }
         }
-    }
 
     UIKitView(
         factory = {
@@ -155,10 +161,11 @@ actual fun GoogleMap(
         onRelease = {
             it.removeFromSuperview()
         },
-        properties = UIKitInteropProperties(
-            interactionMode = UIKitInteropInteractionMode.NonCooperative,
-            isNativeAccessibilityEnabled = true
-        )
+        properties =
+            UIKitInteropProperties(
+                interactionMode = UIKitInteropInteractionMode.NonCooperative,
+                isNativeAccessibilityEnabled = true
+            )
     )
 
     DisposableEffect(mapUpdater) {
@@ -211,7 +218,10 @@ private fun MapPaddingDecorator.updateContentPadding(
 }
 
 @OptIn(ExperimentalForeignApi::class)
-private fun updateMapProperties(googleMap: GMSMapView, mapProperties: MapProperties) {
+private fun updateMapProperties(
+    googleMap: GMSMapView,
+    mapProperties: MapProperties
+) {
     googleMap.apply {
         myLocationEnabled = mapProperties.isMyLocationEnabled
         mapType = mapProperties.mapType.toiOSMapType()
@@ -222,15 +232,19 @@ private fun updateMapProperties(googleMap: GMSMapView, mapProperties: MapPropert
 }
 
 @OptIn(ExperimentalForeignApi::class)
-private fun updateMapUiSettings(googleMap: GMSMapView, mapUiSettings: MapUiSettings) {
+private fun updateMapUiSettings(
+    googleMap: GMSMapView,
+    mapUiSettings: MapUiSettings
+) {
     with(googleMap.settings) {
         compassButton = mapUiSettings.compassEnabled
         myLocationButton = mapUiSettings.myLocationButtonEnabled
     }
 }
 
-private val insetBottom = UIApplication.sharedApplication
-    .keyWindow
-    ?.safeAreaInsets
-    ?.useContents { bottom }
-    ?.toInt() ?: 0
+private val insetBottom =
+    UIApplication.sharedApplication
+        .keyWindow
+        ?.safeAreaInsets
+        ?.useContents { bottom }
+        ?.toInt() ?: 0

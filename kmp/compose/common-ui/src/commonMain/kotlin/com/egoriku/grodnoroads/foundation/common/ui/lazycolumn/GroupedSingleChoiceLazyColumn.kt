@@ -71,10 +71,11 @@ fun <T> GroupedSingleChoiceLazyColumn(
                     text = group.header,
                     style = MaterialTheme.typography.titleSmall,
                     color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .background(MaterialTheme.colorScheme.surface)
-                        .padding(horizontal = 20.dp, vertical = 12.dp)
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .background(MaterialTheme.colorScheme.surface)
+                            .padding(horizontal = 20.dp, vertical = 12.dp)
                 )
             }
             items(
@@ -84,12 +85,13 @@ fun <T> GroupedSingleChoiceLazyColumn(
                 val isSelected = item == selectedItem
 
                 Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clickable {
-                            selectedItem = item
-                            onSelect(item)
-                        }
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .clickable {
+                                selectedItem = item
+                                onSelect(item)
+                            }
                 ) {
                     itemContent(item, isSelected) {
                         selectedItem = item
@@ -107,10 +109,11 @@ fun <T> GroupedSingleChoiceLazyColumn(
 private fun GroupedSingleChoiceLazyColumnPreview(
     @PreviewParameter(PlatformPreviewProvider::class) platform: Platform
 ) = GrodnoRoadsM3ThemePreview(platform = platform) {
-    val groups = listOf(
-        Group(header = "Group A", items = listOf("Apple", "Avocado")),
-        Group(header = "Group B", items = listOf("Banana", "Blueberry"))
-    )
+    val groups =
+        listOf(
+            Group(header = "Group A", items = listOf("Apple", "Avocado")),
+            Group(header = "Group B", items = listOf("Banana", "Blueberry"))
+        )
 
     GroupedSingleChoiceLazyColumn(
         groups = groups,

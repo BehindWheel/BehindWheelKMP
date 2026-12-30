@@ -15,7 +15,6 @@ internal class SnackbarDataImpl(
     private val continuation: CancellableContinuation<Unit>,
     override val message: SnackbarMessage
 ) : SnackbarData {
-
     override fun dismiss() {
         if (continuation.isActive) continuation.resume(Unit)
     }

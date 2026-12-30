@@ -8,7 +8,6 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
 
 class ChangelogFormatterTest {
-
     @OptIn(ExperimentalTime::class)
     @Test
     fun formatterTest() {
@@ -18,13 +17,15 @@ class ChangelogFormatterTest {
         )
         assertEquals(
             expected = "5 January, 2023",
-            actual = ChangelogFormatter.format(
-                timestamp = LocalDate(
-                    year = 2023,
-                    month = 1,
-                    day = 5
-                ).atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds()
-            )
+            actual =
+                ChangelogFormatter.format(
+                    timestamp =
+                        LocalDate(
+                            year = 2023,
+                            month = 1,
+                            day = 5
+                        ).atStartOfDayIn(TimeZone.UTC).toEpochMilliseconds()
+                )
         )
     }
 }

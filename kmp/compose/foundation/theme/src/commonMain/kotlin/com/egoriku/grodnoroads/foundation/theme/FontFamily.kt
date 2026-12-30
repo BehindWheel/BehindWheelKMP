@@ -10,10 +10,11 @@ import com.egoriku.grodnoroads.compose.resources.roboto_regular
 import org.jetbrains.compose.resources.Font
 
 @Composable
-private fun GrodnoRoadsFontFamily() = FontFamily(
-    Font(Res.font.roboto_regular, weight = FontWeight.Normal),
-    Font(Res.font.roboto_medium, weight = FontWeight.Medium)
-)
+private fun GrodnoRoadsFontFamily() =
+    FontFamily(
+        Font(Res.font.roboto_regular, weight = FontWeight.Normal),
+        Font(Res.font.roboto_medium, weight = FontWeight.Medium)
+    )
 
 @Composable
 internal fun grodnoRoadsTypography(): Typography {

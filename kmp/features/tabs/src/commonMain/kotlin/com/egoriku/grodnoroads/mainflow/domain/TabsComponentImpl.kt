@@ -24,28 +24,29 @@ import kotlinx.serialization.Serializable
 fun buildTabComponent(
     componentContext: ComponentContext,
     onOpenPage: (Page) -> Unit
-): TabsComponent = TabsComponentImpl(
-    componentContext = componentContext,
-    onOpenPage = onOpenPage
-)
+): TabsComponent =
+    TabsComponentImpl(
+        componentContext = componentContext,
+        onOpenPage = onOpenPage
+    )
 
 internal class TabsComponentImpl(
     componentContext: ComponentContext,
     private val onOpenPage: (Page) -> Unit
 ) : TabsComponent,
     ComponentContext by componentContext {
-
     private val navigation = StackNavigation<Config>()
     private val reportingNavigation = SlotNavigation<ReportingConfig>()
 
-    private val stack = childStack(
-        source = navigation,
-        serializer = Config.serializer(),
-        initialConfiguration = Config.Guidance,
-        handleBackButton = true,
-        key = "TabStack",
-        childFactory = ::processChild
-    )
+    private val stack =
+        childStack(
+            source = navigation,
+            serializer = Config.serializer(),
+            initialConfiguration = Config.Guidance,
+            handleBackButton = true,
+            key = "TabStack",
+            childFactory = ::processChild
+        )
 
     override val childStack: StateFlow<ChildStack<*, Child>> = stack.toStateFlow()
     override val childSlot: StateFlow<ChildSlot<*, Any>> =
@@ -60,20 +61,24 @@ internal class TabsComponentImpl(
         config: Config,
         componentContext: ComponentContext
     ) = when (config) {
-        is Config.Guidance -> Child.Guidance(
-            buildGuidanceComponent(
-                componentContext = componentContext,
-                onOpenReporting = {
-                    reportingNavigation.activate(ReportingConfig)
-                }
+        is Config.Guidance -> {
+            Child.Guidance(
+                buildGuidanceComponent(
+                    componentContext = componentContext,
+                    onOpenReporting = {
+                        reportingNavigation.activate(ReportingConfig)
+                    }
+                )
             )
-        )
-        is Config.AppSettings -> Child.AppSettings(
-            buildAppSettingsComponent(
-                componentContext = componentContext,
-                onOpen = onOpenPage
+        }
+        is Config.AppSettings -> {
+            Child.AppSettings(
+                buildAppSettingsComponent(
+                    componentContext = componentContext,
+                    onOpen = onOpenPage
+                )
             )
-        )
+        }
     }
 
     override fun onSelectTab(index: Int) {

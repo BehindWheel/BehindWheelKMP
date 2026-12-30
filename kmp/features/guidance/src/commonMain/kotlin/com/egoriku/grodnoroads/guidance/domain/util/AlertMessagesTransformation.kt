@@ -20,15 +20,25 @@ private const val MIN_SPEED = 10
 fun alertMessagesTransformation(): suspend (MapEvents, LastLocation, MapConfig, AppMode) -> List<Alert> {
     return { mapEvents, lastLocation, config, appMode ->
         when (lastLocation) {
-            LastLocation.None -> emptyList()
-            else -> when {
-                !config.alertsEnabled && appMode != AppMode.Drive -> emptyList()
-                lastLocation.speed > MIN_SPEED -> makeAlertMessage(
-                    mapEvents = mapEvents.data,
-                    lastLocation = lastLocation,
-                    alertDistance = config.alertRadius
-                )
-                else -> emptyList()
+            LastLocation.None -> {
+                emptyList()
+            }
+            else -> {
+                when {
+                    !config.alertsEnabled && appMode != AppMode.Drive -> {
+                        emptyList()
+                    }
+                    lastLocation.speed > MIN_SPEED -> {
+                        makeAlertMessage(
+                            mapEvents = mapEvents.data,
+                            lastLocation = lastLocation,
+                            alertDistance = config.alertRadius
+                        )
+                    }
+                    else -> {
+                        emptyList()
+                    }
+                }
             }
         }
     }
@@ -40,61 +50,72 @@ private fun makeAlertMessage(
     alertDistance: Int
 ) = mapEvents.mapNotNull { event ->
     when (lastLocation) {
-        LastLocation.None -> null
+        LastLocation.None -> {
+            null
+        }
         else -> {
-            val distance = computeDistance(
-                eventLatLng = event.position,
-                offsetLatLng = computeOffset(
-                    from = lastLocation.latLng,
-                    distance = alertDistance.toDouble(),
-                    heading = lastLocation.bearing.toDouble()
-                ),
-                currentLatLnt = lastLocation.latLng,
-                distanceRadius = alertDistance
-            )
+            val distance =
+                computeDistance(
+                    eventLatLng = event.position,
+                    offsetLatLng =
+                        computeOffset(
+                            from = lastLocation.latLng,
+                            distance = alertDistance.toDouble(),
+                            heading = lastLocation.bearing.toDouble()
+                        ),
+                    currentLatLnt = lastLocation.latLng,
+                    distanceRadius = alertDistance
+                )
 
             when (distance) {
-                null -> null
-                else -> when (event) {
-                    is Camera -> {
-                        if (event.angle == -1f) {
-                            return@mapNotNull CameraAlert(
+                null -> {
+                    null
+                }
+                else -> {
+                    when (event) {
+                        is Camera -> {
+                            if (event.angle == -1f) {
+                                return@mapNotNull CameraAlert(
+                                    id = event.id,
+                                    distance = distance,
+                                    // TODO: handle car type
+                                    speedLimit = event.speedCar,
+                                    cameraType = event.cameraType
+                                )
+                            }
+
+                            val inRange =
+                                isAngleInRange(
+                                    cameraAngle = event.angle,
+                                    bidirectional = event.bidirectional,
+                                    bearing = lastLocation.bearing
+                                )
+
+                            val onRoad =
+                                inRange &&
+                                    isUserOnCameraRoad(
+                                        cameraLatLng = event.position,
+                                        cameraAngle = event.angle,
+                                        userLatLng = lastLocation.latLng
+                                    )
+
+                            CameraAlert(
                                 id = event.id,
                                 distance = distance,
                                 // TODO: handle car type
                                 speedLimit = event.speedCar,
                                 cameraType = event.cameraType
+                            ).takeIf { onRoad }
+                        }
+                        is Reports -> {
+                            IncidentAlert(
+                                // TODO: in future use id from Group
+                                id = event.id,
+                                distance = distance,
+                                messages = event.messages,
+                                mapEventType = event.mapEventType
                             )
                         }
-
-                        val inRange = isAngleInRange(
-                            cameraAngle = event.angle,
-                            bidirectional = event.bidirectional,
-                            bearing = lastLocation.bearing
-                        )
-
-                        val onRoad = inRange && isUserOnCameraRoad(
-                            cameraLatLng = event.position,
-                            cameraAngle = event.angle,
-                            userLatLng = lastLocation.latLng
-                        )
-
-                        CameraAlert(
-                            id = event.id,
-                            distance = distance,
-                            // TODO: handle car type
-                            speedLimit = event.speedCar,
-                            cameraType = event.cameraType
-                        ).takeIf { onRoad }
-                    }
-                    is Reports -> {
-                        IncidentAlert(
-                            // TODO: in future use id from Group
-                            id = event.id,
-                            distance = distance,
-                            messages = event.messages,
-                            mapEventType = event.mapEventType
-                        )
                     }
                 }
             }
@@ -117,6 +138,8 @@ private fun computeDistance(
                 else -> null
             }
         }
-        else -> null
+        else -> {
+            null
+        }
     }
 }

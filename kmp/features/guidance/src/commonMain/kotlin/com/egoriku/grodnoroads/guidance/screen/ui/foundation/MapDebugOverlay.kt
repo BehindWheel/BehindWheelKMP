@@ -37,7 +37,10 @@ fun MapDebugOverlay(
 }
 
 @Composable
-private fun MapDebugRow(label: String, value: String) {
+private fun MapDebugRow(
+    label: String,
+    value: String
+) {
     Text(
         text = "$label: $value",
         style = MaterialTheme.typography.labelSmall
@@ -46,12 +49,13 @@ private fun MapDebugRow(label: String, value: String) {
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun PreviewMapDebugOverlayPreview() = GrodnoRoadsM3ThemePreview {
-    Box(modifier = Modifier.background(Color.LightGray)) {
-        MapDebugOverlay(
-            mapZoom = 14.5f,
-            targetZoom = 13.0f,
-            modifier = Modifier.padding(16.dp)
-        )
+private fun PreviewMapDebugOverlayPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Box(modifier = Modifier.background(Color.LightGray)) {
+            MapDebugOverlay(
+                mapZoom = 14.5f,
+                targetZoom = 13.0f,
+                modifier = Modifier.padding(16.dp)
+            )
+        }
     }
-}

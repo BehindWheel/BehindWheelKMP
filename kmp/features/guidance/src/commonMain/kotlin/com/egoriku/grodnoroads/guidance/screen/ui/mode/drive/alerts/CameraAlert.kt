@@ -68,11 +68,12 @@ fun CameraAlert(
                     Text(
                         modifier = Modifier.fillMaxWidth(),
                         textAlign = TextAlign.Center,
-                        text = pluralStringResource(
-                            Res.plurals.camera_alerts_plurals_distance,
-                            distance,
-                            distance
-                        ),
+                        text =
+                            pluralStringResource(
+                                Res.plurals.camera_alerts_plurals_distance,
+                                distance,
+                                distance
+                            ),
                         style = MaterialTheme.typography.bodySmall
                     )
                 }
@@ -87,43 +88,44 @@ fun CameraAlert(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewStationaryAlertPreview() = GrodnoRoadsM3ThemePreview {
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        CameraAlert(
-            distance = 200,
-            speedLimit = 60,
-            imageVector = GrodnoRoads.Colored.StationaryCamera,
-            title = stringResource(Res.string.alerts_stationary_camera)
-        )
-        CameraAlert(
-            distance = 200,
-            speedLimit = -1,
-            imageVector = GrodnoRoads.Colored.StationaryCamera,
-            title = stringResource(Res.string.alerts_stationary_camera)
-        )
-        CameraAlert(
-            distance = 200,
-            speedLimit = 60,
-            imageVector = GrodnoRoads.Colored.MobileCamera,
-            title = stringResource(Res.string.alerts_mobile_camera)
-        )
-        CameraAlert(
-            distance = 200,
-            speedLimit = -1,
-            imageVector = GrodnoRoads.Colored.MobileCamera,
-            title = stringResource(Res.string.alerts_mobile_camera)
-        )
-        CameraAlert(
-            distance = 200,
-            speedLimit = 60,
-            imageVector = GrodnoRoads.Colored.MediumSpeedCamera,
-            title = stringResource(Res.string.alerts_mobile_camera)
-        )
-        CameraAlert(
-            distance = 200,
-            speedLimit = -1,
-            imageVector = GrodnoRoads.Colored.MediumSpeedCamera,
-            title = stringResource(Res.string.alerts_mobile_camera)
-        )
+private fun PreviewStationaryAlertPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            CameraAlert(
+                distance = 200,
+                speedLimit = 60,
+                imageVector = GrodnoRoads.Colored.StationaryCamera,
+                title = stringResource(Res.string.alerts_stationary_camera)
+            )
+            CameraAlert(
+                distance = 200,
+                speedLimit = -1,
+                imageVector = GrodnoRoads.Colored.StationaryCamera,
+                title = stringResource(Res.string.alerts_stationary_camera)
+            )
+            CameraAlert(
+                distance = 200,
+                speedLimit = 60,
+                imageVector = GrodnoRoads.Colored.MobileCamera,
+                title = stringResource(Res.string.alerts_mobile_camera)
+            )
+            CameraAlert(
+                distance = 200,
+                speedLimit = -1,
+                imageVector = GrodnoRoads.Colored.MobileCamera,
+                title = stringResource(Res.string.alerts_mobile_camera)
+            )
+            CameraAlert(
+                distance = 200,
+                speedLimit = 60,
+                imageVector = GrodnoRoads.Colored.MediumSpeedCamera,
+                title = stringResource(Res.string.alerts_mobile_camera)
+            )
+            CameraAlert(
+                distance = 200,
+                speedLimit = -1,
+                imageVector = GrodnoRoads.Colored.MediumSpeedCamera,
+                title = stringResource(Res.string.alerts_mobile_camera)
+            )
+        }
     }
-}

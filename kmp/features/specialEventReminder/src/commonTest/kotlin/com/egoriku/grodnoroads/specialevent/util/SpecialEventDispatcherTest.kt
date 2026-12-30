@@ -8,7 +8,6 @@ import kotlin.test.assertNull
 import kotlinx.datetime.LocalDateTime
 
 class SpecialEventDispatcherTest {
-
     @Test
     fun testCalculateType() {
         val springDate = LocalDateTime(2023, 5, 30, 0, 0)

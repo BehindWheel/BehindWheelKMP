@@ -38,75 +38,80 @@ internal fun DismissableRow(
     val offsetPercentY by remember { derivedStateOf { offsetY.value / height } }
     val alpha by remember {
         derivedStateOf {
-            val percent = when {
-                offsetPercentX != 0f -> offsetPercentX
-                offsetPercentY != 0f -> offsetPercentY
-                else -> 0f
-            }
+            val percent =
+                when {
+                    offsetPercentX != 0f -> offsetPercentX
+                    offsetPercentY != 0f -> offsetPercentY
+                    else -> 0f
+                }
             1 - 2 * abs(percent) / 0.7f
         }
     }
     Row(
         horizontalArrangement = Arrangement.Center,
         content = content,
-        modifier = modifier
-            .fillMaxWidth()
-            .onSizeChanged {
-                width = it.width.toFloat()
-                height = it.height.toFloat()
-            }
-            .graphicsLayer {
-                this.alpha = alpha
-                translationX = offsetX.value
-                translationY = offsetY.value
-            }
-            .draggable(
-                state = rememberDraggableState { delta ->
-                    coroutineScope.launch {
-                        offsetX.snapTo(offsetX.value + delta)
-                    }
-                },
-                orientation = Orientation.Horizontal,
-                onDragStopped = {
-                    val targetValue = when {
-                        offsetPercentX >= 0.3f -> width
-                        offsetPercentX <= -0.3f -> -width
-                        else -> 0f
-                    }
-                    coroutineScope.launch {
-                        offsetX.animateTo(
-                            targetValue = targetValue,
-                            animationSpec = tween(
-                                durationMillis = 300
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .onSizeChanged {
+                    width = it.width.toFloat()
+                    height = it.height.toFloat()
+                }.graphicsLayer {
+                    this.alpha = alpha
+                    translationX = offsetX.value
+                    translationY = offsetY.value
+                }.draggable(
+                    state =
+                        rememberDraggableState { delta ->
+                            coroutineScope.launch {
+                                offsetX.snapTo(offsetX.value + delta)
+                            }
+                        },
+                    orientation = Orientation.Horizontal,
+                    onDragStopped = {
+                        val targetValue =
+                            when {
+                                offsetPercentX >= 0.3f -> width
+                                offsetPercentX <= -0.3f -> -width
+                                else -> 0f
+                            }
+                        coroutineScope.launch {
+                            offsetX.animateTo(
+                                targetValue = targetValue,
+                                animationSpec =
+                                    tween(
+                                        durationMillis = 300
+                                    )
                             )
-                        )
-                        if (targetValue != 0f) onDismiss()
+                            if (targetValue != 0f) onDismiss()
+                        }
                     }
-                }
-            )
-            .draggable(
-                state = rememberDraggableState { delta ->
-                    coroutineScope.launch {
-                        val targetValue = offsetY.value + delta
-                        offsetY.snapTo(targetValue.coerceAtLeast(0f))
-                    }
-                },
-                orientation = Orientation.Vertical,
-                onDragStopped = {
-                    val targetValue = when {
-                        offsetPercentY >= 0.1f -> height
-                        else -> 0f
-                    }
-                    coroutineScope.launch {
-                        offsetY.animateTo(
-                            targetValue = targetValue,
-                            animationSpec = tween(
-                                durationMillis = 300
+                ).draggable(
+                    state =
+                        rememberDraggableState { delta ->
+                            coroutineScope.launch {
+                                val targetValue = offsetY.value + delta
+                                offsetY.snapTo(targetValue.coerceAtLeast(0f))
+                            }
+                        },
+                    orientation = Orientation.Vertical,
+                    onDragStopped = {
+                        val targetValue =
+                            when {
+                                offsetPercentY >= 0.1f -> height
+                                else -> 0f
+                            }
+                        coroutineScope.launch {
+                            offsetY.animateTo(
+                                targetValue = targetValue,
+                                animationSpec =
+                                    tween(
+                                        durationMillis = 300
+                                    )
                             )
-                        )
-                        if (targetValue != 0f) onDismiss()
+                            if (targetValue != 0f) onDismiss()
+                        }
                     }
-                }
-            )
+                )
     )
 }

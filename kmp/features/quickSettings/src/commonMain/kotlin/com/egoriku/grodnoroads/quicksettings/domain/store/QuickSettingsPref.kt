@@ -26,8 +26,12 @@ sealed interface QuickSettingsPref {
     ) : QuickSettingsPref
 
     @Stable
-    data class TrafficJamOnMap(val isShow: Boolean = false) : QuickSettingsPref
+    data class TrafficJamOnMap(
+        val isShow: Boolean = false
+    ) : QuickSettingsPref
 
     @Stable
-    data class VoiceAlerts(val enabled: Boolean = true) : QuickSettingsPref
+    data class VoiceAlerts(
+        val enabled: Boolean = true
+    ) : QuickSettingsPref
 }

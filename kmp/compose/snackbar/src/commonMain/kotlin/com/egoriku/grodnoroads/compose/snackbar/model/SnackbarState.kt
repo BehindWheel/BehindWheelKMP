@@ -8,7 +8,6 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 
 @Stable
 class SnackbarState {
-
     var currentSnackbarData by mutableStateOf<SnackbarData?>(null)
         private set
 

@@ -20,10 +20,11 @@ fun HorizontalScrollableRow(
     content: @Composable RowScope.() -> Unit
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
-            .padding(paddingValues),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState())
+                .padding(paddingValues),
         horizontalArrangement = horizontalArrangement,
         content = content
     )

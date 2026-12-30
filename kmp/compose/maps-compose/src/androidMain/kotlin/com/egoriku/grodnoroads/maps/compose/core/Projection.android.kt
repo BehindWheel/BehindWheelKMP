@@ -6,20 +6,23 @@ import com.google.android.gms.maps.Projection
 
 actual typealias Projection = Projection
 
-actual fun Projection.toScreenLatLng(point: Point) = LatLng(
-    fromScreenLocation(
-        /* point = */
-        android.graphics.Point(
-            /* x = */
-            point.x.toInt(),
-            /* y = */
-            point.y.toInt()
+actual fun Projection.toScreenLatLng(point: Point) =
+    LatLng(
+        fromScreenLocation(
+            // point =
+            android.graphics.Point(
+                // x =
+                point.x.toInt(),
+                // y =
+                point.y.toInt()
+            )
         )
     )
-)
 actual typealias PlatformPoint = PointF
 
-actual class Point actual constructor(val platformPoint: PlatformPoint) {
+actual class Point actual constructor(
+    val platformPoint: PlatformPoint
+) {
     actual val x: Float
         get() = platformPoint.x
 

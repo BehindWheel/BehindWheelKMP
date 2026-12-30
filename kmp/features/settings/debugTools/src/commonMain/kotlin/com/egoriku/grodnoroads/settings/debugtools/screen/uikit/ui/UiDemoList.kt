@@ -34,9 +34,10 @@ import com.egoriku.grodnoroads.settings.debugtools.screen.uikit.ui.demo.DemoTriS
 @Composable
 internal fun UiDemoList(modifier: Modifier = Modifier) {
     Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .navigationBarsPadding(),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .navigationBarsPadding(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         DemoSwitch()
@@ -64,6 +65,7 @@ internal fun UiDemoList(modifier: Modifier = Modifier) {
 
 @Preview(heightDp = 3000)
 @Composable
-private fun UiDemoListPreview() = GrodnoRoadsM3ThemePreview {
-    UiDemoList(modifier = Modifier.padding(16.dp))
-}
+private fun UiDemoListPreview() =
+    GrodnoRoadsM3ThemePreview {
+        UiDemoList(modifier = Modifier.padding(16.dp))
+    }

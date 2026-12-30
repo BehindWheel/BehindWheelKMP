@@ -39,19 +39,21 @@ fun ChooseLocation(
 
     Box(modifier = modifier.fillMaxSize()) {
         PinMarker(
-            modifier = Modifier
-                .align(Alignment.Center)
-                .offset(y = markerVerticalOffset),
+            modifier =
+                Modifier
+                    .align(Alignment.Center)
+                    .offset(y = markerVerticalOffset),
             animate = isCameraMoving,
             onPositionUpdate = {
                 markerOffset = it
             }
         )
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.BottomCenter)
-                .padding(bottom = 32.dp),
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 32.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(48.dp, Alignment.CenterHorizontally)
         ) {
@@ -80,10 +82,11 @@ fun ChooseLocation(
 
 @PreviewGrodnoRoads
 @Composable
-private fun ChooseLocationPreview() = GrodnoRoadsM3ThemePreview {
-    ChooseLocation(
-        isCameraMoving = false,
-        onCancel = {},
-        onLocationSelect = {}
-    )
-}
+private fun ChooseLocationPreview() =
+    GrodnoRoadsM3ThemePreview {
+        ChooseLocation(
+            isCameraMoving = false,
+            onCancel = {},
+            onLocationSelect = {}
+        )
+    }

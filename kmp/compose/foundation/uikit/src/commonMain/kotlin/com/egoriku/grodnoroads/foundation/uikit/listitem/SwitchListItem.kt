@@ -35,31 +35,33 @@ fun SwitchListItem(
     onCheckedChange: (Boolean) -> Unit
 ) {
     Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .toggleable(
-                value = isChecked,
-                role = Role.Switch,
-                onValueChange = onCheckedChange
-            )
-            .padding(horizontal = 20.dp),
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .toggleable(
+                    value = isChecked,
+                    role = Role.Switch,
+                    onValueChange = onCheckedChange
+                ).padding(horizontal = 20.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         if (imageVector != null) {
             Icon(
-                modifier = Modifier
-                    .align(Alignment.Top)
-                    .padding(top = 8.dp),
+                modifier =
+                    Modifier
+                        .align(Alignment.Top)
+                        .padding(top = 8.dp),
                 tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.6f),
                 imageVector = imageVector,
                 contentDescription = null
             )
         }
         Column(
-            modifier = Modifier
-                .padding(vertical = 8.dp)
-                .weight(1f)
+            modifier =
+                Modifier
+                    .padding(vertical = 8.dp)
+                    .weight(1f)
         ) {
             Text(
                 text = text,
@@ -89,11 +91,12 @@ fun SwitchListItem(
 ) {
     BasicListItem(
         modifier = modifier,
-        touchModifier = Modifier.toggleable(
-            value = isChecked,
-            role = Role.Switch,
-            onValueChange = onCheckedChange
-        ),
+        touchModifier =
+            Modifier.toggleable(
+                value = isChecked,
+                role = Role.Switch,
+                onValueChange = onCheckedChange
+            ),
         imageVector = imageVector,
         text = text
     ) {
@@ -106,37 +109,38 @@ fun SwitchListItem(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewSwitchListItemPreview() = GrodnoRoadsM3ThemePreview {
-    var isChecked1 by rememberMutableState { false }
-    var isChecked2 by rememberMutableState { false }
-    var isChecked3 by rememberMutableState { false }
+private fun PreviewSwitchListItemPreview() =
+    GrodnoRoadsM3ThemePreview {
+        var isChecked1 by rememberMutableState { false }
+        var isChecked2 by rememberMutableState { false }
+        var isChecked3 by rememberMutableState { false }
 
-    Column {
-        SwitchListItem(
-            imageVector = GrodnoRoads.Outlined.Brightness,
-            text = "За рулем | Гродно",
-            isChecked = isChecked1,
-            onCheckedChange = { isChecked1 = it }
-        )
-        SwitchListItem(
-            imageVector = GrodnoRoads.Outlined.Brightness,
-            text = "За рулем | Гродно",
-            description = "За рулем | Гродно",
-            isChecked = isChecked2,
-            onCheckedChange = { isChecked2 = it }
-        )
-        SwitchListItem(
-            imageVector = GrodnoRoads.Outlined.Brightness,
-            text = "За рулем | Гродно",
-            description = "За рулем | Гродно\nЗа рулем | Гродно",
-            isChecked = isChecked3,
-            onCheckedChange = { isChecked3 = it }
-        )
-        SwitchListItem(
-            text = "За рулем | Гродно",
-            description = "За рулем | Гродно",
-            isChecked = isChecked3,
-            onCheckedChange = { isChecked3 = it }
-        )
+        Column {
+            SwitchListItem(
+                imageVector = GrodnoRoads.Outlined.Brightness,
+                text = "За рулем | Гродно",
+                isChecked = isChecked1,
+                onCheckedChange = { isChecked1 = it }
+            )
+            SwitchListItem(
+                imageVector = GrodnoRoads.Outlined.Brightness,
+                text = "За рулем | Гродно",
+                description = "За рулем | Гродно",
+                isChecked = isChecked2,
+                onCheckedChange = { isChecked2 = it }
+            )
+            SwitchListItem(
+                imageVector = GrodnoRoads.Outlined.Brightness,
+                text = "За рулем | Гродно",
+                description = "За рулем | Гродно\nЗа рулем | Гродно",
+                isChecked = isChecked3,
+                onCheckedChange = { isChecked3 = it }
+            )
+            SwitchListItem(
+                text = "За рулем | Гродно",
+                description = "За рулем | Гродно",
+                isChecked = isChecked3,
+                onCheckedChange = { isChecked3 = it }
+            )
+        }
     }
-}

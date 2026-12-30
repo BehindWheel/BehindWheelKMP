@@ -38,8 +38,9 @@ actual fun rememberAudioPlayer(): AudioPlayer {
     return audioPlayer
 }
 
-actual class AudioPlayer(private val context: Context) {
-
+actual class AudioPlayer(
+    private val context: Context
+) {
     private val audioManager = context.audioManagerCompat
     private var currentVolume = audioManager.getStreamVolumeCompat(AudioManager.STREAM_MUSIC)
     private val maxVolume = audioManager.getStreamMaxVolumeCompat(AudioManager.STREAM_MUSIC)
@@ -48,14 +49,15 @@ actual class AudioPlayer(private val context: Context) {
     private var resumeOnFocusGain = false
 
     private val audioFocusRequest: AudioFocusRequestCompat =
-        AudioFocusRequestCompat.Builder(AudioManagerCompat.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
+        AudioFocusRequestCompat
+            .Builder(AudioManagerCompat.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK)
             .setAudioAttributes(
-                AudioAttributes.Builder()
+                AudioAttributes
+                    .Builder()
                     .setUsage(C.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
                     .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
                     .build()
-            )
-            .setWillPauseWhenDucked(false)
+            ).setWillPauseWhenDucked(false)
             .setOnAudioFocusChangeListener { focusChange ->
                 when (focusChange) {
                     AudioManager.AUDIOFOCUS_LOSS -> {
@@ -80,44 +82,48 @@ actual class AudioPlayer(private val context: Context) {
                         }
                     }
                 }
-            }
+            }.build()
+
+    private val volumeChangeReceiver =
+        VolumeChangeReceiver {
+            if (!player.isPlaying) currentVolume = it
+        }
+
+    private val player =
+        ExoPlayer
+            .Builder(context)
+            .setAudioAttributes(
+                AudioAttributes
+                    .Builder()
+                    .setUsage(C.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
+                    .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
+                    .build(),
+                // handleAudioFocus =
+                false
+            ).setHandleAudioBecomingNoisy(true)
             .build()
-
-    private val volumeChangeReceiver = VolumeChangeReceiver {
-        if (!player.isPlaying) currentVolume = it
-    }
-
-    private val player = ExoPlayer.Builder(context)
-        .setAudioAttributes(
-            AudioAttributes.Builder()
-                .setUsage(C.USAGE_ASSISTANCE_NAVIGATION_GUIDANCE)
-                .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
-                .build(),
-            /* handleAudioFocus = */
-            false
-        )
-        .setHandleAudioBecomingNoisy(true)
-        .build()
 
     private var loudnessEnhancer: LoudnessEnhancerEffect? = null
     private var persistedLoudnessGain: Int = 0
 
-    private val playerListener = object : Player.Listener {
-        override fun onAudioSessionIdChanged(audioSessionId: Int) {
-            if (audioSessionId == C.AUDIO_SESSION_ID_UNSET) return
-            loudnessEnhancer?.release()
-            loudnessEnhancer = LoudnessEnhancerEffect(audioSessionId).also {
-                it.setTargetGain(persistedLoudnessGain)
+    private val playerListener =
+        object : Player.Listener {
+            override fun onAudioSessionIdChanged(audioSessionId: Int) {
+                if (audioSessionId == C.AUDIO_SESSION_ID_UNSET) return
+                loudnessEnhancer?.release()
+                loudnessEnhancer =
+                    LoudnessEnhancerEffect(audioSessionId).also {
+                        it.setTargetGain(persistedLoudnessGain)
+                    }
             }
-        }
 
-        override fun onPlaybackStateChanged(playbackState: Int) {
-            if (playbackState == Player.STATE_ENDED) {
-                AudioManagerCompat.abandonAudioFocusRequest(audioManager, audioFocusRequest)
-                audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, currentVolume, 0)
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_ENDED) {
+                    AudioManagerCompat.abandonAudioFocusRequest(audioManager, audioFocusRequest)
+                    audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, currentVolume, 0)
+                }
             }
         }
-    }
 
     init {
         player.addListener(playerListener)
@@ -126,9 +132,10 @@ actual class AudioPlayer(private val context: Context) {
         val currentSessionId = player.audioSessionId
         if (currentSessionId != C.AUDIO_SESSION_ID_UNSET) {
             loudnessEnhancer?.release()
-            loudnessEnhancer = LoudnessEnhancerEffect(currentSessionId).also {
-                it.setTargetGain(persistedLoudnessGain)
-            }
+            loudnessEnhancer =
+                LoudnessEnhancerEffect(currentSessionId).also {
+                    it.setTargetGain(persistedLoudnessGain)
+                }
         }
 
         ContextCompat.registerReceiver(
@@ -186,11 +193,11 @@ actual class AudioPlayer(private val context: Context) {
 
     private fun setSystemVolume() {
         audioManager.setStreamVolume(
-            /* streamType = */
+            // streamType =
             AudioManager.STREAM_MUSIC,
-            /* index = */
+            // index =
             (maxVolume * volumeLevel).roundToInt(),
-            /* flags = */
+            // flags =
             0
         )
     }

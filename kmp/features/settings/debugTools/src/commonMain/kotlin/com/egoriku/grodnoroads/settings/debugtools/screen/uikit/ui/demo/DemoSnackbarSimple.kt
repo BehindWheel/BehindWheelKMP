@@ -13,16 +13,18 @@ import com.egoriku.grodnoroads.settings.debugtools.screen.uikit.ui.common.UIKitD
 internal fun DemoSnackbarSimple(modifier: Modifier = Modifier) {
     UIKitDemoContainer(modifier = modifier, name = "SnackbarSimple") {
         SimpleMessageItem(
-            message = SnackbarMessage.SimpleMessage(
-                title = MessageData.Raw("Доступ к геолокации запрещен."),
-                description = MessageData.Raw("Используется для доступа к данным карт")
-            )
+            message =
+                SnackbarMessage.SimpleMessage(
+                    title = MessageData.Raw("Доступ к геолокации запрещен."),
+                    description = MessageData.Raw("Используется для доступа к данным карт")
+                )
         )
     }
 }
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun DemoCheckboxPreview() = GrodnoRoadsM3ThemePreview {
-    DemoSnackbarSimple()
-}
+private fun DemoCheckboxPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DemoSnackbarSimple()
+    }

@@ -41,42 +41,48 @@ actual fun WithLocationRequester(
 
     val coroutineScope = rememberCoroutineScope()
 
-    val resolutionResolver = rememberResolutionResolver {
-        when (it.resultCode) {
-            Activity.RESULT_OK -> onStateChange(LocationRequestStatus.GmsLocationEnabled)
-            else -> onStateChange(LocationRequestStatus.GmsLocationDisabled)
+    val resolutionResolver =
+        rememberResolutionResolver {
+            when (it.resultCode) {
+                Activity.RESULT_OK -> onStateChange(LocationRequestStatus.GmsLocationEnabled)
+                else -> onStateChange(LocationRequestStatus.GmsLocationDisabled)
+            }
         }
-    }
     val settingsClient = rememberSettingsClient()
     val locationRequest = rememberLocationSettingsRequest()
 
-    val permissionRequester = rememberPermissionRequester { permissions ->
-        when {
-            permissions[Manifest.permission.ACCESS_FINE_LOCATION] ?: false -> {
-                coroutineScope.launch {
-                    when (val state = settingsClient.invalidateLocationSettings(locationRequest)) {
-                        is SettingsState.Resolvable -> {
-                            val intent = state.exception.resolution
-                            val request = IntentSenderRequest.Builder(intent).build()
-                            resolutionResolver.launch(request)
+    val permissionRequester =
+        rememberPermissionRequester { permissions ->
+            when {
+                permissions[Manifest.permission.ACCESS_FINE_LOCATION] ?: false -> {
+                    coroutineScope.launch {
+                        when (val state = settingsClient.invalidateLocationSettings(locationRequest)) {
+                            is SettingsState.Resolvable -> {
+                                val intent = state.exception.resolution
+                                val request = IntentSenderRequest.Builder(intent).build()
+                                resolutionResolver.launch(request)
+                            }
+                            SettingsState.Resolved -> {
+                                onStateChange(LocationRequestStatus.GmsLocationEnabled)
+                            }
+                            SettingsState.Unresolvable -> {
+                                onStateChange(LocationRequestStatus.GmsLocationDisabled)
+                            }
                         }
-                        SettingsState.Resolved -> onStateChange(LocationRequestStatus.GmsLocationEnabled)
-                        SettingsState.Unresolvable -> onStateChange(LocationRequestStatus.GmsLocationDisabled)
+                    }
+                }
+                permissions[Manifest.permission.ACCESS_COARSE_LOCATION] ?: false -> {
+                    onStateChange(LocationRequestStatus.FineLocationDenied)
+                }
+                else -> {
+                    if (activity?.shouldShowRationale(LOCATION_PERMISSIONS) == true) {
+                        onStateChange(LocationRequestStatus.ShowRationale)
+                    } else {
+                        onStateChange(LocationRequestStatus.PermissionDenied)
                     }
                 }
             }
-            permissions[Manifest.permission.ACCESS_COARSE_LOCATION] ?: false -> {
-                onStateChange(LocationRequestStatus.FineLocationDenied)
-            }
-            else -> {
-                if (activity?.shouldShowRationale(LOCATION_PERMISSIONS) == true) {
-                    onStateChange(LocationRequestStatus.ShowRationale)
-                } else {
-                    onStateChange(LocationRequestStatus.PermissionDenied)
-                }
-            }
         }
-    }
 
     DisposableEffect(locationRequesterState) {
         locationRequesterState.permissionRequester = permissionRequester

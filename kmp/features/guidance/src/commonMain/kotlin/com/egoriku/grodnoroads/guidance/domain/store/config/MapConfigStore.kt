@@ -10,16 +10,25 @@ import com.egoriku.grodnoroads.location.LatLng
 import com.egoriku.grodnoroads.shared.persistent.map.location.City
 
 internal interface MapConfigStore : Store<Intent, StoreState, Nothing> {
-
     sealed interface Intent {
-        data class CheckLocation(val latLng: LatLng, val speed: Int) : Intent
+        data class CheckLocation(
+            val latLng: LatLng,
+            val speed: Int
+        ) : Intent
+
         data object StartDriveMode : Intent
+
         data object StopDriveMode : Intent
 
         sealed interface ChooseLocation {
             data object OpenChooseLocation : Intent
-            data class UserMapZoom(val zoom: Float) : Intent
+
+            data class UserMapZoom(
+                val zoom: Float
+            ) : Intent
+
             data object CancelChooseLocation : Intent
+
             data object LongPressReporting : Intent
         }
     }

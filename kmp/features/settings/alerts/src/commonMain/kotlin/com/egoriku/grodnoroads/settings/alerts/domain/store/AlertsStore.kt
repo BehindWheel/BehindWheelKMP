@@ -7,19 +7,28 @@ import com.egoriku.grodnoroads.settings.alerts.domain.store.AlertsStore.AlertsIn
 import com.egoriku.grodnoroads.settings.alerts.domain.store.AlertsStore.StoreAlertState
 
 internal interface AlertsStore : Store<AlertsIntent, StoreAlertState, Nothing> {
-
     data class StoreAlertState(
         val isLoading: Boolean = true,
         val alertSettings: AlertSettings = AlertSettings()
     )
 
     sealed interface AlertsIntent {
-        data class Modify(val pref: AlertsPref) : AlertsIntent
-        data class Reset(val pref: AlertsPref) : AlertsIntent
+        data class Modify(
+            val pref: AlertsPref
+        ) : AlertsIntent
+
+        data class Reset(
+            val pref: AlertsPref
+        ) : AlertsIntent
     }
 
     sealed interface Message {
-        data class NewSettings(val alertSettingsState: AlertSettings) : Message
-        data class Loading(val isLoading: Boolean) : Message
+        data class NewSettings(
+            val alertSettingsState: AlertSettings
+        ) : Message
+
+        data class Loading(
+            val isLoading: Boolean
+        ) : Message
     }
 }

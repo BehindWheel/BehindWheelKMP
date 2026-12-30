@@ -17,7 +17,8 @@ import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.get
 
-private val NEW_ENTRY_NOTES_TEMPLATE = """
+private val NEW_ENTRY_NOTES_TEMPLATE =
+    """
     Добавлено:
     🔸
 
@@ -26,7 +27,7 @@ private val NEW_ENTRY_NOTES_TEMPLATE = """
 
     Баги:
     🐞
-""".trimIndent()
+    """.trimIndent()
 
 fun buildChangelogAddComponent(
     componentContext: ComponentContext,
@@ -34,13 +35,14 @@ fun buildChangelogAddComponent(
     onFinished: () -> Unit,
     entry: ChangelogEntry? = null,
     platform: ChangelogPlatform = ChangelogPlatform.Android
-): ChangelogAddComponent = ChangelogAddComponentImpl(
-    componentContext = componentContext,
-    platform = platform,
-    entry = entry,
-    changelogStore = changelogStore,
-    onFinished = onFinished
-)
+): ChangelogAddComponent =
+    ChangelogAddComponentImpl(
+        componentContext = componentContext,
+        platform = platform,
+        entry = entry,
+        changelogStore = changelogStore,
+        onFinished = onFinished
+    )
 
 internal class ChangelogAddComponentImpl(
     componentContext: ComponentContext,
@@ -51,12 +53,12 @@ internal class ChangelogAddComponentImpl(
 ) : ChangelogAddComponent,
     KoinComponent,
     ComponentContext by componentContext {
-
     private val componentScope = coroutineScope()
     private val changelogRepository: ChangelogRepository = get()
 
     override val state: StateFlow<State>
-        field = MutableStateFlow(
+        field =
+        MutableStateFlow(
             State(
                 isEditing = entry != null,
                 platform = platform,
@@ -89,24 +91,28 @@ internal class ChangelogAddComponentImpl(
         componentScope.launch {
             state.update { it.copy(isSaving = true, saveError = null) }
 
-            val newEntry = NewChangelogEntry(
-                versionName = current.versionName,
-                notes = current.notes,
-                releaseDateMillis = current.releaseDateMillis
-            )
+            val newEntry =
+                NewChangelogEntry(
+                    versionName = current.versionName,
+                    notes = current.notes,
+                    releaseDateMillis = current.releaseDateMillis
+                )
 
-            val result = when (val id = entry?.id) {
-                null -> changelogRepository.add(newEntry, current.platform)
-                else -> changelogRepository.update(id, newEntry, current.platform)
-            }
+            val result =
+                when (val id = entry?.id) {
+                    null -> changelogRepository.add(newEntry, current.platform)
+                    else -> changelogRepository.update(id, newEntry, current.platform)
+                }
 
             when (result) {
                 is ResultOf.Success -> {
                     changelogStore.accept(ChangelogStore.Intent.EntryUpserted(result.value))
                     onFinished()
                 }
-                is ResultOf.Failure -> state.update {
-                    it.copy(isSaving = false, saveError = result.throwable)
+                is ResultOf.Failure -> {
+                    state.update {
+                        it.copy(isSaving = false, saveError = result.throwable)
+                    }
                 }
             }
         }

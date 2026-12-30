@@ -106,20 +106,22 @@ private fun AlertsUI(
         ) {
             if (it) {
                 Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(paddingValues),
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .padding(paddingValues),
                     contentAlignment = Alignment.Center
                 ) {
                     CircularProgressIndicator()
                 }
             } else {
                 Column(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .padding(paddingValues)
-                        .verticalScroll(rememberScrollState())
-                        .navigationBarsPadding(),
+                    modifier =
+                        Modifier
+                            .fillMaxSize()
+                            .padding(paddingValues)
+                            .verticalScroll(rememberScrollState())
+                            .navigationBarsPadding(),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     val settings = state.alertSettings
@@ -167,20 +169,24 @@ private fun AlertsUI(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun AlertsScreenPreview() = GrodnoRoadsM3ThemePreview {
-    AlertsUI(
-        state = AlertState(
-            isLoading = false,
-            alertSettings = AlertSettings(
-                alertAvailability = AlertAvailability(
-                    alertFeatureEnabled = true,
-                    voiceAlertEnabled = true
-                )
-            )
-        ),
-        onBack = {},
-        modify = {},
-        reset = {},
-        playTestSound = {}
-    )
-}
+private fun AlertsScreenPreview() =
+    GrodnoRoadsM3ThemePreview {
+        AlertsUI(
+            state =
+                AlertState(
+                    isLoading = false,
+                    alertSettings =
+                        AlertSettings(
+                            alertAvailability =
+                                AlertAvailability(
+                                    alertFeatureEnabled = true,
+                                    voiceAlertEnabled = true
+                                )
+                        )
+                ),
+            onBack = {},
+            modify = {},
+            reset = {},
+            playTestSound = {}
+        )
+    }

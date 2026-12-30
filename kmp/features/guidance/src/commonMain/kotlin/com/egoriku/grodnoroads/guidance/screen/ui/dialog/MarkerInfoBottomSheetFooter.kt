@@ -41,10 +41,11 @@ internal fun MarkerInfoBottomSheetFooter(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewMarkerInfoBottomSheetFooterPreview() = GrodnoRoadsM3ThemePreview {
-    MarkerInfoBottomSheetFooter(
-        modifier = Modifier.padding(16.dp),
-        onConfirm = {},
-        onClose = {}
-    )
-}
+private fun PreviewMarkerInfoBottomSheetFooterPreview() =
+    GrodnoRoadsM3ThemePreview {
+        MarkerInfoBottomSheetFooter(
+            modifier = Modifier.padding(16.dp),
+            onConfirm = {},
+            onClose = {}
+        )
+    }

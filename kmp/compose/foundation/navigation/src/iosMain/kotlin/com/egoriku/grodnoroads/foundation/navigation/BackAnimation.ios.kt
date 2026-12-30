@@ -20,18 +20,19 @@ import com.arkivanov.essenty.backhandler.BackHandler
 actual fun <C : Any, T : Any> backAnimation(
     backHandler: BackHandler,
     onBack: () -> Unit
-): StackAnimation<C, T> = predictiveBackAnimation(
-    backHandler = backHandler,
-    fallbackAnimation = stackAnimation(iosLikeSlide()),
-    selector = { initialBackEvent, _, _ ->
-        predictiveBackAnimatable(
-            initialBackEvent = initialBackEvent,
-            exitModifier = { progress, _ -> Modifier.slideExitModifier(progress = progress) },
-            enterModifier = { progress, _ -> Modifier.slideEnterModifier(progress = progress) }
-        )
-    },
-    onBack = onBack
-)
+): StackAnimation<C, T> =
+    predictiveBackAnimation(
+        backHandler = backHandler,
+        fallbackAnimation = stackAnimation(iosLikeSlide()),
+        selector = { initialBackEvent, _, _ ->
+            predictiveBackAnimatable(
+                initialBackEvent = initialBackEvent,
+                exitModifier = { progress, _ -> Modifier.slideExitModifier(progress = progress) },
+                enterModifier = { progress, _ -> Modifier.slideEnterModifier(progress = progress) }
+            )
+        },
+        onBack = onBack
+    )
 
 private fun iosLikeSlide(animationSpec: FiniteAnimationSpec<Float> = tween()): StackAnimator {
     return stackAnimator(animationSpec = animationSpec) { factor, direction, content ->
@@ -42,8 +43,7 @@ private fun iosLikeSlide(animationSpec: FiniteAnimationSpec<Float> = tween()): S
                         direction.isFront -> Modifier
                         else -> Modifier.fade(factor + 1F)
                     }
-                )
-                .offsetXFactor(factor = if (direction.isFront) factor else factor * 0.5F)
+                ).offsetXFactor(factor = if (direction.isFront) factor else factor * 0.5F)
         )
     }
 }

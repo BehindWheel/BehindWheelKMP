@@ -9,14 +9,30 @@ import com.egoriku.grodnoroads.guidance.domain.store.mapevents.MapEventsStore.St
 import com.egoriku.grodnoroads.shared.persistent.map.filtering.Filtering
 
 interface MapEventsStore : Store<Nothing, State, Nothing> {
-
     sealed interface Message {
-        data class OnStationary(val data: List<StationaryCamera>) : Message
-        data class OnMediumSpeed(val data: List<MediumSpeedCamera>) : Message
-        data class OnNewReports(val data: List<Reports>) : Message
-        data class OnMobileCamera(val data: List<MobileCamera>) : Message
-        data class OnUserCount(val data: Int) : Message
-        data class OnUpdateFilterTime(val time: Long) : Message
+        data class OnStationary(
+            val data: List<StationaryCamera>
+        ) : Message
+
+        data class OnMediumSpeed(
+            val data: List<MediumSpeedCamera>
+        ) : Message
+
+        data class OnNewReports(
+            val data: List<Reports>
+        ) : Message
+
+        data class OnMobileCamera(
+            val data: List<MobileCamera>
+        ) : Message
+
+        data class OnUserCount(
+            val data: Int
+        ) : Message
+
+        data class OnUpdateFilterTime(
+            val time: Long
+        ) : Message
     }
 
     data class State(

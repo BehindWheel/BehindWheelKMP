@@ -6,8 +6,10 @@ import com.egoriku.grodnoroads.shared.models.reporting.ReportParams
 import kotlinx.coroutines.flow.Flow
 
 interface EventReportingComponent {
-
     val labels: Flow<Label>
 
-    fun report(params: ReportParams, latLng: LatLng)
+    fun report(
+        params: ReportParams,
+        latLng: LatLng
+    )
 }

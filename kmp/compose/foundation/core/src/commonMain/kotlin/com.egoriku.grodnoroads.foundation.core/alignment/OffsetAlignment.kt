@@ -15,10 +15,11 @@ class OffsetAlignment(
         space: IntSize,
         layoutDirection: LayoutDirection
     ): IntOffset {
-        val x = when (layoutDirection) {
-            LayoutDirection.Rtl -> 0f
-            else -> (space.width - size.width).toFloat()
-        }
+        val x =
+            when (layoutDirection) {
+                LayoutDirection.Rtl -> 0f
+                else -> (space.width - size.width).toFloat()
+            }
         val y = (space.height - size.height).toFloat()
 
         val x1 = x * xOffset

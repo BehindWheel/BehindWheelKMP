@@ -6,6 +6,7 @@ import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.module
 
-val analyticsModule = module {
-    singleOf(::AnalyticsTrackerImpl) { bind<AnalyticsTracker>() }
-}
+val analyticsModule =
+    module {
+        singleOf(::AnalyticsTrackerImpl) { bind<AnalyticsTracker>() }
+    }

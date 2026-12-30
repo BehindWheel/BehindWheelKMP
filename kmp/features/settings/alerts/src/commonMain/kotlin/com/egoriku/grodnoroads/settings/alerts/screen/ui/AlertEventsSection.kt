@@ -64,12 +64,13 @@ fun AlertEventsSection(
                 Selectable.Mixed -> ToggleableState.Indeterminate
             }
         }
-        val onToggle = remember(alertEvents.selectable) {
-            {
-                val selectAll = alertEvents.selectable != Selectable.AllEnabled
-                onCheckedChange(SelectAll(selectAll = selectAll))
+        val onToggle =
+            remember(alertEvents.selectable) {
+                {
+                    val selectAll = alertEvents.selectable != Selectable.AllEnabled
+                    onCheckedChange(SelectAll(selectAll = selectAll))
+                }
             }
-        }
 
         SettingsSectionHeader(title = stringResource(Res.string.alerts_header_voice_alerts))
 
@@ -232,6 +233,7 @@ private fun WildAnimals(
 
 @PreviewGrodnoRoads
 @Composable
-private fun AlertEventsSectionPreview() = GrodnoRoadsM3ThemePreview {
-    AlertEventsSection(alertEvents = AlertEvents()) {}
-}
+private fun AlertEventsSectionPreview() =
+    GrodnoRoadsM3ThemePreview {
+        AlertEventsSection(alertEvents = AlertEvents()) {}
+    }

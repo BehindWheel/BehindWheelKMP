@@ -19,7 +19,6 @@ import kotlinx.coroutines.flow.SharedFlow
 
 @Stable
 interface GuidanceComponent {
-
     val quickSettingsComponent: QuickSettingsComponent
     val specialEventComponent: SpecialEventComponent
 
@@ -41,21 +40,32 @@ interface GuidanceComponent {
     val speedLimit: Flow<Int>
 
     fun processReporting(params: ReportParams)
+
     fun cancelReporting()
 
     fun setLocation(latLng: LatLng)
 
     fun switchToChooseLocationFlow()
+
     fun startReporting(latLng: LatLng)
+
     fun longPressReporting(latLng: LatLng)
+
     fun setUserMapZoom(zoom: Float)
+
     fun cancelChooseLocationFlow()
 
     fun startDriveMode()
+
     fun stopDriveMode()
+
     fun requestCurrentLocation()
+
     fun showMarkerInfoDialog(reports: Reports)
+
     fun confirmReport(reports: Reports)
+
     fun openQuickSettings()
+
     fun closeDialog()
 }

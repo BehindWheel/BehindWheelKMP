@@ -67,18 +67,22 @@ fun Switch(
     onCheckedChange: (Boolean) -> Unit
 ) {
     when (LocalPlatform.current) {
-        Android -> MaterialSwitch(
-            checked = checked,
-            modifier = modifier,
-            enabled = enabled,
-            onCheckedChange = onCheckedChange
-        )
-        IOS -> SwitchIos(
-            checked = checked,
-            modifier = modifier,
-            enabled = enabled,
-            onCheckedChange = onCheckedChange
-        )
+        Android -> {
+            MaterialSwitch(
+                checked = checked,
+                modifier = modifier,
+                enabled = enabled,
+                onCheckedChange = onCheckedChange
+            )
+        }
+        IOS -> {
+            SwitchIos(
+                checked = checked,
+                modifier = modifier,
+                enabled = enabled,
+                onCheckedChange = onCheckedChange
+            )
+        }
     }
 }
 
@@ -89,17 +93,18 @@ private fun MaterialSwitch(
     modifier: Modifier = Modifier,
     onCheckedChange: (Boolean) -> Unit
 ) {
-    val icon: (@Composable () -> Unit)? = if (checked) {
-        {
-            Icon(
-                imageVector = GrodnoRoads.Outlined.Check,
-                contentDescription = null,
-                modifier = Modifier.size(SwitchDefaults.IconSize)
-            )
+    val icon: (@Composable () -> Unit)? =
+        if (checked) {
+            {
+                Icon(
+                    imageVector = GrodnoRoads.Outlined.Check,
+                    contentDescription = null,
+                    modifier = Modifier.size(SwitchDefaults.IconSize)
+                )
+            }
+        } else {
+            null
         }
-    } else {
-        null
-    }
     Switch(
         modifier = modifier,
         checked = checked,
@@ -141,9 +146,10 @@ private fun SwitchIos(
         label = "animatedAlignment"
     )
 
-    val positionalThreshold = remember {
-        (IosSwitchDefaults.Width - ThumbPadding * 2) - IosSwitchDefaults.Height
-    }
+    val positionalThreshold =
+        remember {
+            (IosSwitchDefaults.Width - ThumbPadding * 2) - IosSwitchDefaults.Height
+        }
 
     val dragThreshold = density.run { positionalThreshold.toPx() }
 
@@ -169,50 +175,48 @@ private fun SwitchIos(
     }
 
     Column(
-        modifier = modifier
-            .minimumInteractiveComponentSize()
-            .wrapContentSize(Alignment.Center)
-            .size(IosSwitchDefaults.Width, IosSwitchDefaults.Height)
-            .clip(IosSwitchDefaults.Shape)
-            .toggleable(
-                value = checked,
-                onValueChange = onCheckedChange,
-                enabled = enabled,
-                role = Role.Switch,
-                interactionSource = interactionSource,
-                indication = null
-            )
-            .drawBehind {
-                drawRect(animatedBackground)
-            }
-            .padding(ThumbPadding)
+        modifier =
+            modifier
+                .minimumInteractiveComponentSize()
+                .wrapContentSize(Alignment.Center)
+                .size(IosSwitchDefaults.Width, IosSwitchDefaults.Height)
+                .clip(IosSwitchDefaults.Shape)
+                .toggleable(
+                    value = checked,
+                    onValueChange = onCheckedChange,
+                    enabled = enabled,
+                    role = Role.Switch,
+                    interactionSource = interactionSource,
+                    indication = null
+                ).drawBehind {
+                    drawRect(animatedBackground)
+                }.padding(ThumbPadding)
     ) {
         Box(
-            modifier = Modifier
-                .fillMaxHeight()
-                .aspectRatio(animatedAspectRatio)
-                .pointerInput(dragThreshold) {
-                    detectHorizontalDragGestures(
-                        onDragStart = {
-                            dragDistance = if (updatedChecked) dragThreshold else 0f
-                        },
-                        onHorizontalDrag = { _, v ->
-                            dragDistance += v
-                        }
-                    )
-                }
-                .align(BiasAlignment.Horizontal(animatedAlignment))
-                .then(
-                    if (enabled) {
-                        Modifier.shadow(
-                            elevation = IosSwitchDefaults.EnabledThumbElevation,
-                            shape = IosSwitchDefaults.Shape
+            modifier =
+                Modifier
+                    .fillMaxHeight()
+                    .aspectRatio(animatedAspectRatio)
+                    .pointerInput(dragThreshold) {
+                        detectHorizontalDragGestures(
+                            onDragStart = {
+                                dragDistance = if (updatedChecked) dragThreshold else 0f
+                            },
+                            onHorizontalDrag = { _, v ->
+                                dragDistance += v
+                            }
                         )
-                    } else {
-                        Modifier.clip(IosSwitchDefaults.Shape)
-                    }
-                )
-                .background(colors.thumbColor(enabled).value)
+                    }.align(BiasAlignment.Horizontal(animatedAlignment))
+                    .then(
+                        if (enabled) {
+                            Modifier.shadow(
+                                elevation = IosSwitchDefaults.EnabledThumbElevation,
+                                shape = IosSwitchDefaults.Shape
+                            )
+                        } else {
+                            Modifier.clip(IosSwitchDefaults.Shape)
+                        }
+                    ).background(colors.thumbColor(enabled).value)
         )
     }
 }
@@ -259,7 +263,10 @@ data class CupertinoSwitchColors(
      * @param checked whether the Switch is checked or not
      */
     @Composable
-    internal fun trackColor(enabled: Boolean, checked: Boolean): State<Color> {
+    internal fun trackColor(
+        enabled: Boolean,
+        checked: Boolean
+    ): State<Color> {
         return rememberUpdatedState(
             if (enabled) {
                 if (checked) checkedTrackColor else uncheckedTrackColor
@@ -272,7 +279,6 @@ data class CupertinoSwitchColors(
 
 @Immutable
 object IosSwitchDefaults {
-
     internal val EnabledThumbElevation = 4.dp
 
     val Width: Dp = 51.dp
@@ -294,18 +300,19 @@ object IosSwitchDefaults {
         disabledCheckedIconColor: Color = checkedIconColor,
         disabledUncheckedTrackColor: Color = uncheckedTrackColor,
         disabledUncheckedIconColor: Color = checkedIconColor
-    ): CupertinoSwitchColors = CupertinoSwitchColors(
-        thumbColor = thumbColor,
-        disabledThumbColor = disabledThumbColor,
-        checkedTrackColor = checkedTrackColor,
-        checkedIconColor = checkedIconColor,
-        uncheckedTrackColor = uncheckedTrackColor,
-        uncheckedIconColor = uncheckedIconColor,
-        disabledCheckedTrackColor = disabledCheckedTrackColor,
-        disabledCheckedIconColor = disabledCheckedIconColor,
-        disabledUncheckedTrackColor = disabledUncheckedTrackColor,
-        disabledUncheckedIconColor = disabledUncheckedIconColor
-    )
+    ): CupertinoSwitchColors =
+        CupertinoSwitchColors(
+            thumbColor = thumbColor,
+            disabledThumbColor = disabledThumbColor,
+            checkedTrackColor = checkedTrackColor,
+            checkedIconColor = checkedIconColor,
+            uncheckedTrackColor = uncheckedTrackColor,
+            uncheckedIconColor = uncheckedIconColor,
+            disabledCheckedTrackColor = disabledCheckedTrackColor,
+            disabledCheckedIconColor = disabledCheckedIconColor,
+            disabledUncheckedTrackColor = disabledUncheckedTrackColor,
+            disabledUncheckedIconColor = disabledUncheckedIconColor
+        )
 }
 
 /**
@@ -318,11 +325,12 @@ fun <T> cupertinoTween(
     durationMillis: Int = 400,
     delayMillis: Int = 0,
     easing: Easing = CupertinoEasing
-): TweenSpec<T> = tween(
-    durationMillis = durationMillis,
-    easing = easing,
-    delayMillis = delayMillis
-)
+): TweenSpec<T> =
+    tween(
+        durationMillis = durationMillis,
+        easing = easing,
+        delayMillis = delayMillis
+    )
 
 private val CupertinoEasing = CubicBezierEasing(0.2833f, 0.99f, 0.31833f, 0.99f)
 

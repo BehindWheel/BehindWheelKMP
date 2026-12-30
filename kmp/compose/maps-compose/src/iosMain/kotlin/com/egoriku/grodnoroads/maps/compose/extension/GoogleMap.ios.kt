@@ -19,11 +19,12 @@ actual fun GoogleMap.updatePadding(
     right: Int,
     bottom: Int
 ) {
-    val padding = UIEdgeInsetsMake(
-        top = top.toDouble(),
-        left = left.toDouble(),
-        bottom = bottom.toDouble(),
-        right = right.toDouble()
-    )
+    val padding =
+        UIEdgeInsetsMake(
+            top = top.toDouble(),
+            left = left.toDouble(),
+            bottom = bottom.toDouble(),
+            right = right.toDouble()
+        )
     setPadding(padding)
 }

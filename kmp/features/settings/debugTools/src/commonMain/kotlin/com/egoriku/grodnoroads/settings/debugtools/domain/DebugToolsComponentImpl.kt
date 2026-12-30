@@ -14,24 +14,22 @@ import com.egoriku.grodnoroads.settings.debugtools.domain.root.buildDebugToolsRo
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.serialization.Serializable
 
-fun buildDebugToolsComponent(
-    componentContext: ComponentContext
-): DebugToolsComponent = DebugToolsComponentImpl(componentContext)
+fun buildDebugToolsComponent(componentContext: ComponentContext): DebugToolsComponent = DebugToolsComponentImpl(componentContext)
 
 internal class DebugToolsComponentImpl(
     componentContext: ComponentContext
 ) : DebugToolsComponent,
     ComponentContext by componentContext {
-
     private val navigation = StackNavigation<Config>()
-    private val stack = childStack(
-        source = navigation,
-        serializer = Config.serializer(),
-        initialConfiguration = Config.Root,
-        handleBackButton = true,
-        key = "DebugTools",
-        childFactory = ::processChild
-    )
+    private val stack =
+        childStack(
+            source = navigation,
+            serializer = Config.serializer(),
+            initialConfiguration = Config.Root,
+            handleBackButton = true,
+            key = "DebugTools",
+            childFactory = ::processChild
+        )
 
     override val childStack: StateFlow<ChildStack<*, Child>> = stack.toStateFlow()
 
@@ -41,21 +39,33 @@ internal class DebugToolsComponentImpl(
         config: Config,
         componentContext: ComponentContext
     ) = when (config) {
-        Config.Root -> Child.Root(
-            buildDebugToolsRootComponent(
-                componentContext = componentContext,
-                onOpenUiKit = { navigation.pushNew(Config.UiKit) },
-                onOpenDataStoreEdit = { navigation.pushNew(Config.DataStoreEdit) },
-                onOpenPalette = { navigation.pushNew(Config.Palette) },
-                onOpenAuth = { navigation.pushNew(Config.Auth) },
-                onOpenSpecialEvents = { navigation.pushNew(Config.SpecialEvents) }
+        Config.Root -> {
+            Child.Root(
+                buildDebugToolsRootComponent(
+                    componentContext = componentContext,
+                    onOpenUiKit = { navigation.pushNew(Config.UiKit) },
+                    onOpenDataStoreEdit = { navigation.pushNew(Config.DataStoreEdit) },
+                    onOpenPalette = { navigation.pushNew(Config.Palette) },
+                    onOpenAuth = { navigation.pushNew(Config.Auth) },
+                    onOpenSpecialEvents = { navigation.pushNew(Config.SpecialEvents) }
+                )
             )
-        )
-        Config.UiKit -> Child.UIKit
-        Config.DataStoreEdit -> Child.DataStoreEdit(buildDataStoreEditComponent(componentContext))
-        Config.Palette -> Child.Palette
-        Config.Auth -> Child.Auth(buildAuthComponent(componentContext))
-        Config.SpecialEvents -> Child.SpecialEvents
+        }
+        Config.UiKit -> {
+            Child.UIKit
+        }
+        Config.DataStoreEdit -> {
+            Child.DataStoreEdit(buildDataStoreEditComponent(componentContext))
+        }
+        Config.Palette -> {
+            Child.Palette
+        }
+        Config.Auth -> {
+            Child.Auth(buildAuthComponent(componentContext))
+        }
+        Config.SpecialEvents -> {
+            Child.SpecialEvents
+        }
     }
 
     @Serializable

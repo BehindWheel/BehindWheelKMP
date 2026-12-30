@@ -21,9 +21,10 @@ internal fun MapStyleSection(
     onCheckedChange: (MapPref) -> Unit
 ) {
     Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 8.dp)
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(vertical = 8.dp)
     ) {
         TrafficConditions(mapStyle, onCheckedChange)
     }
@@ -47,6 +48,7 @@ private fun TrafficConditions(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewMapStyleSectionPreview() = GrodnoRoadsM3ThemePreview {
-    MapStyleSection(mapStyle = MapStyle()) { }
-}
+private fun PreviewMapStyleSectionPreview() =
+    GrodnoRoadsM3ThemePreview {
+        MapStyleSection(mapStyle = MapStyle()) { }
+    }

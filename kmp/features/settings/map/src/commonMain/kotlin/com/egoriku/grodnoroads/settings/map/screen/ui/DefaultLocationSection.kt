@@ -37,6 +37,7 @@ internal fun DefaultLocationSection(
 
 @PreviewGrodnoRoads
 @Composable
-private fun PreviewDefaultLocationSectionPreview() = GrodnoRoadsM3ThemePreview {
-    DefaultLocationSection(locationInfo = LocationInfo()) {}
-}
+private fun PreviewDefaultLocationSectionPreview() =
+    GrodnoRoadsM3ThemePreview {
+        DefaultLocationSection(locationInfo = LocationInfo()) {}
+    }

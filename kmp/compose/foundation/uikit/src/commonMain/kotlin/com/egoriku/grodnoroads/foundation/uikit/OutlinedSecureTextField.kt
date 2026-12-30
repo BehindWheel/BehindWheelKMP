@@ -38,65 +38,69 @@ fun OutlinedSecureTextField(
         shape = RoundedCornerShape(16.dp),
         enabled = enabled,
         isError = isError,
-        colors = OutlinedTextFieldDefaults.colors().copy(
-            focusedIndicatorColor = MaterialTheme.colorScheme.primary,
-            unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
-            disabledIndicatorColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
-
-            focusedLabelColor = MaterialTheme.colorScheme.onSurface,
-            unfocusedLabelColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
-            disabledLabelColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
-
-            errorLabelColor = MaterialTheme.colorScheme.error,
-
-            errorSupportingTextColor = MaterialTheme.colorScheme.error,
-
-            disabledTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
-        ),
+        colors =
+            OutlinedTextFieldDefaults.colors().copy(
+                focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
+                disabledIndicatorColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
+                focusedLabelColor = MaterialTheme.colorScheme.onSurface,
+                unfocusedLabelColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.45f),
+                disabledLabelColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
+                errorLabelColor = MaterialTheme.colorScheme.error,
+                errorSupportingTextColor = MaterialTheme.colorScheme.error,
+                disabledTextColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
+            ),
         label = { Text(text = label) },
-        trailingIcon = when {
-            isError -> {
-                {
-                    Icon(
-                        imageVector = GrodnoRoads.Outlined.Error,
-                        contentDescription = null
-                    )
+        trailingIcon =
+            when {
+                isError -> {
+                    {
+                        Icon(
+                            imageVector = GrodnoRoads.Outlined.Error,
+                            contentDescription = null
+                        )
+                    }
+                }
+                else -> {
+                    null
+                }
+            },
+        supportingText =
+            when {
+                supportingText != null -> {
+                    {
+                        Text(text = supportingText)
+                    }
+                }
+                else -> {
+                    null
                 }
             }
-            else -> null
-        },
-        supportingText = when {
-            supportingText != null -> {
-                {
-                    Text(text = supportingText)
-                }
-            }
-            else -> null
-        }
     )
 }
 
 @PreviewGrodnoRoads
 @Composable
-private fun OutlinedSecureTextFieldPreview() = GrodnoRoadsM3ThemePreview {
-    Column(
-        modifier = Modifier.padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-        OutlinedSecureTextField(
-            state = rememberTextFieldState(),
-            label = "Password"
-        )
-        OutlinedSecureTextField(
-            state = rememberTextFieldState("Password"),
-            isError = true,
-            label = "Password*",
-            supportingText = "Error description text"
-        )
-        OutlinedSecureTextField(
-            state = rememberTextFieldState("Password"),
-            enabled = false,
-            label = "Password"
-        )
+private fun OutlinedSecureTextFieldPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            OutlinedSecureTextField(
+                state = rememberTextFieldState(),
+                label = "Password"
+            )
+            OutlinedSecureTextField(
+                state = rememberTextFieldState("Password"),
+                isError = true,
+                label = "Password*",
+                supportingText = "Error description text"
+            )
+            OutlinedSecureTextField(
+                state = rememberTextFieldState("Password"),
+                enabled = false,
+                label = "Password"
+            )
+        }
     }
-}

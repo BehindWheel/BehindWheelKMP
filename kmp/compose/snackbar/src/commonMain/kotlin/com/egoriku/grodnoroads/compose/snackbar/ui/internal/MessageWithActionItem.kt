@@ -43,10 +43,11 @@ fun MessageWithActionItem(
             ) {
                 Text(
                     modifier = Modifier.weight(1f),
-                    text = when (val title = message.title) {
-                        is Raw -> title.text
-                        is StringRes -> stringResource(title.resource)
-                    }
+                    text =
+                        when (val title = message.title) {
+                            is Raw -> title.text
+                            is StringRes -> stringResource(title.resource)
+                        }
                 )
                 PrimaryInverseCircleButton(
                     size = Small,
@@ -65,10 +66,11 @@ fun MessageWithActionItem(
             if (description != null) {
                 DisabledText(
                     modifier = Modifier.fillMaxWidth(),
-                    text = when (description) {
-                        is Raw -> description.text
-                        is StringRes -> stringResource(description.resource)
-                    },
+                    text =
+                        when (description) {
+                            is Raw -> description.text
+                            is StringRes -> stringResource(description.resource)
+                        },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.inverseOnSurface
                 )
@@ -79,25 +81,28 @@ fun MessageWithActionItem(
 
 @PreviewGrodnoRoadsDarkLight
 @Composable
-private fun MessageWithActionItemPreview() = GrodnoRoadsM3ThemePreview {
-    Column(
-        modifier = Modifier.padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        MessageWithActionItem(
-            message = ActionMessage(
-                title = Raw("Доступ к геолокации запрещен."),
-                description = Raw("Используется для доступа к данным карт"),
+private fun MessageWithActionItemPreview() =
+    GrodnoRoadsM3ThemePreview {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            MessageWithActionItem(
+                message =
+                    ActionMessage(
+                        title = Raw("Доступ к геолокации запрещен."),
+                        description = Raw("Используется для доступа к данным карт"),
+                        onAction = {}
+                    ),
                 onAction = {}
-            ),
-            onAction = {}
-        )
-        MessageWithActionItem(
-            message = ActionMessage(
-                title = Raw("Доступ к геолокации запрещен."),
+            )
+            MessageWithActionItem(
+                message =
+                    ActionMessage(
+                        title = Raw("Доступ к геолокации запрещен."),
+                        onAction = {}
+                    ),
                 onAction = {}
-            ),
-            onAction = {}
-        )
+            )
+        }
     }
-}

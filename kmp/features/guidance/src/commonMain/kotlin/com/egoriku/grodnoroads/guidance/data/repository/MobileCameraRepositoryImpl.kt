@@ -17,21 +17,20 @@ import kotlinx.coroutines.flow.map
 internal class MobileCameraRepositoryImpl(
     private val databaseReference: DatabaseReference
 ) : MobileCameraRepository {
-
     private val currentTime = DateTime.currentTimeMillis()
     private val mobileCameraUpdateTime = CameraFormatter.format(currentTime)
 
-    override fun loadAsFlow() = databaseReference
-        .child("/v2/mobile_cameras/cameras")
-        .valueEvents
-        .map { resultOf ->
-            Success(
-                MobileCameraMapper(
-                    camerasDTO = resultOf.children.map { it.value<MobileCameraDTO>() },
-                    formattedUpdateTime = mobileCameraUpdateTime
+    override fun loadAsFlow() =
+        databaseReference
+            .child("/v2/mobile_cameras/cameras")
+            .valueEvents
+            .map { resultOf ->
+                Success(
+                    MobileCameraMapper(
+                        camerasDTO = resultOf.children.map { it.value<MobileCameraDTO>() },
+                        formattedUpdateTime = mobileCameraUpdateTime
+                    )
                 )
-            )
-        }
-        .catch { ResultOf.Failure(it) }
-        .flowOn(Dispatchers.IO)
+            }.catch { ResultOf.Failure(it) }
+            .flowOn(Dispatchers.IO)
 }

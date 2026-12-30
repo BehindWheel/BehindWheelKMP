@@ -19,7 +19,6 @@ import kotlin.time.Duration.Companion.minutes
 import kotlinx.datetime.TimeZone
 
 class MergeReportsTest {
-
     @BeforeTest
     fun init() {
         DateTime.defaultTimeZone = TimeZone.UTC
@@ -34,19 +33,21 @@ class MergeReportsTest {
 
     @Test
     fun single() {
-        val reports = ReportsMapper(
-            reportsDTO = listOf(
-                ReportsDTO(
-                    timestamp = (8.hours + 6.minutes).inWholeMilliseconds,
-                    message = "Long message (policecar)",
-                    source = App.source,
-                    shortMessage = "Short message",
-                    latitude = 53.666199,
-                    longitude = 23.784990,
-                    type = TrafficPolice.type
-                )
+        val reports =
+            ReportsMapper(
+                reportsDTO =
+                    listOf(
+                        ReportsDTO(
+                            timestamp = (8.hours + 6.minutes).inWholeMilliseconds,
+                            message = "Long message (policecar)",
+                            source = App.source,
+                            shortMessage = "Short message",
+                            latitude = 53.666199,
+                            longitude = 23.784990,
+                            type = TrafficPolice.type
+                        )
+                    )
             )
-        )
 
         assertEquals(1, reports.size)
 
@@ -65,19 +66,21 @@ class MergeReportsTest {
 
     @Test
     fun `single report`() {
-        val reports = ReportsMapper(
-            reportsDTO = listOf(
-                ReportsDTO(
-                    timestamp = (0.hours + 30.minutes).inWholeMilliseconds,
-                    message = "Long message (policecar)",
-                    source = App.source,
-                    shortMessage = "Short message",
-                    latitude = 53.666199,
-                    longitude = 23.784990,
-                    type = TrafficPolice.type
-                )
+        val reports =
+            ReportsMapper(
+                reportsDTO =
+                    listOf(
+                        ReportsDTO(
+                            timestamp = (0.hours + 30.minutes).inWholeMilliseconds,
+                            message = "Long message (policecar)",
+                            source = App.source,
+                            shortMessage = "Short message",
+                            latitude = 53.666199,
+                            longitude = 23.784990,
+                            type = TrafficPolice.type
+                        )
+                    )
             )
-        )
 
         assertEquals(1, reports.size)
 
@@ -96,28 +99,30 @@ class MergeReportsTest {
 
     @Test
     fun `2 different reports separated distance`() {
-        val reports = ReportsMapper(
-            reportsDTO = listOf(
-                ReportsDTO(
-                    timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
-                    message = "Long message 1",
-                    source = App.source,
-                    shortMessage = "Short message 1",
-                    latitude = 53.666199,
-                    longitude = 23.784990,
-                    type = TrafficPolice.type
-                ),
-                ReportsDTO(
-                    timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
-                    message = "Long message 2",
-                    source = App.source,
-                    shortMessage = "Short message 2",
-                    latitude = 53.672628,
-                    longitude = 23.875794,
-                    type = RoadIncident.type
-                )
+        val reports =
+            ReportsMapper(
+                reportsDTO =
+                    listOf(
+                        ReportsDTO(
+                            timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
+                            message = "Long message 1",
+                            source = App.source,
+                            shortMessage = "Short message 1",
+                            latitude = 53.666199,
+                            longitude = 23.784990,
+                            type = TrafficPolice.type
+                        ),
+                        ReportsDTO(
+                            timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
+                            message = "Long message 2",
+                            source = App.source,
+                            shortMessage = "Short message 2",
+                            latitude = 53.672628,
+                            longitude = 23.875794,
+                            type = RoadIncident.type
+                        )
+                    )
             )
-        )
 
         assertEquals(2, reports.size)
 
@@ -150,28 +155,30 @@ class MergeReportsTest {
 
     @Test
     fun `2 different actions nearest distance`() {
-        val reports = ReportsMapper(
-            reportsDTO = listOf(
-                ReportsDTO(
-                    timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
-                    message = "Long message 1",
-                    source = App.source,
-                    shortMessage = "Short message 1",
-                    latitude = 53.666199,
-                    longitude = 23.784990,
-                    type = TrafficPolice.type
-                ),
-                ReportsDTO(
-                    timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
-                    message = "Long message 2",
-                    source = Telegram.source,
-                    shortMessage = "Short message 2",
-                    latitude = 53.666216,
-                    longitude = 23.785078,
-                    type = RoadIncident.type
-                )
+        val reports =
+            ReportsMapper(
+                reportsDTO =
+                    listOf(
+                        ReportsDTO(
+                            timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
+                            message = "Long message 1",
+                            source = App.source,
+                            shortMessage = "Short message 1",
+                            latitude = 53.666199,
+                            longitude = 23.784990,
+                            type = TrafficPolice.type
+                        ),
+                        ReportsDTO(
+                            timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
+                            message = "Long message 2",
+                            source = Telegram.source,
+                            shortMessage = "Short message 2",
+                            latitude = 53.666216,
+                            longitude = 23.785078,
+                            type = RoadIncident.type
+                        )
+                    )
             )
-        )
 
         assertEquals(2, reports.size)
 
@@ -205,28 +212,30 @@ class MergeReportsTest {
 
     @Test
     fun `2 identical actions separated location`() {
-        val reports = ReportsMapper(
-            reportsDTO = listOf(
-                ReportsDTO(
-                    timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
-                    message = "Long message 1",
-                    source = App.source,
-                    shortMessage = "Short message 1",
-                    latitude = 53.666199,
-                    longitude = 23.784990,
-                    type = TrafficPolice.type
-                ),
-                ReportsDTO(
-                    timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
-                    message = "Long message 2",
-                    source = Telegram.source,
-                    shortMessage = "Short message 2",
-                    latitude = 53.666216,
-                    longitude = 23.785078,
-                    type = RoadIncident.type
-                )
+        val reports =
+            ReportsMapper(
+                reportsDTO =
+                    listOf(
+                        ReportsDTO(
+                            timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
+                            message = "Long message 1",
+                            source = App.source,
+                            shortMessage = "Short message 1",
+                            latitude = 53.666199,
+                            longitude = 23.784990,
+                            type = TrafficPolice.type
+                        ),
+                        ReportsDTO(
+                            timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
+                            message = "Long message 2",
+                            source = Telegram.source,
+                            shortMessage = "Short message 2",
+                            latitude = 53.666216,
+                            longitude = 23.785078,
+                            type = RoadIncident.type
+                        )
+                    )
             )
-        )
 
         assertEquals(2, reports.size)
 
@@ -260,28 +269,30 @@ class MergeReportsTest {
 
     @Test
     fun `2 identical actions nearest distance`() {
-        val reports = ReportsMapper(
-            reportsDTO = listOf(
-                ReportsDTO(
-                    timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
-                    message = "Long message 1",
-                    source = App.source,
-                    shortMessage = "Short message 1",
-                    latitude = 53.666199,
-                    longitude = 23.784990,
-                    type = RoadIncident.type
-                ),
-                ReportsDTO(
-                    timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
-                    message = "Long message 2",
-                    source = Telegram.source,
-                    shortMessage = "Short message 2",
-                    latitude = 53.666216,
-                    longitude = 23.785078,
-                    type = RoadIncident.type
-                )
+        val reports =
+            ReportsMapper(
+                reportsDTO =
+                    listOf(
+                        ReportsDTO(
+                            timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
+                            message = "Long message 1",
+                            source = App.source,
+                            shortMessage = "Short message 1",
+                            latitude = 53.666199,
+                            longitude = 23.784990,
+                            type = RoadIncident.type
+                        ),
+                        ReportsDTO(
+                            timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
+                            message = "Long message 2",
+                            source = Telegram.source,
+                            shortMessage = "Short message 2",
+                            latitude = 53.666216,
+                            longitude = 23.785078,
+                            type = RoadIncident.type
+                        )
+                    )
             )
-        )
 
         assertEquals(1, reports.size)
 
@@ -306,37 +317,39 @@ class MergeReportsTest {
 
     @Test
     fun `2 nearest and 1 away identical`() {
-        val reports = ReportsMapper(
-            reportsDTO = listOf(
-                ReportsDTO(
-                    timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
-                    message = "Long message 1",
-                    source = App.source,
-                    shortMessage = "Short message 1",
-                    latitude = 53.666199,
-                    longitude = 23.784990,
-                    type = TrafficPolice.type
-                ),
-                ReportsDTO(
-                    timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
-                    message = "Long message 2",
-                    source = Telegram.source,
-                    shortMessage = "Short message 2",
-                    latitude = 53.666216,
-                    longitude = 23.785078,
-                    type = TrafficPolice.type
-                ),
-                ReportsDTO(
-                    timestamp = (12.hours + 52.minutes).inWholeMilliseconds,
-                    message = "Long message 3",
-                    source = Viber.source,
-                    shortMessage = "Short message 3",
-                    latitude = 53.672628,
-                    longitude = 23.875794,
-                    type = TrafficPolice.type
-                )
+        val reports =
+            ReportsMapper(
+                reportsDTO =
+                    listOf(
+                        ReportsDTO(
+                            timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
+                            message = "Long message 1",
+                            source = App.source,
+                            shortMessage = "Short message 1",
+                            latitude = 53.666199,
+                            longitude = 23.784990,
+                            type = TrafficPolice.type
+                        ),
+                        ReportsDTO(
+                            timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
+                            message = "Long message 2",
+                            source = Telegram.source,
+                            shortMessage = "Short message 2",
+                            latitude = 53.666216,
+                            longitude = 23.785078,
+                            type = TrafficPolice.type
+                        ),
+                        ReportsDTO(
+                            timestamp = (12.hours + 52.minutes).inWholeMilliseconds,
+                            message = "Long message 3",
+                            source = Viber.source,
+                            shortMessage = "Short message 3",
+                            latitude = 53.672628,
+                            longitude = 23.875794,
+                            type = TrafficPolice.type
+                        )
+                    )
             )
-        )
 
         assertEquals(2, reports.size)
 
@@ -374,37 +387,39 @@ class MergeReportsTest {
 
     @Test
     fun `3 identical action separated location`() {
-        val reports = ReportsMapper(
-            reportsDTO = listOf(
-                ReportsDTO(
-                    timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
-                    message = "Long message 1",
-                    source = App.source,
-                    shortMessage = "Short message 1",
-                    latitude = 53.666199,
-                    longitude = 23.784990,
-                    type = TrafficPolice.type
-                ),
-                ReportsDTO(
-                    timestamp = (12.hours + 40.minutes).inWholeMilliseconds,
-                    message = "Long message 2",
-                    source = Telegram.source,
-                    shortMessage = "Short message 2",
-                    latitude = 53.673657,
-                    longitude = 23.869954,
-                    type = TrafficPolice.type
-                ),
-                ReportsDTO(
-                    timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
-                    message = "Long message 3",
-                    source = Viber.source,
-                    shortMessage = "Short message 3",
-                    latitude = 53.719067,
-                    longitude = 23.850779,
-                    type = TrafficPolice.type
-                )
+        val reports =
+            ReportsMapper(
+                reportsDTO =
+                    listOf(
+                        ReportsDTO(
+                            timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
+                            message = "Long message 1",
+                            source = App.source,
+                            shortMessage = "Short message 1",
+                            latitude = 53.666199,
+                            longitude = 23.784990,
+                            type = TrafficPolice.type
+                        ),
+                        ReportsDTO(
+                            timestamp = (12.hours + 40.minutes).inWholeMilliseconds,
+                            message = "Long message 2",
+                            source = Telegram.source,
+                            shortMessage = "Short message 2",
+                            latitude = 53.673657,
+                            longitude = 23.869954,
+                            type = TrafficPolice.type
+                        ),
+                        ReportsDTO(
+                            timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
+                            message = "Long message 3",
+                            source = Viber.source,
+                            shortMessage = "Short message 3",
+                            latitude = 53.719067,
+                            longitude = 23.850779,
+                            type = TrafficPolice.type
+                        )
+                    )
             )
-        )
 
         assertEquals(3, reports.size)
 
@@ -450,37 +465,39 @@ class MergeReportsTest {
 
     @Test
     fun `3 identical action nearest location`() {
-        val reports = ReportsMapper(
-            reportsDTO = listOf(
-                ReportsDTO(
-                    timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
-                    message = "Long message 1",
-                    source = App.source,
-                    shortMessage = "Short message 1",
-                    latitude = 53.673217,
-                    longitude = 23.871806,
-                    type = TrafficPolice.type
-                ),
-                ReportsDTO(
-                    timestamp = (12.hours + 40.minutes).inWholeMilliseconds,
-                    message = "Long message 2",
-                    source = App.source,
-                    shortMessage = "Short message 2",
-                    latitude = 53.673187,
-                    longitude = 23.871366,
-                    type = TrafficPolice.type
-                ),
-                ReportsDTO(
-                    timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
-                    message = "Long message 3",
-                    source = App.source,
-                    shortMessage = "Short message 3",
-                    latitude = 53.673274,
-                    longitude = 23.870778,
-                    type = TrafficPolice.type
-                )
+        val reports =
+            ReportsMapper(
+                reportsDTO =
+                    listOf(
+                        ReportsDTO(
+                            timestamp = (12.hours + 30.minutes).inWholeMilliseconds,
+                            message = "Long message 1",
+                            source = App.source,
+                            shortMessage = "Short message 1",
+                            latitude = 53.673217,
+                            longitude = 23.871806,
+                            type = TrafficPolice.type
+                        ),
+                        ReportsDTO(
+                            timestamp = (12.hours + 40.minutes).inWholeMilliseconds,
+                            message = "Long message 2",
+                            source = App.source,
+                            shortMessage = "Short message 2",
+                            latitude = 53.673187,
+                            longitude = 23.871366,
+                            type = TrafficPolice.type
+                        ),
+                        ReportsDTO(
+                            timestamp = (12.hours + 51.minutes).inWholeMilliseconds,
+                            message = "Long message 3",
+                            source = App.source,
+                            shortMessage = "Short message 3",
+                            latitude = 53.673274,
+                            longitude = 23.870778,
+                            type = TrafficPolice.type
+                        )
+                    )
             )
-        )
 
         assertEquals(1, reports.size)
 

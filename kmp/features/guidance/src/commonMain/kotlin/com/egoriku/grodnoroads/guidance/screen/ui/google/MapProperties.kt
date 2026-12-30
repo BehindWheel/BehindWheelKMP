@@ -27,11 +27,12 @@ fun rememberMapProperties(
 
     var mapProperties by rememberMutableState(isLight, mapConfig) {
         MapProperties(
-            mapType = when (mapConfig.mapType) {
-                Normal -> MapType.Normal
-                Satellite -> MapType.Satellite
-                Hybrid -> MapType.Hybrid
-            },
+            mapType =
+                when (mapConfig.mapType) {
+                    Normal -> MapType.Normal
+                    Satellite -> MapType.Satellite
+                    Hybrid -> MapType.Hybrid
+                },
             minZoomPreference = 6.0f,
             maxZoomPreference = 17.5f,
             isTrafficEnabled = mapConfig.trafficJanOnMap,
@@ -42,10 +43,12 @@ fun rememberMapProperties(
     val permissionsState = rememberLocationPermissionsState()
 
     LaunchedEffect(appMode, isRequestCurrentLocation) {
-        mapProperties = mapProperties.copy(
-            isMyLocationEnabled = permissionsState.allPermissionsGranted &&
-                appMode != AppMode.Drive
-        )
+        mapProperties =
+            mapProperties.copy(
+                isMyLocationEnabled =
+                    permissionsState.allPermissionsGranted &&
+                        appMode != AppMode.Drive
+            )
     }
 
     return mapProperties

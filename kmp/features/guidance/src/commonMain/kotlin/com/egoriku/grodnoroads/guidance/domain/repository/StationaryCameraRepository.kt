@@ -5,6 +5,5 @@ import com.egoriku.grodnoroads.guidance.domain.model.MapEvent.Camera.StationaryC
 import kotlinx.coroutines.flow.Flow
 
 interface StationaryCameraRepository {
-
     fun loadAsFlow(): Flow<ResultOf<List<StationaryCamera>>>
 }

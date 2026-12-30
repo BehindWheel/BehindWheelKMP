@@ -14,13 +14,12 @@ import kotlinx.coroutines.flow.map
 internal class UserCountRepositoryImpl(
     private val databaseReference: DatabaseReference
 ) : UserCountRepository {
-
-    override fun loadAsFlow(): Flow<ResultOf.Success<Int>> = databaseReference
-        .child("users_count")
-        .valueEvents
-        .map {
-            ResultOf.Success(it.value<UserCountDTO>().count)
-        }
-        .catch { ResultOf.Failure(it) }
-        .flowOn(Dispatchers.IO)
+    override fun loadAsFlow(): Flow<ResultOf.Success<Int>> =
+        databaseReference
+            .child("users_count")
+            .valueEvents
+            .map {
+                ResultOf.Success(it.value<UserCountDTO>().count)
+            }.catch { ResultOf.Failure(it) }
+            .flowOn(Dispatchers.IO)
 }

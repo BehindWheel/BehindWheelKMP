@@ -6,8 +6,9 @@ import com.egoriku.grodnoroads.specialevent.domain.store.SpecialEventStore.Inten
 import com.egoriku.grodnoroads.specialevent.domain.store.SpecialEventStore.State
 
 interface SpecialEventStore : Store<Intent, State, Nothing> {
-
-    data class State(val eventType: EventType? = null)
+    data class State(
+        val eventType: EventType? = null
+    )
 
     sealed interface Intent {
         data object DismissToday : Intent

@@ -7,14 +7,15 @@ import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.factoryOf
 import org.koin.dsl.module
 
-val faqModule = module {
-    factoryOf(::FaqRepositoryImpl) { bind<FaqRepository>() }
+val faqModule =
+    module {
+        factoryOf(::FaqRepositoryImpl) { bind<FaqRepository>() }
 
-    factory {
-        FaqStoreFactory(
-            storeFactory = get(),
-            faqRepository = get(),
-            crashlyticsTracker = get()
-        ).create()
+        factory {
+            FaqStoreFactory(
+                storeFactory = get(),
+                faqRepository = get(),
+                crashlyticsTracker = get()
+            ).create()
+        }
     }
-}

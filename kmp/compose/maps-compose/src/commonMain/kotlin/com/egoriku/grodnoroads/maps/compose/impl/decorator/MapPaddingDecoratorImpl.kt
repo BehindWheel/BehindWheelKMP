@@ -6,11 +6,15 @@ import com.egoriku.grodnoroads.maps.compose.extension.updatePadding
 internal class MapPaddingDecoratorImpl(
     private val googleMap: GoogleMap
 ) : MapPaddingDecorator {
-
     private var mapPadding = MapPadding()
     private var additionalPadding = MapPadding()
 
-    override fun updateContentPadding(left: Int, top: Int, right: Int, bottom: Int) {
+    override fun updateContentPadding(
+        left: Int,
+        top: Int,
+        right: Int,
+        bottom: Int
+    ) {
         if (left == mapPadding.paddingLeft &&
             top == mapPadding.paddingTop &&
             right == mapPadding.paddingRight &&
@@ -19,16 +23,22 @@ internal class MapPaddingDecoratorImpl(
             return
         }
 
-        mapPadding = mapPadding.copy(
-            paddingLeft = left,
-            paddingTop = top,
-            paddingRight = right,
-            paddingBottom = bottom
-        )
+        mapPadding =
+            mapPadding.copy(
+                paddingLeft = left,
+                paddingTop = top,
+                paddingRight = right,
+                paddingBottom = bottom
+            )
         setPadding(mapPadding + additionalPadding)
     }
 
-    override fun additionalPadding(left: Int, top: Int, right: Int, bottom: Int) {
+    override fun additionalPadding(
+        left: Int,
+        top: Int,
+        right: Int,
+        bottom: Int
+    ) {
         if (left == additionalPadding.paddingLeft &&
             top == additionalPadding.paddingTop &&
             right == additionalPadding.paddingRight &&
@@ -37,12 +47,13 @@ internal class MapPaddingDecoratorImpl(
             return
         }
 
-        additionalPadding = additionalPadding.copy(
-            paddingLeft = left,
-            paddingTop = top,
-            paddingRight = right,
-            paddingBottom = bottom
-        )
+        additionalPadding =
+            additionalPadding.copy(
+                paddingLeft = left,
+                paddingTop = top,
+                paddingRight = right,
+                paddingBottom = bottom
+            )
         setPadding(mapPadding + additionalPadding)
     }
 

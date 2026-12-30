@@ -23,7 +23,6 @@ import com.egoriku.grodnoroads.root.screen.RootContent
 
 // Don't use ComponentActivity, due to it breaks language change
 class MainActivity : AppCompatActivity() {
-
     override fun onCreate(savedInstanceState: Bundle?) {
         val splash = installSplashScreen()
         splash.setKeepOnScreenCondition { true }
@@ -41,22 +40,25 @@ class MainActivity : AppCompatActivity() {
             }
 
             appTheme?.let {
-                val isDarkTheme = when (it) {
-                    AppTheme.Dark -> true
-                    AppTheme.Light -> false
-                    AppTheme.System -> isSystemInDarkTheme()
-                }
+                val isDarkTheme =
+                    when (it) {
+                        AppTheme.Dark -> true
+                        AppTheme.Light -> false
+                        AppTheme.System -> isSystemInDarkTheme()
+                    }
 
                 DisposableEffect(isDarkTheme) {
                     enableEdgeToEdge(
-                        statusBarStyle = SystemBarStyle.auto(
-                            lightScrim = AndroidColor.TRANSPARENT,
-                            darkScrim = AndroidColor.TRANSPARENT
-                        ) { isDarkTheme },
-                        navigationBarStyle = SystemBarStyle.auto(
-                            lightScrim = AndroidColor.TRANSPARENT,
-                            darkScrim = AndroidColor.TRANSPARENT
-                        ) { isDarkTheme }
+                        statusBarStyle =
+                            SystemBarStyle.auto(
+                                lightScrim = AndroidColor.TRANSPARENT,
+                                darkScrim = AndroidColor.TRANSPARENT
+                            ) { isDarkTheme },
+                        navigationBarStyle =
+                            SystemBarStyle.auto(
+                                lightScrim = AndroidColor.TRANSPARENT,
+                                darkScrim = AndroidColor.TRANSPARENT
+                            ) { isDarkTheme }
                     )
                     onDispose {}
                 }

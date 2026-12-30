@@ -7,15 +7,16 @@ import org.koin.core.module.dsl.bind
 import org.koin.core.module.dsl.factoryOf
 import org.koin.dsl.module
 
-val eventReportingModule = module {
-    factoryOf(::ReportingRepositoryImpl) { bind<ReportingRepository>() }
+val eventReportingModule =
+    module {
+        factoryOf(::ReportingRepositoryImpl) { bind<ReportingRepository>() }
 
-    factory {
-        ReportingStoreFactory(
-            storeFactory = get(),
-            reportingRepository = get(),
-            analyticsTracker = get(),
-            crashlyticsTracker = get()
-        ).create()
+        factory {
+            ReportingStoreFactory(
+                storeFactory = get(),
+                reportingRepository = get(),
+                analyticsTracker = get(),
+                crashlyticsTracker = get()
+            ).create()
+        }
     }
-}

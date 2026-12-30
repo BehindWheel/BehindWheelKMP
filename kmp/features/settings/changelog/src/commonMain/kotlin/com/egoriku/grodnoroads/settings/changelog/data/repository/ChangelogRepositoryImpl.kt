@@ -19,27 +19,31 @@ private const val COLLECTION = "whats_new"
 internal class ChangelogRepositoryImpl(
     private val firestore: FirebaseFirestore
 ) : ChangelogRepository {
+    override suspend fun load(platform: ChangelogPlatform) =
+        withContext(Dispatchers.IO) {
+            runCatchingCancellable {
+                val documents =
+                    firestore
+                        .collection(COLLECTION)
+                        .where { "platform" equalTo platform.query }
+                        .orderBy("date", Direction.DESCENDING)
+                        .get()
+                        .documents
 
-    override suspend fun load(platform: ChangelogPlatform) = withContext(Dispatchers.IO) {
-        runCatchingCancellable {
-            val documents = firestore
-                .collection(COLLECTION)
-                .where { "platform" equalTo platform.query }
-                .orderBy("date", Direction.DESCENDING)
-                .get()
-                .documents
-
-            ResultOf.Success(
-                documents.map { snapshot ->
-                    snapshot.data<ChangelogDTO>().toEntry(id = snapshot.id, platform = platform)
-                }
-            )
-        }.getOrElse {
-            ResultOf.Failure(it)
+                ResultOf.Success(
+                    documents.map { snapshot ->
+                        snapshot.data<ChangelogDTO>().toEntry(id = snapshot.id, platform = platform)
+                    }
+                )
+            }.getOrElse {
+                ResultOf.Failure(it)
+            }
         }
-    }
 
-    override suspend fun add(entry: NewChangelogEntry, platform: ChangelogPlatform) = withContext(Dispatchers.IO) {
+    override suspend fun add(
+        entry: NewChangelogEntry,
+        platform: ChangelogPlatform
+    ) = withContext(Dispatchers.IO) {
         runCatchingCancellable {
             val reference = firestore.collection(COLLECTION).add(entry.toDTO(platform))
             val snapshot = reference.get()
@@ -66,12 +70,13 @@ internal class ChangelogRepositoryImpl(
         }
     }
 
-    override suspend fun delete(id: String) = withContext(Dispatchers.IO) {
-        runCatchingCancellable {
-            firestore.collection(COLLECTION).document(id).delete()
-            ResultOf.Success(Unit)
-        }.getOrElse {
-            ResultOf.Failure(it)
+    override suspend fun delete(id: String) =
+        withContext(Dispatchers.IO) {
+            runCatchingCancellable {
+                firestore.collection(COLLECTION).document(id).delete()
+                ResultOf.Success(Unit)
+            }.getOrElse {
+                ResultOf.Failure(it)
+            }
         }
-    }
 }

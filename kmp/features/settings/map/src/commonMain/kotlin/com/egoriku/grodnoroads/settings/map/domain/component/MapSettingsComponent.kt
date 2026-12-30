@@ -26,12 +26,14 @@ import kotlinx.coroutines.flow.StateFlow
 
 @Stable
 interface MapSettingsComponent {
-
     val state: StateFlow<MapSettingState>
 
     fun modify(preference: MapPref)
+
     fun reset(preference: MapPref)
+
     fun openDialog(preference: MapPref)
+
     fun closeDialog()
 
     @Stable
@@ -43,23 +45,54 @@ interface MapSettingsComponent {
 
     @Stable
     sealed interface MapDialogState {
-        data class DefaultLocationDialogState(val defaultCity: DefaultCity) : MapDialogState
+        data class DefaultLocationDialogState(
+            val defaultCity: DefaultCity
+        ) : MapDialogState
+
         data object None : MapDialogState
     }
 
     @Stable
     sealed interface MapPref {
-        data class StationaryCameras(val isShow: Boolean = true) : MapPref
-        data class MediumSpeedCameras(val isShow: Boolean = true) : MapPref
-        data class MobileCameras(val isShow: Boolean = true) : MapPref
-        data class TrafficPolice(val isShow: Boolean = true) : MapPref
-        data class RoadIncident(val isShow: Boolean = true) : MapPref
-        data class TrafficJam(val isShow: Boolean = true) : MapPref
-        data class WildAnimals(val isShow: Boolean = true) : MapPref
-        data class CarCrash(val isShow: Boolean = true) : MapPref
-        data class SelectAll(val selectAll: Boolean = true) : MapPref
+        data class StationaryCameras(
+            val isShow: Boolean = true
+        ) : MapPref
 
-        data class TrafficJamOnMap(val isShow: Boolean = false) : MapPref
+        data class MediumSpeedCameras(
+            val isShow: Boolean = true
+        ) : MapPref
+
+        data class MobileCameras(
+            val isShow: Boolean = true
+        ) : MapPref
+
+        data class TrafficPolice(
+            val isShow: Boolean = true
+        ) : MapPref
+
+        data class RoadIncident(
+            val isShow: Boolean = true
+        ) : MapPref
+
+        data class TrafficJam(
+            val isShow: Boolean = true
+        ) : MapPref
+
+        data class WildAnimals(
+            val isShow: Boolean = true
+        ) : MapPref
+
+        data class CarCrash(
+            val isShow: Boolean = true
+        ) : MapPref
+
+        data class SelectAll(
+            val selectAll: Boolean = true
+        ) : MapPref
+
+        data class TrafficJamOnMap(
+            val isShow: Boolean = false
+        ) : MapPref
 
         data class MapZoomInCity(
             val current: Float = DEFAULT_MAP_ZOOM_IN_CITY,
@@ -124,6 +157,8 @@ interface MapSettingsComponent {
         )
 
         @Stable
-        data class MapStyle(val trafficJamOnMap: TrafficJamOnMap = TrafficJamOnMap())
+        data class MapStyle(
+            val trafficJamOnMap: TrafficJamOnMap = TrafficJamOnMap()
+        )
     }
 }

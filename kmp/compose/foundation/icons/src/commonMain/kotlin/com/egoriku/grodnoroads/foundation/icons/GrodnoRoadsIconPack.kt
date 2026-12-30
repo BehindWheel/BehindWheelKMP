@@ -78,121 +78,125 @@ import com.egoriku.grodnoroads.foundation.preview.GrodnoRoadsM3ThemePreview
 
 @Preview
 @Composable
-private fun GrodnoRoadsColoredPackPreview() = GrodnoRoadsM3ThemePreview {
-    val icons = listOf(
-        GrodnoRoads.Colored.App,
-        GrodnoRoads.Colored.AppDark,
-        GrodnoRoads.Colored.CarCrash,
-        GrodnoRoads.Colored.Info,
-        GrodnoRoads.Colored.MediumSpeedCamera,
-        GrodnoRoads.Colored.MediumSpeedCameraBold,
-        GrodnoRoads.Colored.MobileCamera,
-        GrodnoRoads.Colored.MobileCameraBold,
-        GrodnoRoads.Colored.RoadIncident,
-        GrodnoRoads.Colored.RoadIncidentBold,
-        GrodnoRoads.Colored.StationaryCamera,
-        GrodnoRoads.Colored.StationaryCameraBold,
-        GrodnoRoads.Colored.Telegram,
-        GrodnoRoads.Colored.TrafficJam,
-        GrodnoRoads.Colored.TrafficPolice,
-        GrodnoRoads.Colored.TrafficPoliceBold,
-        GrodnoRoads.Colored.Viber,
-        GrodnoRoads.Colored.WildAnimals
-    )
+private fun GrodnoRoadsColoredPackPreview() =
+    GrodnoRoadsM3ThemePreview {
+        val icons =
+            listOf(
+                GrodnoRoads.Colored.App,
+                GrodnoRoads.Colored.AppDark,
+                GrodnoRoads.Colored.CarCrash,
+                GrodnoRoads.Colored.Info,
+                GrodnoRoads.Colored.MediumSpeedCamera,
+                GrodnoRoads.Colored.MediumSpeedCameraBold,
+                GrodnoRoads.Colored.MobileCamera,
+                GrodnoRoads.Colored.MobileCameraBold,
+                GrodnoRoads.Colored.RoadIncident,
+                GrodnoRoads.Colored.RoadIncidentBold,
+                GrodnoRoads.Colored.StationaryCamera,
+                GrodnoRoads.Colored.StationaryCameraBold,
+                GrodnoRoads.Colored.Telegram,
+                GrodnoRoads.Colored.TrafficJam,
+                GrodnoRoads.Colored.TrafficPolice,
+                GrodnoRoads.Colored.TrafficPoliceBold,
+                GrodnoRoads.Colored.Viber,
+                GrodnoRoads.Colored.WildAnimals
+            )
 
-    LazyVerticalGrid(
-        modifier = Modifier.padding(vertical = 8.dp),
-        columns = GridCells.Adaptive(minSize = 64.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        items(icons) { icon ->
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Image(
-                    imageVector = icon,
-                    contentDescription = icon.name
-                )
-                Text(
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                    text = icon.name.removePrefix("Colored."),
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+        LazyVerticalGrid(
+            modifier = Modifier.padding(vertical = 8.dp),
+            columns = GridCells.Adaptive(minSize = 64.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(icons) { icon ->
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Image(
+                        imageVector = icon,
+                        contentDescription = icon.name
+                    )
+                    Text(
+                        modifier = Modifier.padding(horizontal = 4.dp),
+                        text = icon.name.removePrefix("Colored."),
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
     }
-}
 
 @Preview
 @Composable
-private fun GrodnoRoadsOutlinedPackPreview() = GrodnoRoadsM3ThemePreview {
-    val icons = listOf(
-        GrodnoRoads.Outlined.Add,
-        GrodnoRoads.Outlined.AddCircle,
-        GrodnoRoads.Outlined.Appearance,
-        GrodnoRoads.Outlined.Arrow,
-        GrodnoRoads.Outlined.ArrowLeft,
-        GrodnoRoads.Outlined.ArrowRight,
-        GrodnoRoads.Outlined.Brightness,
-        GrodnoRoads.Outlined.Car,
-        GrodnoRoads.Outlined.Changelog,
-        GrodnoRoads.Outlined.Chat,
-        GrodnoRoads.Outlined.Check,
-        GrodnoRoads.Outlined.CheckCircle,
-        GrodnoRoads.Outlined.ChevronRight,
-        GrodnoRoads.Outlined.Close,
-        GrodnoRoads.Outlined.Error,
-        GrodnoRoads.Outlined.Faq,
-        GrodnoRoads.Outlined.Filter,
-        GrodnoRoads.Outlined.Geo,
-        GrodnoRoads.Outlined.InsideCity,
-        GrodnoRoads.Outlined.Language,
-        GrodnoRoads.Outlined.Map,
-        GrodnoRoads.Outlined.Moon,
-        GrodnoRoads.Outlined.More,
-        GrodnoRoads.Outlined.MyCity,
-        GrodnoRoads.Outlined.Notification,
-        GrodnoRoads.Outlined.NotificationBadge,
-        GrodnoRoads.Outlined.Ok,
-        GrodnoRoads.Outlined.OutsideCity,
-        GrodnoRoads.Outlined.PinLocation,
-        GrodnoRoads.Outlined.PinMarker,
-        GrodnoRoads.Outlined.Play,
-        GrodnoRoads.Outlined.Remove,
-        GrodnoRoads.Outlined.RemoveCircle,
-        GrodnoRoads.Outlined.Settings,
-        GrodnoRoads.Outlined.Share,
-        GrodnoRoads.Outlined.Telegram,
-        GrodnoRoads.Outlined.TrafficJam,
-        GrodnoRoads.Outlined.Truck,
-        GrodnoRoads.Outlined.Undo
-    )
+private fun GrodnoRoadsOutlinedPackPreview() =
+    GrodnoRoadsM3ThemePreview {
+        val icons =
+            listOf(
+                GrodnoRoads.Outlined.Add,
+                GrodnoRoads.Outlined.AddCircle,
+                GrodnoRoads.Outlined.Appearance,
+                GrodnoRoads.Outlined.Arrow,
+                GrodnoRoads.Outlined.ArrowLeft,
+                GrodnoRoads.Outlined.ArrowRight,
+                GrodnoRoads.Outlined.Brightness,
+                GrodnoRoads.Outlined.Car,
+                GrodnoRoads.Outlined.Changelog,
+                GrodnoRoads.Outlined.Chat,
+                GrodnoRoads.Outlined.Check,
+                GrodnoRoads.Outlined.CheckCircle,
+                GrodnoRoads.Outlined.ChevronRight,
+                GrodnoRoads.Outlined.Close,
+                GrodnoRoads.Outlined.Error,
+                GrodnoRoads.Outlined.Faq,
+                GrodnoRoads.Outlined.Filter,
+                GrodnoRoads.Outlined.Geo,
+                GrodnoRoads.Outlined.InsideCity,
+                GrodnoRoads.Outlined.Language,
+                GrodnoRoads.Outlined.Map,
+                GrodnoRoads.Outlined.Moon,
+                GrodnoRoads.Outlined.More,
+                GrodnoRoads.Outlined.MyCity,
+                GrodnoRoads.Outlined.Notification,
+                GrodnoRoads.Outlined.NotificationBadge,
+                GrodnoRoads.Outlined.Ok,
+                GrodnoRoads.Outlined.OutsideCity,
+                GrodnoRoads.Outlined.PinLocation,
+                GrodnoRoads.Outlined.PinMarker,
+                GrodnoRoads.Outlined.Play,
+                GrodnoRoads.Outlined.Remove,
+                GrodnoRoads.Outlined.RemoveCircle,
+                GrodnoRoads.Outlined.Settings,
+                GrodnoRoads.Outlined.Share,
+                GrodnoRoads.Outlined.Telegram,
+                GrodnoRoads.Outlined.TrafficJam,
+                GrodnoRoads.Outlined.Truck,
+                GrodnoRoads.Outlined.Undo
+            )
 
-    LazyVerticalGrid(
-        modifier = Modifier.padding(vertical = 8.dp),
-        columns = GridCells.Adaptive(minSize = 64.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        items(icons) { icon ->
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Icon(
-                    imageVector = icon,
-                    contentDescription = icon.name
-                )
-                Text(
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                    text = icon.name.removePrefix("Outlined."),
-                    style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+        LazyVerticalGrid(
+            modifier = Modifier.padding(vertical = 8.dp),
+            columns = GridCells.Adaptive(minSize = 64.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            items(icons) { icon ->
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = icon.name
+                    )
+                    Text(
+                        modifier = Modifier.padding(horizontal = 4.dp),
+                        text = icon.name.removePrefix("Outlined."),
+                        style = MaterialTheme.typography.bodySmall.copy(fontSize = 9.sp),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
     }
-}
