@@ -10,7 +10,7 @@ ios-minTarget = "16.0"
 spm-googleMaps = "10.13.0"
 
 agp = "9.5.3"
-buildkonfig = "0.24.1"
+buildkonfig = "0.25.0"
 decompose = "3.7.0"
 compose = "1.13.0"
 essenty = "2.7.1"
